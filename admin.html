@@ -1199,6 +1199,7 @@
       margin-right: 12px;
     }
   </style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 
 <body>
@@ -1237,8 +1238,14 @@
         <span class="ni">📋</span> Pesanan
         <span class="nav-badge" id="badge-baru">0</span>
       </div>
-      <div class="nav-item" onclick="goPage('klien',this)">
-        <span class="ni">👥</span> Klien
+      <div class="nav-item" onclick="goPage('tamu',this)" id="nav-tamu">
+        <span class="ni">👥</span> Manajemen Tamu
+      </div>
+      <div class="nav-item" onclick="goPage('rsvp',this)" id="nav-rsvp">
+        <span class="ni">📅</span> Data RSVP
+      </div>
+      <div class="nav-item" onclick="goPage('ucapan',this)" id="nav-ucapan">
+        <span class="ni">💬</span> Ucapan & Doa
       </div>
       <div class="nav-item" onclick="goPage('template',this)">
         <span class="ni">🎨</span> Template
@@ -1246,16 +1253,16 @@
       <div class="nav-item" id="nav-editor" onclick="goPage('editor',this)">
         <span class="ni">✍️</span> Editor Undangan
       </div>
-      <div class="nav-item" id="nav-tamu" onclick="goPage('tamu',this)">
-        <span class="ni">💌</span> Manajemen Tamu
-      </div>
 
       <div class="nav-section">Keuangan</div>
       <div class="nav-item" onclick="goPage('keuangan',this)">
         <span class="ni">💰</span> Pendapatan
       </div>
 
-      <div class="sidebar-bottom">
+      <div class="sidebar-bottom" style="display:flex; flex-direction:column; gap:8px;">
+        <button class="logout-btn" style="background:#d97706; color:white;" onclick="clearStorageAndReset()">
+          <span>🧹</span> Bersihkan Memori
+        </button>
         <button class="logout-btn" onclick="doLogout()">
           <span>🚪</span> Keluar
         </button>
@@ -1435,6 +1442,7 @@
             </select>
             <button class="filter-btn" style="background:var(--bg3);" onclick="showPage('page-pesanan')">❌
               Kembali</button>
+            <button class="add-btn" style="background:var(--gold);" onclick="exportActiveOrderData()">📦 Ekspor data.json</button>
             <button class="add-btn" onclick="saveEditorData()">💾 Simpan</button>
           </div>
         </div>
@@ -1476,7 +1484,7 @@
                 <div class="form-group">
                   <label class="form-label">Foto Mempelai Pria</label>
                   <div style="display:flex; gap:10px; align-items:center;">
-                    <input type="file" id="ed-file-pria" style="display:none;"
+                    <input type="file" id="ed-file-pria" style="display:none;" accept="image/jpeg, image/jpg, image/png, image/webp"
                       onchange="handleFileUpload(this, 'ed-preview-pria', 'priaPhoto')">
                     <button class="filter-btn" onclick="document.getElementById('ed-file-pria').click()">📤 Upload Foto
                       Pria</button>
@@ -1513,7 +1521,7 @@
                 <div class="form-group">
                   <label class="form-label">Foto Mempelai Wanita</label>
                   <div style="display:flex; gap:10px; align-items:center;">
-                    <input type="file" id="ed-file-wanita" style="display:none;"
+                    <input type="file" id="ed-file-wanita" style="display:none;" accept="image/jpeg, image/jpg, image/png, image/webp"
                       onchange="handleFileUpload(this, 'ed-preview-wanita', 'wanitaPhoto')">
                     <button class="filter-btn" onclick="document.getElementById('ed-file-wanita').click()">📤 Upload
                       Foto Wanita</button>
@@ -1590,7 +1598,7 @@
               <div class="form-group">
                 <label class="form-label">Foto Utama (Cover)</label>
                 <div style="display:flex; gap:10px; align-items:center;">
-                  <input type="file" id="ed-file-cover" style="display:none;"
+                  <input type="file" id="ed-file-cover" style="display:none;" accept="image/jpeg, image/jpg, image/png, image/webp"
                     onchange="handleFileUpload(this, 'ed-preview-cover', 'cover')">
                   <button class="filter-btn" onclick="document.getElementById('ed-file-cover').click()">📤 Ganti
                     Cover</button>
@@ -1612,14 +1620,19 @@
               </div>
             </div>
 
-            <!-- 3. Our Love Story -->
+            <!-- 3. Short Vibe -->
             <div class="stat-card"
               style="background:var(--bg2); border:1px solid var(--border); padding:24px; display:flex; flex-direction:column; gap:20px;">
               <div class="sec-title"
-                style="margin-bottom:10px; border-bottom:1px solid var(--border); padding-bottom:10px;">Our Love Story
+                style="margin-bottom:10px; border-bottom:1px solid var(--border); padding-bottom:10px;">Short Vibe
+              </div>
+              <div style="font-size:12px; color:#aaa; line-height:1.5; margin-top:-10px;">
+                Tulis kutipan pendek tentang hubungan Anda. Rekomendasi:<br>
+                • <em>“Dipertemukan oleh waktu, dipersatukan oleh tujuan.”</em><br>
+                • <em>“Tidak selalu mudah, tapi selalu memilih satu sama lain.”</em>
               </div>
               <div id="ed-story-list" style="display:flex; flex-direction:column; gap:15px;"></div>
-              <button class="filter-btn" onclick="addStoryItem()" style="width:100%;">+ Tambah Cerita</button>
+              <button class="filter-btn" onclick="addStoryItem()" style="width:100%;">+ Tambah Short Vibe</button>
             </div>
 
             <!-- 4. Galeri Foto -->
@@ -1631,7 +1644,7 @@
               <div id="ed-gallery-list"
                 style="display:grid; grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); gap:10px;"></div>
               <div style="margin-top:10px;">
-                <input type="file" id="ed-file-gallery" style="display:none;" onchange="handleGalleryUpload(this)">
+                <input type="file" id="ed-file-gallery" style="display:none;" accept="image/jpeg, image/jpg, image/png, image/webp" onchange="handleGalleryUpload(this)">
                 <button class="filter-btn" onclick="document.getElementById('ed-file-gallery').click()"
                   style="width:100%;">+ Tambah Foto Galeri</button>
               </div>
@@ -1641,22 +1654,10 @@
             <div class="stat-card"
               style="background:var(--bg2); border:1px solid var(--border); padding:24px; display:flex; flex-direction:column; gap:20px;">
               <div class="sec-title"
-                style="margin-bottom:10px; border-bottom:1px solid var(--border); padding-bottom:10px;">Hadiah Digital &
+                style="margin-bottom:10px; border-bottom:1px solid var(--border); padding-bottom:10px;">Hadiah Digital &amp;
                 Pengiriman</div>
-              <div class="form-row">
-                <div class="form-group">
-                  <label class="form-label">Nama Bank/Dompet</label>
-                  <input type="text" class="form-input" id="ed-gift-bank" placeholder="cth: BCA / Dana">
-                </div>
-                <div class="form-group">
-                  <label class="form-label">Nomor Rekening</label>
-                  <input type="text" class="form-input" id="ed-gift-acc">
-                </div>
-              </div>
-              <div class="form-group">
-                <label class="form-label">Nama Pemilik Rekening</label>
-                <input type="text" class="form-input" id="ed-gift-name">
-              </div>
+              <div id="ed-gift-accounts-list" style="display:flex; flex-direction:column; gap:12px;"></div>
+              <button class="filter-btn" type="button" onclick="addGiftAccountItem()" style="width:100%;">+ Tambah Rekening / E-Wallet</button>
               <div class="form-group">
                 <label class="form-label">Alamat Pengiriman Kado (Fisik)</label>
                 <textarea class="form-textarea" id="ed-gift-address" rows="2"
@@ -1800,6 +1801,112 @@
         </div>
       </div>
 
+      <!-- ===== PAGE: RSVP ===== -->
+      <div class="page" id="page-rsvp">
+        <div class="sec-header">
+          <div class="sec-title">Data RSVP (Konfirmasi Kehadiran)</div>
+          <div style="display:flex; gap:12px; align-items:center;">
+            <div style="margin:0; width:280px; position:relative; background:transparent;">
+              <span style="position:absolute; left:12px; top:50%; transform:translateY(-50%); opacity:0.5; font-size:14px;">🔍</span>
+              <input type="text" id="search-rsvp" placeholder="Cari nama tamu..." oninput="renderRSVPTable()" 
+                style="width:100%; padding:11px 15px 11px 38px; background:var(--bg3); border:1px solid var(--border); border-radius:10px; color:var(--text); font-size:12px; outline:none; transition:all 0.3s;"
+                onfocus="this.style.borderColor='var(--gold)'; this.style.boxShadow='0 0 0 2px rgba(240,180,41,0.1)'"
+                onblur="this.style.borderColor='var(--border)'; this.style.boxShadow='none'">
+            </div>
+            <button class="filter-btn" onclick="exportRSVPCsv()" style="background:var(--green); color:white; border:none; border-radius:10px; padding:11px 18px; font-weight:600; cursor:pointer;">📥 Export CSV</button>
+            <button class="filter-btn" onclick="initRSVPPage()" style="background:var(--bg3); border-radius:10px; padding:11px 18px; border:1px solid var(--border); color:var(--text); cursor:pointer;">🔄 Muat Ulang</button>
+            <select class="form-select" id="rsvp-select-pesanan" onchange="loadRSVPPage(this.value)" style="width:220px; border-radius:10px; padding:11px; background:var(--bg3); border:1px solid var(--border); color:var(--text); cursor:pointer;">
+              <option value="">Pilih Pesanan...</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="rsvp-content" style="display:none; padding-top:20px;">
+          <!-- Statistik RSVP -->
+          <div class="stats-grid" style="grid-template-columns: repeat(3, 1fr); margin-bottom:24px; display:grid; gap:20px;">
+            <div class="stat-card green" style="background:rgba(52,211,153,0.1); border:1px solid rgba(52,211,153,0.2);">
+              <span class="stat-icon">✅</span>
+              <div class="stat-val" id="rsvp-stat-hadir" style="color:var(--green)">0</div>
+              <div class="stat-lbl">Hadir</div>
+            </div>
+            <div class="stat-card red" style="background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2);">
+              <span class="stat-icon">❌</span>
+              <div class="stat-val" id="rsvp-stat-tidak" style="color:var(--red)">0</div>
+              <div class="stat-lbl">Tidak Hadir</div>
+            </div>
+            <div class="stat-card blue" style="background:rgba(59,130,246,0.1); border:1px solid rgba(59,130,246,0.2);">
+              <span class="stat-icon">👥</span>
+              <div class="stat-val" id="rsvp-stat-porsi" style="color:var(--blue)">0</div>
+              <div class="stat-lbl">Total Porsi</div>
+            </div>
+            <div class="stat-card gold" style="grid-column: span 3; background:rgba(240,180,41,0.05); flex-direction:row; justify-content:space-between; align-items:center; padding:15px 25px;">
+              <div style="flex:1;">
+                <div style="display:flex; justify-content:space-between; margin-bottom:8px; font-size:12px;">
+                  <span style="color:var(--text-mid)">Persentase Kehadiran</span>
+                  <span id="rsvp-pct-val" style="color:var(--gold); font-weight:bold;">0%</span>
+                </div>
+                <div style="width:100%; height:8px; background:var(--bg3); border-radius:10px; overflow:hidden;">
+                  <div id="rsvp-pct-bar" style="width:0%; height:100%; background:linear-gradient(90deg, var(--gold), #D4A06A); transition: width 0.5s ease;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tabel RSVP -->
+          <div class="table-wrap" style="background:var(--bg2); border-radius:16px; border:1px solid var(--border);">
+            <table style="width:100%; border-collapse:collapse;">
+              <thead>
+                <tr style="text-align:left; border-bottom:1px solid var(--border);">
+                  <th style="padding:15px; color:var(--text-dim); font-size:12px;">Nama Tamu</th>
+                  <th style="padding:15px; color:var(--text-dim); font-size:12px;">Status</th>
+                  <th style="padding:15px; color:var(--text-dim); font-size:12px;">Porsi</th>
+                  <th style="padding:15px; color:var(--text-dim); font-size:12px;">Waktu Kirim</th>
+                  <th style="padding:15px; color:var(--text-dim); font-size:12px;">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="rsvp-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== PAGE: UCAPAN ===== -->
+      <div class="page" id="page-ucapan">
+        <div class="sec-header">
+          <div class="sec-title">Manajemen Ucapan & Doa</div>
+          <div style="display:flex; gap:12px; align-items:center;">
+            <div style="margin:0; width:280px; position:relative; background:transparent;">
+              <span style="position:absolute; left:12px; top:50%; transform:translateY(-50%); opacity:0.5; font-size:14px;">🔍</span>
+              <input type="text" id="search-ucapan" placeholder="Cari pesan atau nama..." oninput="renderUcapanTable()" 
+                style="width:100%; padding:11px 15px 11px 38px; background:var(--bg3); border:1px solid var(--border); border-radius:10px; color:var(--text); font-size:12px; outline:none; transition:all 0.3s;"
+                onfocus="this.style.borderColor='var(--gold)'; this.style.boxShadow='0 0 0 2px rgba(240,180,41,0.1)'"
+                onblur="this.style.borderColor='var(--border)'; this.style.boxShadow='none'">
+            </div>
+            <button class="filter-btn" onclick="exportUcapanCsv()" style="background:var(--green); color:white; border:none; border-radius:10px; padding:11px 18px; font-weight:600; cursor:pointer;">📥 Export CSV</button>
+            <button class="filter-btn" onclick="initUcapanPage()" style="background:var(--bg3); border-radius:10px; padding:11px 18px; border:1px solid var(--border); color:var(--text); cursor:pointer;">🔄 Muat Ulang</button>
+            <select class="form-select" id="ucapan-select-pesanan" onchange="loadUcapanPage(this.value)" style="width:220px; border-radius:10px; padding:11px; background:var(--bg3); border:1px solid var(--border); color:var(--text); cursor:pointer;">
+              <option value="">Pilih Pesanan...</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="ucapan-content" style="display:none; padding-top:20px;">
+          <div class="table-wrap" style="background:var(--bg2); border-radius:16px; border:1px solid var(--border);">
+            <table style="width:100%; border-collapse:collapse;">
+              <thead>
+                <tr style="text-align:left; border-bottom:1px solid var(--border);">
+                  <th style="padding:15px; color:var(--text-dim); font-size:12px;">Nama Tamu</th>
+                  <th style="padding:15px; color:var(--text-dim); font-size:12px;">Pesan Ucapan & Doa</th>
+                  <th style="padding:15px; color:var(--text-dim); font-size:12px;">Waktu</th>
+                  <th style="padding:15px; color:var(--text-dim); font-size:12px;">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="ucapan-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
     </div><!-- end .main -->
   </div><!-- end #app -->
 
@@ -1924,6 +2031,44 @@
     </div>
   </div>
 
+  <!-- Crop Modal -->
+  <div class="modal-overlay" id="crop-modal" style="z-index:9999;">
+    <div class="modal" style="max-width:440px; padding:0; border-radius:12px; overflow:hidden;">
+      <div class="modal-head" style="padding:16px 20px;">
+        <div class="modal-title" style="display:flex; align-items:center; gap:8px; font-size:14px; font-weight:600;">
+          <span style="font-size:16px;">✂️</span> Bingkai & Potong Foto
+        </div>
+        <button class="modal-close" onclick="closeCropModal()" style="border-radius:4px;">×</button>
+      </div>
+      
+      <div style="padding:20px;">
+        <p style="font-size:11px; color:var(--text-dim); margin:0 0 16px; line-height:1.4;">
+          Geser foto di dalam bingkai untuk memposisikan, gunakan slider di bawah untuk memperbesar/memperkecil.
+        </p>
+        
+        <!-- Crop Area Container -->
+        <div id="crop-view-container" style="width:100%; height:260px; background:#0f172a; border-radius:8px; display:flex; align-items:center; justify-content:center; overflow:hidden; position:relative; cursor:move; user-select:none; border:1px solid var(--border);">
+          <div id="crop-frame" style="width:180px; height:180px; border:2px dashed var(--gold); box-shadow:0 0 0 9999px rgba(15, 23, 42, 0.75); position:relative; pointer-events:none; z-index:2; transition: all 0.2s;"></div>
+          <img id="crop-image" src="" style="position:absolute; transform-origin:center; z-index:1; max-width:none; pointer-events:none; left:50%; top:50%; transform:translate(-50%, -50%) scale(1);">
+        </div>
+        
+        <!-- Controls -->
+        <div style="margin-top:20px; display:flex; flex-direction:column; gap:12px;">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <label style="font-size:12px; color:var(--text); width:50px;">🔍 Zoom:</label>
+            <input type="range" id="crop-zoom" min="0.5" max="3" step="0.05" value="1" style="flex:1; accent-color:var(--gold); cursor:pointer;">
+            <span id="crop-zoom-val" style="font-size:11px; color:var(--text-dim); width:30px; text-align:right;">1.0x</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="modal-foot" style="padding:16px 20px; display:flex; justify-content:end; gap:10px; background:var(--bg3); border-top:1px solid var(--border);">
+        <button class="btn-cancel" onclick="closeCropModal()" style="margin:0; padding:8px 16px; font-size:12px;">Batal</button>
+        <button class="btn-save" id="btn-crop-save" style="margin:0; padding:8px 16px; font-size:12px;">Potong & Simpan</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast -->
   <div class="toast" id="toast">
     <span class="toast-icon" id="toast-icon">✓</span>
@@ -1945,6 +2090,295 @@
     let editId = null;
     let filterStatus = 'semua';
 
+    // ===== SUPABASE INITIALIZATION =====
+    let supabaseClient = null;
+    const SUPABASE_URL = 'https://wbszcorktzlvjvafniat.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_I7RMXV2gCoPVqg6HXDNDHA_ow1CdoU3';
+
+    if (typeof window.supabase !== 'undefined') {
+      try {
+        supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+        console.log('☁️ Supabase Cloud Database initialized in Admin Panel');
+      } catch (err) {
+        console.error('⚠️ Supabase initialization failed in Admin:', err);
+      }
+    }
+
+    async function syncPesananToSupabase(p) {
+      if (!supabaseClient || !p) return;
+      try {
+        console.log('☁️ Syncing order to Supabase:', p.id);
+        const { error } = await supabaseClient
+          .from('pesanan')
+          .upsert({
+            id: p.id,
+            pria: p.pria || '',
+            wanita: p.wanita || '',
+            wa: p.wa || '',
+            tglnikah: p.tglnikah || '',
+            template: p.template || '',
+            paket: p.paket || '',
+            status: p.status || '',
+            bayar: p.bayar || '',
+            tglpesan: p.tglpesan || '',
+            deadline: p.deadline || '',
+            catatan: p.catatan || '',
+            akadTgl: p.akadTgl || '',
+            akadJam: p.akadJam || '',
+            akadLokasi: p.akadLokasi || '',
+            akadLink: p.akadLink || '',
+            resepsiTgl: p.resepsiTgl || '',
+            resepsiJam: p.resepsiJam || '',
+            resepsiLokasi: p.resepsiLokasi || '',
+            resepsiLink: p.resepsiLink || '',
+            music: p.music || '',
+            quote: p.quote || '',
+            quoteRef: p.quoteRef || '',
+            priaFather: p.priaFather || '',
+            priaMother: p.priaMother || '',
+            wanitaFather: p.wanitaFather || '',
+            wanitaMother: p.wanitaMother || '',
+            priaIg: p.priaIg || '',
+            wanitaIg: p.wanitaIg || '',
+            giftBank: p.giftBank || '',
+            giftAcc: p.giftAcc || '',
+            giftName: p.giftName || '',
+            giftAddress: p.giftAddress || '',
+            cover: p.cover || '',
+            priaPhoto: p.priaPhoto || '',
+            wanitaPhoto: p.wanitaPhoto || '',
+            stories: p.stories || [],
+            gallery: p.gallery || []
+          });
+        if (error) {
+          console.error('Supabase sync error:', error);
+          showToast('⚠️', 'Gagal sinkronisasi data ke Cloud.');
+        } else {
+          console.log('☁️ Synced successfully to Cloud for ID:', p.id);
+          showToast('☁️', `Cloud Database ${p.id} disinkronkan!`);
+        }
+      } catch (err) {
+        console.error('Supabase catch error:', err);
+      }
+    }
+
+    async function deletePesananFromSupabase(id) {
+      if (!supabaseClient) return;
+      try {
+        const { error } = await supabaseClient
+          .from('pesanan')
+          .delete()
+          .eq('id', id);
+        if (error) {
+          console.error('Supabase delete error:', error);
+        } else {
+          console.log('☁️ Deleted successfully from Cloud for ID:', id);
+        }
+      } catch (err) {
+        console.error('Supabase delete catch:', err);
+      }
+    }
+
+    function cleanBgUrl(bgStr) {
+      if (!bgStr || bgStr === 'none') return '';
+      let s = bgStr.trim();
+      if (s.startsWith('url(')) {
+        s = s.substring(4, s.length - 1);
+      }
+      if ((s.startsWith('"') && s.endsWith('"')) || (s.startsWith("'") && s.endsWith("'"))) {
+        s = s.substring(1, s.length - 1);
+      }
+      return s.trim();
+    }
+
+    function clearStorageAndReset() {
+      if (confirm("Apakah Anda yakin ingin menghapus seluruh foto kustom dan mereset memori penyimpanan? Ini akan membersihkan memori browser Anda dan mengembalikan data demo awal untuk mengosongkan ruang.")) {
+        localStorage.removeItem('ns_pesanan');
+        location.reload();
+      }
+    }
+
+    function compressImage(file, maxWidth, maxHeight, quality, callback) {
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = new Image();
+        img.onload = function () {
+          let width = img.width;
+          let height = img.height;
+          if (width > height) {
+            if (width > maxWidth) { height *= maxWidth / width; width = maxWidth; }
+          } else {
+            if (height > maxHeight) { width *= maxHeight / height; height = maxHeight; }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+          callback(canvas.toDataURL('image/jpeg', quality));
+        };
+        img.onerror = function() {
+          callback(e.target.result); // Fallback to raw base64 if canvas drawing fails
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // ===== CROP MODAL CONTROLLER =====
+    let activeCropCallback = null;
+    let isDraggingCrop = false;
+    let startCropX = 0, startCropY = 0;
+    let imgCropX = 0, imgCropY = 0;
+    let cropZoom = 1.0;
+
+    const cropContainer = document.getElementById('crop-view-container');
+    const cropImgEl = document.getElementById('crop-image');
+    const cropZoomInput = document.getElementById('crop-zoom');
+    const cropZoomVal = document.getElementById('crop-zoom-val');
+
+    cropContainer.addEventListener('mousedown', (e) => {
+      isDraggingCrop = true;
+      startCropX = e.clientX - imgCropX;
+      startCropY = e.clientY - imgCropY;
+      cropContainer.style.cursor = 'grabbing';
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      if (!isDraggingCrop) return;
+      imgCropX = e.clientX - startCropX;
+      imgCropY = e.clientY - startCropY;
+      updateCropImageStyle();
+    });
+
+    window.addEventListener('mouseup', () => {
+      if (isDraggingCrop) {
+        isDraggingCrop = false;
+        cropContainer.style.cursor = 'move';
+      }
+    });
+
+    // Touch Support for mobile compatibility
+    cropContainer.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 1) {
+        isDraggingCrop = true;
+        startCropX = e.touches[0].clientX - imgCropX;
+        startCropY = e.touches[0].clientY - imgCropY;
+      }
+    });
+
+    window.addEventListener('touchmove', (e) => {
+      if (!isDraggingCrop) return;
+      imgCropX = e.touches[0].clientX - startCropX;
+      imgCropY = e.touches[0].clientY - startCropY;
+      updateCropImageStyle();
+    });
+
+    window.addEventListener('touchend', () => {
+      isDraggingCrop = false;
+    });
+
+    cropZoomInput.addEventListener('input', () => {
+      cropZoom = parseFloat(cropZoomInput.value);
+      cropZoomVal.textContent = cropZoom.toFixed(1) + 'x';
+      updateCropImageStyle();
+    });
+
+    function updateCropImageStyle() {
+      cropImgEl.style.transform = `translate(calc(-50% + ${imgCropX}px), calc(-50% + ${imgCropY}px)) scale(${cropZoom})`;
+    }
+
+    function openCropModal(src, type, callback) {
+      const modal = document.getElementById('crop-modal');
+      const frame = document.getElementById('crop-frame');
+
+      // Reset values
+      imgCropX = 0;
+      imgCropY = 0;
+      cropZoom = 1.0;
+      cropZoomInput.value = 1;
+      cropZoomVal.textContent = '1.0x';
+      activeCropCallback = callback;
+
+      // Adjust frame style
+      if (type === 'circle') {
+        frame.style.borderRadius = '50%';
+        frame.style.width = '180px';
+        frame.style.height = '180px';
+      } else { // rect
+        frame.style.borderRadius = '8px';
+        frame.style.width = '90%';
+        frame.style.height = '140px';
+      }
+
+      cropImgEl.onload = () => {
+        updateCropImageStyle();
+        modal.classList.add('open');
+      };
+      cropImgEl.src = src;
+    }
+
+    function closeCropModal() {
+      document.getElementById('crop-modal').classList.remove('open');
+    }
+
+    document.getElementById('btn-crop-save').addEventListener('click', () => {
+      const frame = document.getElementById('crop-frame');
+      
+      const frameRect = frame.getBoundingClientRect();
+      const imgRect = cropImgEl.getBoundingClientRect();
+      
+      const dx = frameRect.left - imgRect.left;
+      const dy = frameRect.top - imgRect.top;
+      const w = frameRect.width;
+      const h = frameRect.height;
+      
+      const imgW = imgRect.width;
+      const imgH = imgRect.height;
+      
+      const xRatio = dx / imgW;
+      const yRatio = dy / imgH;
+      const wRatio = w / imgW;
+      const hRatio = h / imgH;
+      
+      const canvas = document.createElement('canvas');
+      if (frame.style.borderRadius === '50%') {
+        canvas.width = 400;
+        canvas.height = 400;
+      } else {
+        canvas.width = 800;
+        canvas.height = 450;
+      }
+      
+      const ctx = canvas.getContext('2d');
+      
+      const sx = xRatio * cropImgEl.naturalWidth;
+      const sy = yRatio * cropImgEl.naturalHeight;
+      const sw = wRatio * cropImgEl.naturalWidth;
+      const sh = hRatio * cropImgEl.naturalHeight;
+      
+      try {
+        ctx.drawImage(cropImgEl, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
+        const croppedDataUrl = canvas.toDataURL('image/jpeg', 0.8);
+        
+        if (activeCropCallback) {
+          activeCropCallback(croppedDataUrl);
+        }
+        closeCropModal();
+      } catch (err) {
+        console.error("Cropping failed:", err);
+        showToast('❌', 'Gagal memotong foto. Pastikan gambar valid.');
+      }
+    });
+
+    // Auto-clean any legacy corrupted image values that contain 'url('
+    pesanan.forEach(p => {
+      if (p.cover && p.cover.includes('url(')) p.cover = cleanBgUrl(p.cover);
+      if (p.priaPhoto && p.priaPhoto.includes('url(')) p.priaPhoto = cleanBgUrl(p.priaPhoto);
+      if (p.wanitaPhoto && p.wanitaPhoto.includes('url(')) p.wanitaPhoto = cleanBgUrl(p.wanitaPhoto);
+    });
+    save();
+
     // Seed demo data kalau kosong
     if (pesanan.length === 0) {
       const now = new Date();
@@ -1964,8 +2398,16 @@
       save();
     }
 
-    function save() {
-      localStorage.setItem('ns_pesanan', JSON.stringify(pesanan));
+    function save(pToSync) {
+      try {
+        localStorage.setItem('ns_pesanan', JSON.stringify(pesanan));
+        if (pToSync) {
+          syncPesananToSupabase(pToSync);
+        }
+      } catch (err) {
+        console.error("Storage error:", err);
+        showToast('⚠️', 'Gagal menyimpan! Memori browser penuh. Silakan kompres foto Anda (Maks. 2MB) dan coba lagi.');
+      }
     }
 
     function genId() {
@@ -1993,9 +2435,43 @@
     }
 
     // ===== INIT =====
-    function initApp() {
+    async function initApp() {
       updateTopbarDate();
       setInterval(updateTopbarDate, 60000);
+
+      // Fetch dynamic order data from Supabase Cloud Database!
+      if (supabaseClient) {
+        try {
+          showToast('⏳', 'Menyinkronkan Cloud Database...');
+          const { data: cloudPesanan, error } = await supabaseClient
+            .from('pesanan')
+            .select('*');
+            
+          if (!error && cloudPesanan) {
+            console.log('☁️ Loaded pesanan list from Supabase:', cloudPesanan);
+            
+            // Merge cloud orders with local orders (cloud overwrites local for matches)
+            let localPesanan = JSON.parse(localStorage.getItem('ns_pesanan') || '[]');
+            cloudPesanan.forEach(cp => {
+              const idx = localPesanan.findIndex(lp => lp.id === cp.id);
+              if (idx !== -1) {
+                localPesanan[idx] = { ...localPesanan[idx], ...cp };
+              } else {
+                localPesanan.push(cp);
+              }
+            });
+            
+            pesanan = localPesanan;
+            localStorage.setItem('ns_pesanan', JSON.stringify(pesanan));
+            showToast('☁️', 'Database Cloud berhasil disinkronkan!');
+          } else {
+            console.error('Supabase fetch error:', error);
+          }
+        } catch (err) {
+          console.error('Supabase setup error:', err);
+        }
+      }
+
       renderAll();
     }
 
@@ -2006,17 +2482,71 @@
     }
 
     function renderAll() {
-      renderStats();
-      renderBarChart();
-      renderDonut();
-      renderRecentTable();
-      renderPesananTable();
-      renderKlienTable();
-      renderTemplateStats();
-      renderKeuangan();
-      initEditor();
-      initTamuPage();
-      updateBadge();
+      const tasks = [
+        { name: 'Stats', fn: renderStats },
+        { name: 'BarChart', fn: renderBarChart },
+        { name: 'Donut', fn: renderDonut },
+        { name: 'Recent', fn: renderRecentTable },
+        { name: 'Pesanan', fn: renderPesananTable },
+        { name: 'Klien', fn: renderKlienTable },
+        { name: 'TmplStats', fn: renderTemplateStats },
+        { name: 'Keuangan', fn: renderKeuangan },
+        { name: 'Editor', fn: initEditor },
+        { name: 'Tamu', fn: initTamuPage },
+        { name: 'RSVP', fn: initRSVPPage },
+        { name: 'Ucapan', fn: initUcapanPage },
+        { name: 'Badge', fn: updateBadge }
+      ];
+
+      tasks.forEach(t => {
+        try {
+          if (typeof t.fn === 'function') t.fn();
+        } catch (err) {
+          console.warn(`Render Task [${t.name}] failed:`, err);
+        }
+      });
+    }
+
+    // ===== REAL-TIME SYNC ACROSS TABS =====
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'ns_pesanan') {
+        pesanan = JSON.parse(e.newValue || '[]');
+        const activePage = document.querySelector('.page.active')?.id;
+        if (activePage === 'page-rsvp') renderRSVPTable();
+        if (activePage === 'page-ucapan') renderUcapanTable();
+        if (activePage === 'page-pesanan') renderPesananTable();
+        if (activePage === 'page-dashboard') { renderStats(); renderRecentTable(); }
+        showToast('🔔', 'Data diperbarui otomatis');
+      }
+    });
+
+    // ===== EMERGENCY FIX: MERGE RSVP BY NAME =====
+    function fixRSVPMismatch() {
+      let data = JSON.parse(localStorage.getItem('ns_pesanan') || '[]');
+      let count = 0;
+      
+      // Cari data yang punya rsvp tapi mungkin ID-nya lama
+      data.forEach(p => {
+        if (p.rsvp && p.rsvp.length > 0) {
+          // Cari pesanan aktif dengan nama pria yang sama
+          const target = data.find(x => x.pria === p.pria && x.id !== p.id);
+          if (target) {
+            if (!target.rsvp) target.rsvp = [];
+            target.rsvp = [...target.rsvp, ...p.rsvp];
+            p.rsvp = []; // Pindahkan
+            count++;
+          }
+        }
+      });
+
+      if (count > 0) {
+        localStorage.setItem('ns_pesanan', JSON.stringify(data));
+        pesanan = data;
+        renderAll();
+        showToast('✅', `${count} data RSVP disinkronkan!`);
+      } else {
+        showToast('ℹ️', 'Data sudah sinkron');
+      }
     }
 
     // ===== STATS =====
@@ -2025,16 +2555,60 @@
       const selesai = pesanan.filter(p => p.status === 'Selesai').length;
       const proses = pesanan.filter(p => p.status === 'Proses' || p.status === 'Revisi').length;
       const baru = pesanan.filter(p => p.status === 'Baru').length;
-      const revenue = pesanan.filter(p => p.bayar === 'Lunas').reduce((s, p) => s + PAKET_HARGA[p.paket], 0);
+      
+      const allRsvp = pesanan.reduce((sum, p) => sum + (p.rsvp ? p.rsvp.length : 0), 0);
+      const allPorsi = pesanan.reduce((sum, p) => sum + (p.rsvp ? p.rsvp.reduce((a,r) => a + (parseInt(r.porsi)||0), 0) : 0), 0);
+      const allUcapan = pesanan.reduce((sum, p) => sum + (p.ucapan ? p.ucapan.length : 0), 0);
 
       document.getElementById('s-total').textContent = total;
       document.getElementById('s-selesai').textContent = selesai;
       document.getElementById('s-proses').textContent = proses;
       document.getElementById('s-baru').textContent = baru;
-      document.getElementById('s-revenue').textContent = (revenue / 1000).toFixed(0);
+      document.getElementById('s-rsvp').textContent = allRsvp;
+      document.getElementById('s-delta-rsvp').textContent = `${allPorsi} porsi`;
+      document.getElementById('s-ucapan').textContent = allUcapan;
+
       document.getElementById('s-delta-total').textContent = `+${total}`;
       document.getElementById('s-delta-proses').textContent = proses > 0 ? `${proses} aktif` : '';
-      document.getElementById('s-delta-rev').textContent = `+${(revenue / 1000).toFixed(0)}rb`;
+    }
+
+    // ===== EXPORT CSV =====
+    function downloadCSV(csv, filename) {
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement("a");
+      const url = URL.createObjectURL(blob);
+      link.setAttribute("href", url);
+      link.setAttribute("download", filename);
+      link.style.visibility = 'hidden';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    function exportRSVPCsv() {
+      if (!currentRSVPPesananId) { showToast('⚠️', 'Pilih pesanan dahulu'); return; }
+      const p = pesanan.find(x => x.id === currentRSVPPesananId);
+      const list = p ? (p.rsvp || []) : [];
+      if (list.length === 0) { showToast('⚠️', 'Belum ada data untuk diexport'); return; }
+
+      let csv = 'Nama Tamu,Status,Jumlah Porsi,Waktu Kirim\n';
+      list.forEach(r => {
+        csv += `"${r.name}","${r.status}",${r.porsi},"${r.timestamp}"\n`;
+      });
+      downloadCSV(csv, `RSVP_${p.pria}_${p.wanita}.csv`);
+    }
+
+    function exportUcapanCsv() {
+      if (!currentUcapanPesananId) { showToast('⚠️', 'Pilih pesanan dahulu'); return; }
+      const p = pesanan.find(x => x.id === currentUcapanPesananId);
+      const list = p ? (p.ucapan || []) : [];
+      if (list.length === 0) { showToast('⚠️', 'Belum ada data untuk diexport'); return; }
+
+      let csv = 'Nama Tamu,Pesan Ucapan,Waktu\n';
+      list.forEach(u => {
+        csv += `"${u.name}","${u.message.replace(/"/g, '""')}","${u.timestamp}"\n`;
+      });
+      downloadCSV(csv, `Ucapan_${p.pria}_${p.wanita}.csv`);
     }
 
     function updateBadge() {
@@ -2240,11 +2814,27 @@
 
     // ===== NAVIGATION =====
     function goPage(name, el) {
+      // Ambil data terbaru dari localStorage agar sinkron dengan RSVP/Ucapan baru
+      pesanan = JSON.parse(localStorage.getItem('ns_pesanan') || '[]');
+      
       document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
       document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-      document.getElementById('page-' + name).classList.add('active');
+      
+      const pageEl = document.getElementById('page-' + name);
+      if (pageEl) pageEl.classList.add('active');
       if (el) el.classList.add('active');
-      const titles = { dashboard: 'Dashboard', pesanan: 'Pesanan', klien: 'Data Klien', template: 'Template', keuangan: 'Pendapatan', editor: 'Editor Undangan', tamu: 'Manajemen Tamu' };
+      
+      const titles = { 
+        dashboard: 'Dashboard', 
+        pesanan: 'Pesanan', 
+        klien: 'Data Klien', 
+        template: 'Template', 
+        keuangan: 'Pendapatan', 
+        editor: 'Editor Undangan', 
+        tamu: 'Manajemen Tamu',
+        rsvp: 'Data RSVP',
+        ucapan: 'Ucapan & Doa'
+      };
       document.getElementById('page-title').textContent = titles[name] || name;
 
       // Re-render on switch
@@ -2254,10 +2844,15 @@
       if (name === 'keuangan') renderKeuangan();
       if (name === 'editor') initEditor();
       if (name === 'tamu') initTamuPage();
+      if (name === 'rsvp') initRSVPPage();
+      if (name === 'ucapan') initUcapanPage();
       if (name === 'dashboard') { renderStats(); renderBarChart(); renderDonut(); renderRecentTable(); }
 
       // Close sidebar on mobile
-      if (window.innerWidth <= 768) document.getElementById('sidebar').classList.remove('open');
+      if (window.innerWidth <= 768) {
+        const sidebar = document.getElementById('sidebar');
+        if (sidebar) sidebar.classList.remove('open');
+      }
     }
 
     function toggleSidebar() {
@@ -2317,13 +2912,12 @@
     }
 
     function savePesanan() {
+      // Pastikan ambil data terbaru dulu dari localStorage
+      pesanan = JSON.parse(localStorage.getItem('ns_pesanan') || '[]');
+      
       const pria = document.getElementById('f-pria').value.trim();
       const wanita = document.getElementById('f-wanita').value.trim();
       if (!pria || !wanita) { showToast('⚠️', 'Nama mempelai tidak boleh kosong'); return; }
-
-      const now = new Date().toISOString().split('T')[0];
-      const deadline = new Date(); deadline.setDate(deadline.getDate() + 2);
-      const dlStr = deadline.toISOString().split('T')[0];
 
       const data = {
         pria, wanita,
@@ -2342,21 +2936,34 @@
         resepsiJam: document.getElementById('f-resepsi-jam').value.trim(),
         resepsiLokasi: document.getElementById('f-resepsi-lokasi').value.trim(),
         resepsiLink: document.getElementById('f-resepsi-link').value.trim(),
-        tglpesan: now,
-        deadline: dlStr,
       };
 
       if (editId) {
         const idx = pesanan.findIndex(p => p.id === editId);
-        pesanan[idx] = { ...pesanan[idx], ...data };
-        showToast('✅', 'Pesanan berhasil diupdate');
+        if (idx !== -1) {
+          // Merge data baru dengan data lama (menjaga ID, tglpesan, deadline, rsvp, ucapan, gallery)
+          pesanan[idx] = { ...pesanan[idx], ...data };
+          showToast('✅', `Pesanan ${editId} berhasil diupdate`);
+        }
       } else {
+        const now = new Date().toISOString().split('T')[0];
+        const deadline = new Date(); deadline.setDate(deadline.getDate() + 2);
+        const dlStr = deadline.toISOString().split('T')[0];
+        
         data.id = genId();
+        data.tglpesan = now;
+        data.deadline = dlStr;
+        data.rsvp = [];
+        data.ucapan = [];
+        data.gallery = [];
+        data.stories = [];
+        
         pesanan.unshift(data);
         showToast('✅', 'Pesanan baru berhasil ditambahkan');
       }
 
-      save();
+      let syncedData = editId ? pesanan.find(p => p.id === editId) : data;
+      save(syncedData);
       closeModal();
       renderAll();
     }
@@ -2365,18 +2972,26 @@
       if (!confirm(`Hapus pesanan ${id}?`)) return;
       pesanan = pesanan.filter(p => p.id !== id);
       save();
+      deletePesananFromSupabase(id);
       renderAll();
       showToast('🗑️', 'Pesanan dihapus');
     }
 
     function quickStatus(id) {
+      // Pastikan ambil data terbaru dulu
+      pesanan = JSON.parse(localStorage.getItem('ns_pesanan') || '[]');
       const order = ['Baru', 'Proses', 'Revisi', 'Selesai'];
       const p = pesanan.find(x => x.id === id);
-      const next = order[(order.indexOf(p.status) + 1) % order.length];
+      if (!p) {
+        showToast('⚠️', 'Pesanan tidak ditemukan');
+        return;
+      }
+      const currentIdx = order.indexOf(p.status);
+      const next = order[(currentIdx + 1) % order.length];
       p.status = next;
-      save();
+      save(p);
       renderAll();
-      showToast('▶', `Status → ${next}`);
+      showToast('▶', `Status ${id} → ${next}`);
     }
 
     // ===== TOAST =====
@@ -2417,14 +3032,21 @@
       }
 
       if (input.files && input.files[0]) {
-        const reader = new FileReader();
-        reader.onload = e => {
-          p.gallery.push(e.target.result);
-          renderGalleryEditor();
-          updateMockPreview();
+        const file = input.files[0];
+        showToast('⏳', 'Sedang memproses & mengompres foto...');
+        
+        compressImage(file, 1600, 1600, 0.85, (compressedDataUrl) => {
+          try {
+            p.gallery.push(compressedDataUrl);
+            save(p);
+            renderGalleryEditor();
+            updateMockPreview();
+            showToast('✅', 'Foto galeri berhasil dikompres & disimpan!');
+          } catch (err) {
+            showToast('⚠️', 'Gagal menyimpan foto galeri, memori penuh.');
+          }
           input.value = '';
-        };
-        reader.readAsDataURL(input.files[0]);
+        });
       }
     }
 
@@ -2432,6 +3054,7 @@
       const idx = pesanan.findIndex(x => x.id === currentEdPesananId);
       if (idx === -1) return;
       pesanan[idx].gallery.splice(i, 1);
+      save(pesanan[idx]);
       renderGalleryEditor();
       updateMockPreview();
     }
@@ -2442,6 +3065,204 @@
       document.getElementById('toast-msg').textContent = msg;
       t.classList.add('show');
       setTimeout(() => t.classList.remove('show'), 2800);
+    }
+
+    function initRSVPPage() {
+      pesanan = JSON.parse(localStorage.getItem('ns_pesanan') || '[]');
+      const sel = document.getElementById('rsvp-select-pesanan');
+      if (!sel) return;
+      const prev = sel.value;
+      sel.innerHTML = '<option value="">Pilih Pesanan...</option>' +
+        pesanan.map(p => `<option value="${p.id}" ${p.id === prev ? 'selected' : ''}>${p.id} — ${p.pria} & ${p.wanita}</option>`).join('');
+      if (prev) loadRSVPPage(prev);
+    }
+
+    async function loadRSVPPage(id) {
+      currentRSVPPesananId = id;
+      if (!id) {
+        document.getElementById('rsvp-content').style.display = 'none';
+        return;
+      }
+      document.getElementById('rsvp-content').style.display = 'block';
+
+      if (supabaseClient) {
+        try {
+          const { data: liveWishes, error } = await supabaseClient
+            .from('ucapan')
+            .select('*')
+            .eq('order_id', id)
+            .order('created_at', { ascending: false });
+          if (!error && liveWishes) {
+            const p = pesanan.find(x => x.id === id);
+            if (p) {
+              p.rsvp = liveWishes.map(w => ({
+                name: w.name,
+                status: w.attendance || 'Hadir',
+                porsi: w.guests || 1,
+                timestamp: w.created_at,
+                cloudId: w.id
+              }));
+            }
+          }
+        } catch (err) {
+          console.error('Error fetching live RSVPs:', err);
+        }
+      }
+
+      renderRSVPTable();
+    }
+
+    function renderRSVPTable() {
+      const p = pesanan.find(x => x.id === currentRSVPPesananId);
+      const allList = p ? (p.rsvp || []) : [];
+      const q = (document.getElementById('search-rsvp')?.value || '').toLowerCase();
+      const list = allList.filter(r => r.name.toLowerCase().includes(q));
+      
+      const tbody = document.getElementById('rsvp-tbody');
+      
+      const hadir = allList.filter(r => r.status === 'Hadir').length;
+      const tidak = allList.filter(r => r.status === 'Tidak Hadir').length;
+      const porsi = allList.reduce((acc, r) => acc + (parseInt(r.porsi) || 0), 0);
+      const total = allList.length || 1;
+      const pct = Math.round((hadir / total) * 100);
+
+      document.getElementById('rsvp-stat-hadir').textContent = hadir;
+      document.getElementById('rsvp-stat-tidak').textContent = tidak;
+      document.getElementById('rsvp-stat-porsi').textContent = porsi;
+      document.getElementById('rsvp-pct-val').textContent = pct + '%';
+      document.getElementById('rsvp-pct-bar').style.width = pct + '%';
+
+      tbody.innerHTML = list.map((r, i) => `
+        <tr style="border-bottom:1px solid var(--border);">
+          <td style="padding:15px; font-weight:500;">${r.name}</td>
+          <td style="padding:15px;"><span class="badge ${r.status === 'Hadir' ? 'badge-selesai' : 'badge-belum'}">${r.status}</span></td>
+          <td style="padding:15px; color:var(--gold);">${r.porsi} orang</td>
+          <td style="padding:15px; font-size:11px; color:var(--text-dim);">${new Date(r.timestamp).toLocaleString('id-ID')}</td>
+          <td style="padding:15px;"><button class="act-btn danger" onclick="deleteRSVP(${i})">🗑</button></td>
+        </tr>
+      `).join('') || `<tr><td colspan="5" style="text-align:center; padding:40px; color:var(--text-dim);">${q ? 'Tamu tidak ditemukan' : 'Belum ada data RSVP masuk'}</td></tr>`;
+    }
+
+    async function deleteRSVP(idx) {
+      if(!confirm('Hapus data RSVP ini?')) return;
+      const p = pesanan.find(x => x.id === currentRSVPPesananId);
+      const r = p.rsvp[idx];
+      p.rsvp.splice(idx, 1);
+      save();
+      
+      if (supabaseClient) {
+        try {
+          let req = supabaseClient.from('ucapan').delete();
+          if (r.cloudId) {
+             req = req.eq('id', r.cloudId);
+          } else {
+             req = req.eq('name', r.name).eq('order_id', p.id);
+          }
+          const { error } = await req;
+          if (!error) {
+            showToast('☁️', 'RSVP dihapus dari Cloud Database!');
+          } else {
+            console.error("Supabase Delete Error:", error);
+            showToast('⚠️', 'Gagal dihapus dari Cloud. Periksa izin akses (RLS) di Supabase.');
+          }
+        } catch (err) {
+          console.error(err);
+        }
+      }
+      renderRSVPTable();
+    }
+
+    function initUcapanPage() {
+      pesanan = JSON.parse(localStorage.getItem('ns_pesanan') || '[]');
+      const sel = document.getElementById('ucapan-select-pesanan');
+      if (!sel) return;
+      const prev = sel.value;
+      sel.innerHTML = '<option value="">Pilih Pesanan...</option>' +
+        pesanan.map(p => `<option value="${p.id}" ${p.id === prev ? 'selected' : ''}>${p.id} — ${p.pria} & ${p.wanita}</option>`).join('');
+      if (prev) loadUcapanPage(prev);
+    }
+
+    async function loadUcapanPage(id) {
+      currentUcapanPesananId = id;
+      if (!id) {
+        document.getElementById('ucapan-content').style.display = 'none';
+        return;
+      }
+      document.getElementById('ucapan-content').style.display = 'block';
+
+      if (supabaseClient) {
+        try {
+          const { data: liveWishes, error } = await supabaseClient
+            .from('ucapan')
+            .select('*')
+            .eq('order_id', id)
+            .order('created_at', { ascending: false });
+          if (!error && liveWishes) {
+            const p = pesanan.find(x => x.id === id);
+            if (p) {
+              p.ucapan = liveWishes
+                .filter(w => w.message && w.message.trim() !== '')
+                .map(w => ({
+                  name: w.name,
+                  message: w.message,
+                  timestamp: w.created_at,
+                  cloudId: w.id
+                }));
+            }
+          }
+        } catch (err) {
+          console.error('Error fetching live wishes:', err);
+        }
+      }
+
+      renderUcapanTable();
+    }
+
+    function renderUcapanTable() {
+      const p = pesanan.find(x => x.id === currentUcapanPesananId);
+      const allList = p ? (p.ucapan || []) : [];
+      const q = (document.getElementById('search-ucapan')?.value || '').toLowerCase();
+      const list = allList.filter(u => u.name.toLowerCase().includes(q) || u.message.toLowerCase().includes(q));
+      
+      const tbody = document.getElementById('ucapan-tbody');
+
+      tbody.innerHTML = list.map((u, i) => `
+        <tr style="border-bottom:1px solid var(--border);">
+          <td style="padding:15px; font-weight:600; color:var(--gold);">${u.name}</td>
+          <td style="padding:15px; font-size:13px; line-height:1.5; max-width:400px;">${u.message}</td>
+          <td style="padding:15px; font-size:11px; color:var(--text-dim);">${new Date(u.timestamp).toLocaleString('id-ID')}</td>
+          <td style="padding:15px;"><button class="act-btn danger" onclick="deleteUcapan(${i})">🗑</button></td>
+        </tr>
+      `).join('') || `<tr><td colspan="4" style="text-align:center; padding:40px; color:var(--text-dim);">${q ? 'Ucapan tidak ditemukan' : 'Belum ada ucapan & doa'}</td></tr>`;
+    }
+
+    async function deleteUcapan(idx) {
+      if(!confirm('Hapus ucapan ini?')) return;
+      const p = pesanan.find(x => x.id === currentUcapanPesananId);
+      const u = p.ucapan[idx];
+      p.ucapan.splice(idx, 1);
+      save();
+      
+      if (supabaseClient) {
+        try {
+          let req = supabaseClient.from('ucapan').delete();
+          if (u.cloudId) {
+             req = req.eq('id', u.cloudId);
+          } else {
+             req = req.eq('name', u.name).eq('order_id', p.id);
+          }
+          const { error } = await req;
+          if (!error) {
+            showToast('☁️', 'Ucapan dihapus dari Cloud Database!');
+          } else {
+            console.error("Supabase Delete Error:", error);
+            showToast('⚠️', 'Gagal dihapus dari Cloud. Periksa izin akses (RLS) di Supabase.');
+          }
+        } catch (err) {
+          console.error(err);
+        }
+      }
+      renderUcapanTable();
     }
 
     // ===== EDITOR LOGIC =====
@@ -2479,10 +3300,26 @@
       document.getElementById('ed-wanita-mother').value = p.wanitaMother || '';
       document.getElementById('ed-pria-ig').value = p.priaIg || '';
       document.getElementById('ed-wanita-ig').value = p.wanitaIg || '';
-      document.getElementById('ed-gift-bank').value = p.giftBank || '';
-      document.getElementById('ed-gift-acc').value = p.giftAcc || '';
-      document.getElementById('ed-gift-name').value = p.giftName || '';
       document.getElementById('ed-gift-address').value = p.giftAddress || '';
+
+      // Load multiple gift accounts
+      let giftAccounts = [];
+      try {
+        if (p.giftAcc && p.giftAcc.trim().startsWith('[')) {
+          giftAccounts = JSON.parse(p.giftAcc);
+        }
+      } catch (e) {
+        console.error('Error parsing multiple gift accounts on edit load:', e);
+      }
+      if (giftAccounts.length === 0 && (p.giftAcc || p.giftBank)) {
+        giftAccounts.push({
+          bank: p.giftBank || 'BCA',
+          acc: p.giftAcc || '',
+          name: p.giftName || '',
+          logo: p.giftLogo || ''
+        });
+      }
+      renderGiftAccountsEditor(giftAccounts);
 
       if (p.cover) document.getElementById('ed-preview-cover').style.backgroundImage = `url(${p.cover})`;
       else document.getElementById('ed-preview-cover').style.backgroundImage = 'none';
@@ -2496,6 +3333,47 @@
       renderStoryEditor(p.stories || []);
       renderGalleryEditor();
       updateMockPreview();
+    }
+
+    function renderGiftAccountsEditor(accounts = []) {
+      const container = document.getElementById('ed-gift-accounts-list');
+      container.innerHTML = '';
+      if (accounts.length === 0) {
+        addGiftAccountItem();
+      } else {
+        accounts.forEach(acc => addGiftAccountItem(acc));
+      }
+    }
+
+    function addGiftAccountItem(data = {}) {
+      const container = document.getElementById('ed-gift-accounts-list');
+      const item = document.createElement('div');
+      item.className = 'gift-account-editor-item';
+      item.style = 'background:rgba(255,255,255,0.04); padding:15px; border-radius:10px; border:1px solid var(--border); position:relative; margin-bottom:10px;';
+      item.innerHTML = `
+        <button type="button" onclick="this.parentElement.remove()" style="position:absolute; top:8px; right:10px; background:none; border:none; color:#ff4d4d; cursor:pointer; font-weight:bold;">✕</button>
+        <div class="form-row" style="margin-bottom:8px; display:flex; gap:10px;">
+          <div class="form-group" style="flex:1;">
+            <label class="form-label" style="font-size:11px;">Nama Bank/Dompet</label>
+            <input type="text" class="form-input gift-bank" value="${data.bank || ''}" placeholder="cth: BCA, Mandiri, Dana">
+          </div>
+          <div class="form-group" style="flex:1.2;">
+            <label class="form-label" style="font-size:11px;">Nomor Rekening/HP</label>
+            <input type="text" class="form-input gift-acc" value="${data.acc || ''}" placeholder="cth: 1234567890">
+          </div>
+        </div>
+        <div class="form-row" style="display:flex; gap:10px;">
+          <div class="form-group" style="flex: 1.5;">
+            <label class="form-label" style="font-size:11px;">Nama Pemilik Rekening</label>
+            <input type="text" class="form-input gift-name" value="${data.name || ''}" placeholder="cth: A.N. Julian Putra">
+          </div>
+          <div class="form-group" style="flex: 1;">
+            <label class="form-label" style="font-size:11px;">Path Logo Bank (Opsional)</label>
+            <input type="text" class="form-input gift-logo" value="${data.logo || ''}" placeholder="cth: ../assets/images/bca.png">
+          </div>
+        </div>
+      `;
+      container.appendChild(item);
     }
 
     function renderStoryEditor(stories = []) {
@@ -2517,17 +3395,17 @@
       item.innerHTML = `
         <button onclick="this.parentElement.remove()" style="position:absolute; top:10px; right:10px; background:none; border:none; color:#ff4d4d; cursor:pointer; font-weight:bold;">✕</button>
         <div class="form-group" style="margin-bottom:10px;">
-          <label class="form-label" style="font-size:11px;">Judul Cerita</label>
-          <input type="text" class="form-input st-title" value="${data.title || ''}" placeholder="cth: Pertama Bertemu">
+          <label class="form-label" style="font-size:11px;">Judul / Sub-vibe</label>
+          <input type="text" class="form-input st-title" value="${data.title || ''}" placeholder="cth: Short Vibe">
         </div>
         <div class="form-group" style="margin-bottom:10px;">
-          <label class="form-label" style="font-size:11px;">Teks Cerita</label>
-          <textarea class="form-textarea st-desc" rows="3" placeholder="Ceritakan momen ini...">${data.desc || ''}</textarea>
+          <label class="form-label" style="font-size:11px;">Kutipan / Deskripsi</label>
+          <textarea class="form-textarea st-desc" rows="3" placeholder="cth: Dipertemukan oleh waktu, dipersatukan oleh tujuan.">${data.desc || ''}</textarea>
         </div>
         <div class="form-group">
           <label class="form-label" style="font-size:11px;">Foto Momen (Opsional)</label>
           <div style="display:flex; gap:10px; align-items:center;">
-            <input type="file" style="display:none;" onchange="handleStoryPhotoUpload(this, '${id}')">
+            <input type="file" style="display:none;" accept="image/jpeg, image/jpg, image/png, image/webp" onchange="handleStoryPhotoUpload(this, '${id}')">
             <button class="filter-btn" style="padding:6px 12px; font-size:11px;" onclick="this.previousElementSibling.click()">📤 Upload Foto</button>
             <div id="prev-${id}" class="st-photo-prev" data-photo="${data.photo || data.img || ''}" 
                  style="width:45px; height:45px; background:var(--bg3) url('${data.photo || data.img || ''}') center/cover; border-radius:8px; border:1px solid var(--border);">
@@ -2540,14 +3418,42 @@
 
     function handleStoryPhotoUpload(input, id) {
       if (input.files && input.files[0]) {
-        const reader = new FileReader();
-        reader.onload = function (e) {
+        const file = input.files[0];
+        showToast('⏳', 'Sedang mengompres foto...');
+        
+        compressImage(file, 1600, 1600, 0.85, (compressedDataUrl) => {
           const prev = document.getElementById('prev-' + id);
-          prev.style.backgroundImage = `url('${e.target.result}')`;
-          prev.dataset.photo = e.target.result;
-        };
-        reader.readAsDataURL(input.files[0]);
+          prev.style.backgroundImage = `url('${compressedDataUrl}')`;
+          prev.dataset.photo = compressedDataUrl;
+          showToast('✅', 'Foto cerita terkompres & siap disimpan!');
+        });
       }
+    }
+
+    function exportActiveOrderData() {
+      if (!currentEdPesananId) {
+        showToast('⚠️', 'Pilih pesanan yang ingin diekspor terlebih dahulu.');
+        return;
+      }
+      const data = pesanan.find(p => p.id === currentEdPesananId);
+      if (!data) {
+        showToast('❌', 'Data pesanan tidak ditemukan.');
+        return;
+      }
+      
+      const jsonStr = JSON.stringify(data, null, 2);
+      const blob = new Blob([jsonStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'data.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      
+      showToast('📦', 'data.json berhasil diunduh! Taruh di folder undangan Anda.');
     }
 
     function saveEditorData() {
@@ -2575,20 +3481,34 @@
       p.wanitaMother = document.getElementById('ed-wanita-mother').value;
       p.priaIg = document.getElementById('ed-pria-ig').value;
       p.wanitaIg = document.getElementById('ed-wanita-ig').value;
-      p.giftBank = document.getElementById('ed-gift-bank').value;
-      p.giftAcc = document.getElementById('ed-gift-acc').value;
-      p.giftName = document.getElementById('ed-gift-name').value;
       p.giftAddress = document.getElementById('ed-gift-address').value;
+
+      const giftAccItems = document.querySelectorAll('.gift-account-editor-item');
+      const accounts = Array.from(giftAccItems).map(item => ({
+        bank: item.querySelector('.gift-bank').value || '',
+        acc: item.querySelector('.gift-acc').value || '',
+        name: item.querySelector('.gift-name').value || '',
+        logo: item.querySelector('.gift-logo') ? item.querySelector('.gift-logo').value || '' : ''
+      })).filter(acc => acc.bank || acc.acc); // Save non-empty ones
+
+      p.giftAcc = JSON.stringify(accounts);
+      if (accounts.length > 0) {
+        p.giftBank = accounts[0].bank;
+        p.giftName = accounts[0].name;
+      } else {
+        p.giftBank = '';
+        p.giftName = '';
+      }
 
       // Cover, photos handled by handleFileUpload but we double check
       const coverBg = document.getElementById('ed-preview-cover').style.backgroundImage;
-      if (coverBg && coverBg !== 'none') p.cover = coverBg.replace(/url\(['"]?(.*?)['"]?\)/, '$1');
+      if (coverBg && coverBg !== 'none') p.cover = cleanBgUrl(coverBg);
 
       const priaBg = document.getElementById('ed-preview-pria').style.backgroundImage;
-      if (priaBg && priaBg !== 'none') p.priaPhoto = priaBg.replace(/url\(['"]?(.*?)['"]?\)/, '$1');
+      if (priaBg && priaBg !== 'none') p.priaPhoto = cleanBgUrl(priaBg);
 
       const wanitaBg = document.getElementById('ed-preview-wanita').style.backgroundImage;
-      if (wanitaBg && wanitaBg !== 'none') p.wanitaPhoto = wanitaBg.replace(/url\(['"]?(.*?)['"]?\)/, '$1');
+      if (wanitaBg && wanitaBg !== 'none') p.wanitaPhoto = cleanBgUrl(wanitaBg);
 
       // Stories
       const storyItems = document.querySelectorAll('.story-editor-item');
@@ -2598,7 +3518,7 @@
         photo: item.querySelector('.st-photo-prev').dataset.photo || ''
       }));
 
-      save();
+      save(p);
       renderAll();
       showToast('✅', 'Perubahan editor berhasil disimpan');
       updateMockPreview();
@@ -2655,36 +3575,62 @@
 
       if (adminAudio && !adminAudio.paused) {
         adminAudio.pause();
+        adminAudio.currentTime = 0;
         btn.innerHTML = '🎵 Tes Musik';
         btn.style.background = 'var(--bg3)';
         return;
       }
 
       showToast('⏳', 'Mencoba memutar musik...');
+      
+      if (adminAudio) {
+        adminAudio.pause();
+        adminAudio.onplaying = null;
+        adminAudio.onerror = null;
+      }
+
       adminAudio = new Audio(url);
-      adminAudio.play().then(() => {
+      
+      // Deteksi jika musik benar-benar mulai diputar
+      adminAudio.onplaying = () => {
         btn.innerHTML = '⏸️ Berhenti';
         btn.style.background = 'var(--gold)';
         showToast('🔊', 'Musik berfungsi!');
-      }).catch(e => {
+      };
+
+      // Deteksi jika benar-benar ada error file/link
+      adminAudio.onerror = () => {
         showToast('❌', 'Gagal memutar. Cek link atau izin file.');
-        console.error(e);
+      };
+
+      adminAudio.play().catch(e => {
+        // Abaikan error di sini karena sudah ditangani oleh onerror/onplaying
+        console.log('Play attempt handled:', e.name);
       });
     }
 
     function handleFileUpload(input, previewId, dataKey) {
       const file = input.files[0];
       if (!file) return;
-      const reader = new FileReader();
-      reader.onload = e => {
-        document.getElementById(previewId).style.backgroundImage = `url(${e.target.result})`;
-        if (currentEdPesananId) {
-          const p = pesanan.find(x => x.id === currentEdPesananId);
-          if (p) p[dataKey] = e.target.result;
+
+      showToast('⏳', 'Sedang memproses & mengompres foto...');
+
+      compressImage(file, 1600, 1600, 0.85, (compressedDataUrl) => {
+        try {
+          document.getElementById(previewId).style.backgroundImage = `url(${compressedDataUrl})`;
+          if (currentEdPesananId) {
+            const p = pesanan.find(x => x.id === currentEdPesananId);
+            if (p) {
+              p[dataKey] = compressedDataUrl;
+              save(p); // Autosave immediately so preview works instantly without manual save!
+              showToast('✅', 'Foto berhasil dikompres & disimpan otomatis!');
+            }
+          }
+          updateMockPreview();
+        } catch (err) {
+          showToast('⚠️', 'Gagal menyimpan foto, memori browser penuh.');
         }
-        updateMockPreview();
-      };
-      reader.readAsDataURL(file);
+      });
     }
 
     function updateMockPreview() {
@@ -2698,7 +3644,7 @@
       // Update Cover Mock
       const coverBg = document.getElementById('ed-preview-cover').style.backgroundImage;
       if (coverBg && coverBg !== 'none') {
-        const url = coverBg.replace(/url\(['"]?(.*?)['"]?\)/, '$1');
+        const url = cleanBgUrl(coverBg);
         document.getElementById('mock-header').style.backgroundImage = `url(${url})`;
         document.getElementById('mock-cover-img').src = url;
       }
@@ -2802,15 +3748,28 @@
       markShared(idx);
     }
 
-    function tamuBlastAll() {
-      const list = getTamuList();
-      if (!list.length) { showToast('⚠️', 'Belum ada tamu'); return; }
-      let delay = 0;
-      list.forEach((g, i) => {
-        setTimeout(() => sendWA(i), delay);
-        delay += 500;
-      });
-      showToast('🚀', `Mengirim ${list.length} undangan...`);
+    async function tamuBlastAll() {
+      const all = getTamuList();
+      const list = all.filter(g => !g.shared);
+      
+      if (!list.length) { 
+        showToast('⚠️', 'Semua tamu sudah menerima undangan'); 
+        return; 
+      }
+
+      if (!confirm(`🚀 Mulai Blast WA ke ${list.length} tamu?\n\nPastikan Anda telah mengizinkan POPUP (Selalu Izinkan) di browser ini agar tab WhatsApp bisa terbuka otomatis.`)) return;
+
+      showToast('⏳', 'Memulai pengiriman...');
+      
+      for (let i = 0; i < all.length; i++) {
+        if (!all[i].shared) {
+          sendWA(i);
+          // Berikan jeda 3 detik agar browser lebih stabil
+          await new Promise(resolve => setTimeout(resolve, 3000));
+        }
+      }
+      
+      showToast('✅', 'Selesai memproses daftar tamu');
     }
 
     function copyAllLinks() {

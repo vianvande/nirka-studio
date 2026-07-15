@@ -1,0 +1,12 @@
+[[edge_functions]]
+  path = "/invitation-special-03/*"
+  function = "og-injector"
+
+[[edge_functions]]
+  path = "/invitation-special-03"
+  function = "og-injector"
+
+[[edge_functions]]
+  path = "/"
+  function = "og-injector"
+
