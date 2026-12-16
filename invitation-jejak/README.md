@@ -11,3 +11,5 @@ Berkas: `index.html` (struktur), `style.css` (token sama dengan variabel Figma),
 Desain: `../docs/jejak-design.md`, moodboard `../docs/jejak-moodboard.html`, wireframe `../docs/jejak-wireframe.html`, Figma https://www.figma.com/design/NH7en3zllhJQOF7B4vhnn5.
 
 Catatan: RSVP dan doa memakai satu formulir (tabel `ucapan` yang sama dengan Laras), berbeda dari wireframe yang memisahkan formulir ucapan. Belum terhubung ke `order.html`, admin, dan galeri homepage.
+
+Integrasi: template admin `Jejak` (folder `invitation-jejak`, aturan data sama dengan Laras: foto opsional, jam wajib berzona waktu seperti `08:00 WIB`), pilihan `jejak` di `order.html` (`order.html?design=jejak`), kartu N° 06 di galeri beranda, dan paket Netlify preview. Tes kontrak: `node --test invitation-jejak/contracts.test.mjs`.

@@ -346,7 +346,7 @@ function renderPager() {
     const a = el('a'); a.href = '#' + page.id; a.dataset.page = i;
     if (withNumber) a.append(el('span', '', pad(i + 1)));
     a.prepend(document.createTextNode(page.dataset.title));
-    a.addEventListener('click', event => { event.preventDefault(); closeIndex(); goTo(i); });
+    a.addEventListener('click', event => { event.preventDefault(); closeIndex(); if (!$('closed').hidden) reopenBook(); goTo(i); });
     return a;
   });
   $('page-index').replaceChildren(...links(true));
@@ -417,12 +417,15 @@ function closeBook() {
   setTimeout(show, 4000);
 }
 $('close-passport').addEventListener('click', closeBook);
-$('reopen-button').addEventListener('click', () => {
+$('reopen-button').addEventListener('click', () => reopenBook());
+function reopenBook() {
   $('closed').hidden = true; $('closed').classList.remove('is-entering'); $('story').hidden = false;
   goTo(0, true); pages[0]?.focus({ preventScroll: true }); layoutRoute();
   set('announcement', 'Paspor dibuka lagi: ' + pages[0]?.dataset.title);
   dispatchEvent(new Event('invitation-reopened'));
-});
+}
+// Reduced motion: keep the drifting map planes still too (SMIL ignores CSS).
+if (reduced) document.querySelectorAll('svg').forEach(svg => svg.pauseAnimations?.());
 $('page-label').addEventListener('click', () => {
   const open = $('page-index').hidden; $('page-index').hidden = !open; $('page-label').setAttribute('aria-expanded', String(open));
   if (open) $('page-index').querySelector('[aria-current]')?.focus();
