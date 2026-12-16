@@ -15,7 +15,7 @@ for f in (ROOT/'assets/brand').iterdir():
  if f.suffix.lower() in {'.webp','.svg','.ico'} or f.name in {'social-preview.png','apple-touch-icon.png','favicon-16.png','favicon-32.png'}:copy(f.relative_to(ROOT))
 for f in (ROOT/'assets/images').rglob('*'):
  if f.is_file():copy(f.relative_to(ROOT))
-folders=['invitation-special-03','invitation-special-04','invitation-special-05','invitation-kala','invitation-laras']
+folders=['invitation-special-03','invitation-special-04','invitation-special-05','invitation-kala','invitation-laras','invitation-jejak']
 for folder in folders:
  for f in (ROOT/folder).rglob('*'):
   if not f.is_file():continue

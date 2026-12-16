@@ -61,6 +61,6 @@
 
   musicBtn.addEventListener('click', () => (audio.paused ? play() : pause()));
   document.addEventListener('visibilitychange', () => { if (document.hidden && !audio.paused) pause(); });
-  window.NirkaDraftPreview?.onPause?.(pause);
+  window.addEventListener('pagehide', pause); window.addEventListener('nirka-preview-pause', pause);
 
 })();

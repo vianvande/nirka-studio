@@ -298,3 +298,6 @@ html.compact-motion .motion-story .story-card{opacity:var(--detail-opacity,0);tr
 }
 html.compact-motion .stationery-editorial{transform:rotate(-13deg)}
 html.compact-motion .stationery-romantic{transform:rotate(12deg)}
+
+/* Jejak card */
+.jejak{background:radial-gradient(120% 80% at 50% 40%,#efe4d0,#e2d2b5)!important;color:#1f2a44!important}.jejak::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 47px,#1f2a4412 47px 48px),repeating-linear-gradient(90deg,transparent 0 47px,#1f2a4412 47px 48px);pointer-events:none}.jejak-paper{position:relative;background:linear-gradient(135deg,#26324f,#1f2a44 60%)!important;color:#c9a865!important;border-radius:5px 12px 12px 5px;box-shadow:inset 6px 0 0 #0000002e,0 16px 26px -12px #1f2a44a6!important;width:58%!important}.jejak-paper .micro{font-size:7px;letter-spacing:.24em}.jejak-paper .serif{font-family:Georgia,serif;font-size:36px;line-height:1.05;color:#c9a865}.jejak-emblem{width:54px;height:54px}.jejak .card-number,.jejak .demo-tag{color:#1f2a44}.jejak-stamp{position:absolute;z-index:2;right:13%;top:20%;display:grid;gap:3px;padding:7px 10px;border:2.5px solid #2f6f73;border-radius:5px;color:#2f6f73;font:600 8px/1 "IBM Plex Mono",monospace;letter-spacing:.18em;text-align:center;transform:rotate(9deg);opacity:.9}.jejak-stamp b{font-size:13px;letter-spacing:.08em}

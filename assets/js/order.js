@@ -1,5 +1,6 @@
 'use strict';
 const designs = {
+  jejak: { name: 'Jejak', template: 'Jejak' },
   laras: { name: 'Laras', template: 'Laras' },
   kala: { name: 'Kala', template: 'Kala' },
   editorial: { name: 'Editorial Minimal', template: 'Special 04' },

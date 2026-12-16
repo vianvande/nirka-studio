@@ -12,3 +12,6 @@
 @media(max-width:700px){.option-art.laras{padding:18px 12px}.option-art.laras strong{font-size:25px}.option-art.laras .laras-symbol{width:65px;height:70px;bottom:15px}}
 .option-art.laras{align-items:center;text-align:center;border-inline:8px solid #963f30;outline:1px solid #c8b79b;outline-offset:-13px;padding:20px 12px}.option-art.laras .laras-symbol{position:static;width:28px;height:28px;opacity:1}.option-art.laras strong{font-size:28px}
 @media(max-width:700px){.option-art.laras{padding:15px 9px}.option-art.laras .laras-symbol{width:18px;height:18px}.option-art.laras strong{font-size:23px}}
+
+/* Jejak option */
+.option-art.jejak{background:linear-gradient(135deg,#26324f,#1f2a44 60%);color:#c9a865;border-radius:6px 14px 14px 6px;box-shadow:inset 7px 0 0 #0000002e}.option-art.jejak>span,.option-art.jejak small{font-size:8px;letter-spacing:.22em}.option-art.jejak strong{color:#c9a865}.option-art.jejak .jejak-emblem{width:44px;height:44px}@media(max-width:700px){.option-art.jejak .jejak-emblem{width:26px;height:26px}}
