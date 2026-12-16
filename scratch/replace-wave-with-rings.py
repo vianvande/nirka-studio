@@ -1,0 +1,8 @@
+from pathlib import Path
+import re
+p=Path('index.html');s=p.read_text(encoding='utf-8-sig')
+svg='''<div class="story-background" aria-hidden="true"><svg class="wedding-rings-scene" viewBox="0 0 1400 900" preserveAspectRatio="xMidYMid slice"><defs><mask id="ring-a-weave" maskUnits="userSpaceOnUse" x="100" y="100" width="1200" height="700"><rect x="100" y="100" width="1200" height="700" fill="white"/><circle class="ring-crossing-gap" cx="700" cy="662.37" r="0" fill="black"/></mask><mask id="ring-b-weave" maskUnits="userSpaceOnUse" x="100" y="100" width="1200" height="700"><rect x="100" y="100" width="1200" height="700" fill="white"/><circle class="ring-crossing-gap" cx="700" cy="237.63" r="0" fill="black"/></mask></defs><g class="rings-breathe"><g class="ring-position ring-position-a"><circle class="wedding-ring" cx="550" cy="450" r="260" mask="url(#ring-a-weave)"/></g><g class="ring-position ring-position-b"><circle class="wedding-ring" cx="850" cy="450" r="260" mask="url(#ring-b-weave)"/></g></g></svg></div>'''
+s,n=re.subn(r'<div class="story-background" aria-hidden="true">.*?</svg></div>',lambda m:svg,s,count=1,flags=re.S);assert n==1;p.write_text(s,encoding='utf-8')
+p=Path('assets/js/home.js');s=p.read_text(encoding='utf-8-sig');needle="  stage.style.setProperty('--scene-tint', smooth(segment(p, .05, .52)) * .9);";assert needle in s
+s=s.replace(needle,needle+"\n  const ringJoin = smooth(segment(p, .03, .50));\n  stage.style.setProperty('--rings-separation', `${130 * (1 - ringJoin)}px`);\n  stage.style.setProperty('--ring-gap', `${18 * ringJoin}px`);")
+p.write_text(s,encoding='utf-8')

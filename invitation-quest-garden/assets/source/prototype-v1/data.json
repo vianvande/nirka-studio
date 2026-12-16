@@ -1,0 +1,227 @@
+{
+  "couple": {
+    "nameA": "Yeobo",
+    "nameB": "Aein",
+    "fullNameA": "Yeobo Alexander, S.Kom.",
+    "fullNameB": "Aein Kimberly, S.Ds.",
+    "parentsA": "Putra tercinta dari Bpk. Alexander Pratama & Ibu Diana",
+    "parentsB": "Putri tercinta dari Bpk. Kimberly Santoso & Ibu Sofia",
+    "date": "Minggu, 12 Desember 2027",
+    "dateShort": "12.12.2027",
+    "day": "Minggu",
+    "dayNumber": "12",
+    "monthYear": "Desember 2027",
+    "isoDate": "2027-12-12T08:00:00+07:00",
+    "tagline": "A little garden quest before our forever begins",
+    "quote": "Di antara ribuan jalan setapak di dunia, langkah kami memilih untuk saling menemukan dan menua bersama di taman cinta ini.",
+    "quoteRef": "Yeobo & Aein"
+  },
+  "avatars": [
+    {
+      "id": "pria",
+      "name": "Pria",
+      "title": "Tamu Pria",
+      "desc": "Tamu pria berjas formal yang siap menjelajah dan merayakan hari bahagia.",
+      "gender": "male"
+    },
+    {
+      "id": "wanita",
+      "name": "Wanita",
+      "title": "Tamu Wanita",
+      "desc": "Tamu wanita bergaun pastel anggun dengan senyuman hangat musim semi.",
+      "gender": "female"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "pengantin",
+      "label": "Pengantin",
+      "icon": "👑",
+      "x": 22,
+      "y": 25,
+      "title": "Mempelai & Cerita Kami",
+      "summary": "Profil kedua mempelai bahagia serta lembaran kisah perjalanan cinta kami."
+    },
+    {
+      "id": "acara",
+      "label": "Lokasi Acara",
+      "icon": "🗓️",
+      "x": 52,
+      "y": 26,
+      "title": "Rangkaian Hari Bahagia",
+      "summary": "Jadwal prosesi Akad Nikah, Resepsi Pernikahan, Dress Code, dan Peta Lokasi."
+    },
+    {
+      "id": "photobooth",
+      "label": "Photo Booth Gate",
+      "icon": "📷",
+      "x": 82,
+      "y": 25,
+      "title": "Photo Booth & Galeri",
+      "summary": "Koleksi potret momen terindah dan kebersamaan hangat kami berdua."
+    },
+    {
+      "id": "rsvp",
+      "label": "Meja Tamu (RSVP)",
+      "icon": "📝",
+      "x": 24,
+      "y": 74,
+      "title": "Buku Tamu & RSVP",
+      "summary": "Konfirmasi kehadiran Anda serta titipkan doa restu tulus di buku tamu digital."
+    },
+    {
+      "id": "amplop",
+      "label": "Kotak Amplop",
+      "icon": "💌",
+      "x": 76,
+      "y": 74,
+      "title": "Tanda Kasih (Amplop Digital)",
+      "summary": "Bagi keluarga dan sahabat yang ingin memberikan tanda kasih secara digital."
+    }
+  ],
+  "events": [
+    {
+      "type": "Akad",
+      "title": "Akad Nikah",
+      "day": "Minggu",
+      "dayNumber": "12",
+      "monthYear": "Desember 2027",
+      "time": "Pukul : 08.00 — 10.00 WIB",
+      "venue": "Grand Darmaga Pavilion",
+      "address": "The Grand Garden Seruni, Jl. Seruni Boulevard No. 12, Ciumbuleuit, Bandung",
+      "note": "Prosesi khidmat sakral dihadiri oleh keluarga besar dan kerabat inti."
+    },
+    {
+      "type": "Resepsi",
+      "title": "Resepsi Pernikahan",
+      "day": "Minggu",
+      "dayNumber": "12",
+      "monthYear": "Desember 2027",
+      "time": "Pukul : 11.00 — 14.00 WIB",
+      "venue": "The Botanical Lawn & Grand Ballroom",
+      "address": "The Grand Garden Seruni, Jl. Seruni Boulevard No. 12, Ciumbuleuit, Bandung",
+      "note": "Perayaan penuh kebahagiaan dan ramah tamah bersama seluruh sahabat tercinta."
+    }
+  ],
+  "dresscode": {
+    "title": "Panduan Busana (Dress Code)",
+    "description": "Nuansa warna busana taman romantis pastel:",
+    "palette": [
+      { "name": "Sage Green", "hex": "#7b9f87" },
+      { "name": "Blush Pink", "hex": "#e5a7b0" },
+      { "name": "Soft Cream", "hex": "#fcf5e5" },
+      { "name": "Warm Almond", "hex": "#c9b09a" }
+    ]
+  },
+  "venue": {
+    "name": "The Grand Garden Seruni",
+    "hall": "Glasshouse & Botanical Lawn",
+    "address": "Jl. Seruni Boulevard No. 12, Ciumbuleuit, Bandung, Jawa Barat 40142",
+    "mapsUrl": "https://maps.google.com/?q=The+Grand+Garden+Seruni+Bandung",
+    "note": "Area parkir luas tersedia di sisi utara taman dengan layanan valet gratis."
+  },
+  "links": {
+    "maps": "https://maps.google.com/?q=The+Grand+Garden+Seruni+Bandung",
+    "calendarTitle": "The Wedding of Yeobo & Aein",
+    "calendarDetails": "Hari Bahagia Pernikahan Yeobo Alexander & Aein Kimberly di The Grand Garden Seruni Bandung.",
+    "calendarLocation": "The Grand Garden Seruni, Jl. Seruni Boulevard No. 12, Bandung",
+    "calendarStart": "20271212T010000Z",
+    "calendarEnd": "20271212T070000Z"
+  },
+  "stories": [
+    {
+      "year": "2021",
+      "title": "Pertemuan Pertama",
+      "desc": "Berawal dari obrolan hangat tentang mimpi-mimpi kecil di sebuah kedai kopi Bandung saat senja mulai turun."
+    },
+    {
+      "year": "2024",
+      "title": "Tumbuh & Saling Menguatkan",
+      "desc": "Hari demi hari kami belajar saling mendengar, saling menghargai, dan menemukan rumah di dalam hati satu sama lain."
+    },
+    {
+      "year": "2027",
+      "title": "Memilih Selamanya",
+      "desc": "Dengan restu kedua orang tua dan doa tulus sahabat, kami memutuskan untuk mengikat janji suci dan memulai lembaran baru."
+    }
+  ],
+  "gallery": [
+    {
+      "id": 1,
+      "src": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80",
+      "title": "Mekar Bersama",
+      "caption": "Di antara teduhnya pepohonan, kami saling menatap masa depan yang cerah.",
+      "alt": "Mempelai saling merangkul di taman"
+    },
+    {
+      "id": 2,
+      "src": "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1200&q=80",
+      "title": "Kelopak Mawar Pertama",
+      "caption": "Setiap bunga yang mekar di taman ini menyimpan doa dan harapan terbaik kami.",
+      "alt": "Buket bunga mawar pastel"
+    },
+    {
+      "id": 3,
+      "src": "https://images.unsplash.com/photo-1532712938310-34cb3982ef74?auto=format&fit=crop&w=1200&q=80",
+      "title": "Senyuman Bahagia",
+      "caption": "Tawa tulus yang menjadikan setiap detik perjalanan ini begitu berharga.",
+      "alt": "Mempelai wanita tersenyum bahagia"
+    },
+    {
+      "id": 4,
+      "src": "https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=1200&q=80",
+      "title": "Genggaman Kasih",
+      "caption": "Jemari yang saling bertaut, menjadi janji setia seumur hidup.",
+      "alt": "Genggaman tangan pasangan dengan cincin pernikahan"
+    }
+  ],
+  "gifts": {
+    "accounts": [
+      {
+        "bank": "BCA",
+        "number": "8320918231",
+        "holder": "Yeobo Alexander"
+      },
+      {
+        "bank": "MANDIRI",
+        "number": "1310019283741",
+        "holder": "Aein Kimberly"
+      }
+    ],
+    "address": {
+      "recipient": "Yeobo & Aein",
+      "phone": "+62 812-3456-7890",
+      "fullAddress": "The Grand Garden Seruni Residence Blok B-12, Ciumbuleuit, Bandung, Jawa Barat 40142"
+    }
+  },
+  "wishes": [
+    {
+      "id": "w-01",
+      "name": "Keluarga Besar Pratama",
+      "attendance": "Hadir",
+      "guests": 2,
+      "message": "Selamat menempuh hidup baru untuk Yeobo dan Aein! Semoga rumah tangga kalian senantiasa diberkahi kasih sayang, keteduhan, dan kebahagiaan abadi.",
+      "time": "1 hari yang lalu"
+    },
+    {
+      "id": "w-02",
+      "name": "Dewi & Dimas",
+      "attendance": "Hadir",
+      "guests": 2,
+      "message": "Konsep undangannya gemes banget! Selamat ya Yeobo & Aein, lancar sampai hari H!",
+      "time": "Kemarin"
+    },
+    {
+      "id": "w-03",
+      "name": "Bimo Setiawan",
+      "attendance": "Hadir",
+      "guests": 1,
+      "message": "Selamat berbahagia kawan! Semoga rukun dan bahagia selalu.",
+      "time": "Hari ini"
+    }
+  ],
+  "settings": {
+    "rsvpDeadline": "1 Desember 2027",
+    "defaultMuted": false
+  }
+}

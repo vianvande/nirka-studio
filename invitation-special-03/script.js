@@ -34,7 +34,7 @@
     const SUPABASE_URL = 'https://wbszcorktzlvjvafniat.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_I7RMXV2gCoPVqg6HXDNDHA_ow1CdoU3';
 
-    if (typeof window.supabase !== 'undefined') {
+    if (!window.NirkaDraftPreview && typeof window.supabase !== 'undefined') {
         try {
             supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
             console.log('☁️ Supabase Cloud Database initialized successfully');
@@ -96,7 +96,14 @@
     let resolvedOrderId = null; // ID pesanan yang berhasil ditemukan
 
     const loadCustomData = async () => {
-        let data = null;
+        let data = window.NirkaDraftPreview?.data || null;
+        if (window.NirkaDraftPreview) {
+            window.NirkaDraftPreview.prepare();
+            if (bgMusic) bgMusic.pause();
+            bgMusic = null;
+            isPlaying = false;
+            fabMusic?.classList.remove('playing');
+        }
         const params = new URLSearchParams(window.location.search);
         const orderId = params.get('id');
 
@@ -180,13 +187,14 @@
             };
             const ampersandHtml = `&nbsp;<span style="display: inline-block; font-family: var(--script); font-size: 1.2em; color: inherit; font-weight: inherit; margin: 0 4px;">&amp;</span>&nbsp;`;
 
+            const priaTitle = toTitleCase(data.pria);
+            const wanitaTitle = toTitleCase(data.wanita);
+
             // Hero & Title
-            document.title = `The Wedding of ${getFirstName(data.pria)} & ${getFirstName(data.wanita)}`;
+            document.title = `The Wedding of ${priaTitle} & ${wanitaTitle} | Nirka Studio`;
             const heroNames = document.querySelector('.hero-names');
             if (heroNames) {
-                heroNames.innerHTML = `${getFirstName(data.pria)}${ampersandHtml}${getFirstName(data.wanita)}`;
-                heroNames.style.fontSize = '10.5cqi';
-                heroNames.style.whiteSpace = 'nowrap';
+                heroNames.innerHTML = `${priaTitle}${ampersandHtml}${wanitaTitle}`;
             }
             const targetDate = data.akadTgl || data.tglnikah;
             if (targetDate) {
@@ -198,9 +206,7 @@
             // Overlay
             const overlayH1 = document.querySelector('.overlay h1');
             if (overlayH1) {
-                overlayH1.innerHTML = `${getFirstName(data.pria)}${ampersandHtml}${getFirstName(data.wanita)}`;
-                overlayH1.style.fontSize = '11.5cqi';
-                overlayH1.style.whiteSpace = 'nowrap';
+                overlayH1.innerHTML = `${priaTitle}${ampersandHtml}${wanitaTitle}`;
             }
 
             const overlayDate = document.querySelector('.overlay-date');
@@ -317,15 +323,31 @@
             // Closing Names
             const closingNames = document.getElementById('closing-names');
             if (closingNames) {
-                closingNames.innerHTML = `${getFirstName(data.pria)}${ampersandHtml}${getFirstName(data.wanita)}`;
-                closingNames.style.whiteSpace = 'nowrap';
+                closingNames.innerHTML = `${priaTitle}${ampersandHtml}${wanitaTitle}`;
             }
+
+            // Helper to parse array or JSON string safely
+            const parseArrayOrJson = (val) => {
+                if (!val) return [];
+                if (Array.isArray(val)) return val;
+                if (typeof val === 'string') {
+                    const trimmed = val.trim();
+                    if (trimmed.startsWith('[') || trimmed.startsWith('{')) {
+                        try {
+                            const parsed = JSON.parse(trimmed);
+                            return Array.isArray(parsed) ? parsed : [parsed];
+                        } catch (e) {}
+                    }
+                }
+                return [];
+            };
 
             // Love Story / Short Vibe
             const storySection = document.getElementById('love-story-section');
             const storyContainer = document.getElementById('love-story-container');
 
-            const vibesToUse = (data.stories && data.stories.length > 0) ? data.stories : [
+            const parsedStories = parseArrayOrJson(data.stories);
+            const vibesToUse = parsedStories.length > 0 ? parsedStories : [
                 {
                     title: 'Short Vibe',
                     desc: '“Tidak selalu mudah, tapi selalu memilih satu sama lain.”'
@@ -341,8 +363,8 @@
                             <img src="${s.photo || s.img}" alt="Story">
                         </div>
                         ` : ''}
-                        <div class="story-title">${s.title || ''}</div>
-                        <div class="story-desc">${s.desc || ''}</div>
+                        <div class="story-title">${s.title || s.judul || ''}</div>
+                        <div class="story-desc">${s.desc || s.kutipan || ''}</div>
                     </div>
                 `).join('');
 
@@ -528,22 +550,16 @@
             // Wedding Gift - Support Multiple Accounts (customizable from admin)
             const giftContainer = document.getElementById('gift-accounts-container');
             if (giftContainer) {
-                let accounts = [];
-                try {
-                    if (data.giftAcc && data.giftAcc.trim().startsWith('[')) {
-                        accounts = JSON.parse(data.giftAcc);
-                    }
-                } catch (e) {
-                    console.error('Error parsing multiple gift accounts:', e);
-                }
+                let accounts = parseArrayOrJson(data.giftAcc);
+                if (accounts.length === 0) accounts = parseArrayOrJson(data.rekening);
 
-                if (accounts.length === 0) {
-                    // Fallback to legacy single account
-                    accounts = [{
-                        bank: data.giftBank || 'BCA',
-                        acc: data.giftAcc || '1234 5678 90',
-                        name: data.giftName || data.pria || 'Julian'
-                    }];
+                if (accounts.length === 0 && (data.giftBank || data.giftAcc || data.rekening)) {
+                    const bankName = data.giftBank || 'BCA';
+                    const accNum = (typeof data.giftAcc === 'string' && !data.giftAcc.startsWith('[')) ? data.giftAcc : (typeof data.rekening === 'string' && !data.rekening.startsWith('[') ? data.rekening : '');
+                    const holderName = data.giftName || data.pria || '';
+                    if (bankName || accNum) {
+                        accounts = [{ bank: bankName, acc: accNum, name: holderName }];
+                    }
                 }
 
                 giftContainer.innerHTML = accounts.map((acc, index) => `
@@ -585,6 +601,8 @@
             }
         }
 
+        window.NirkaDraftPreview?.rendered();
+
         // Hide dynamic loader and reveal the fully initialized application
         const loader = document.getElementById('app-loading');
         if (loader) {
@@ -597,7 +615,9 @@
         }
     };
 
-    loadCustomData();
+    window.NirkaDraftPreview?.subscribe(loadCustomData);
+    window.addEventListener('nirka-preview-pause', () => { if (bgMusic) bgMusic.pause(); isPlaying = false; fabMusic?.classList.remove('playing'); });
+    if (window.NirkaDraftPreview) queueMicrotask(loadCustomData); else loadCustomData();
 
     // ── GUEST PERSONALIZATION (?to=NamaTamu) ─────────────────
     const urlParams = new URLSearchParams(window.location.search);

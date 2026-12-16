@@ -1,0 +1,49 @@
+{
+  "id": "DEMO-JEJAK-PHOTOS",
+  "pria": "Raka Mahendra",
+  "wanita": "Nadia Kirana",
+  "priaFather": "Bapak Surya Mahendra",
+  "priaMother": "Ibu Lestari",
+  "wanitaFather": "Bapak Arif Wicaksono",
+  "wanitaMother": "Ibu Kirana Dewi",
+  "akadTgl": "2027-05-15",
+  "akadJam": "08.00 — 10.00 WIB",
+  "akadLokasi": "Masjid Agung Al-Furqon, Bandung",
+  "resepsiTgl": "2027-05-15",
+  "resepsiJam": "11.00 — 14.00 WIB",
+  "resepsiLokasi": "Taman Langit Pinus, Lembang",
+  "quote": "Dari semua perjalanan yang pernah kami tempuh, pulang kepadamu adalah tujuan yang paling kami syukuri.",
+  "quoteRef": "Nadia & Raka",
+  "stories": [
+    {
+      "title": "Yogyakarta · 2019",
+      "desc": "Kami bertemu di gerbong kereta yang sama, berebut stopkontak terakhir, lalu berbagi cerita sampai stasiun tujuan."
+    },
+    {
+      "title": "Jakarta · 2021",
+      "desc": "Kota yang sibuk mengajarkan kami meluangkan waktu: makan malam sederhana setiap Jumat, apa pun yang terjadi."
+    },
+    {
+      "title": "Labuan Bajo · 2024",
+      "desc": "Di atas kapal kecil saat matahari terbenam, Raka bertanya, dan Nadia menjawab iya."
+    },
+    {
+      "title": "Bandung · 2027",
+      "desc": "Pemberhentian berikutnya adalah rumah. Kami ingin kamu ada di sana saat perjalanan baru ini dimulai."
+    }
+  ],
+  "gallery": [
+    "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1800&q=85",
+    "https://images.unsplash.com/photo-1532712938310-34cb3982ef74?auto=format&fit=crop&w=1200&q=85",
+    "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1200&q=85",
+    "https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=1200&q=85"
+  ],
+  "giftBank": "",
+  "giftAcc": [{ "bank": "Bank Contoh", "acc": "0000 1234 5678", "name": "Nadia Kirana" }, { "bank": "Dompet Contoh", "acc": "0812 0000 0000", "name": "Raka Mahendra" }],
+  "giftName": "",
+  "giftAddress": "Jl. Contoh Pinus No. 7, Lembang, Bandung Barat (alamat contoh)",
+  "ucapan": [],
+  "cover": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1800&q=85",
+  "wanitaPhoto": "https://images.unsplash.com/photo-1532712938310-34cb3982ef74?auto=format&fit=crop&w=1200&q=85",
+  "priaPhoto": "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1200&q=85"
+}

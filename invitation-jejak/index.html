@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#e9dcc6">
+  <title>Jejak · Nirka Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=IBM+Plex+Mono:wght@500;600&family=Manrope:wght@800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=19">
+</head>
+<body>
+  <svg width="0" height="0" class="defs" aria-hidden="true">
+    <symbol id="emblem" viewBox="0 0 76 76"><g fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="38" cy="38" r="30"/><ellipse cx="38" cy="38" rx="13" ry="30"/><path d="M8 38h60M13 23h50M13 53h50"/></g><path d="M38 30c-4-6-12-3-10 4 2 5 10 10 10 10s8-5 10-10c2-7-6-10-10-4z" fill="currentColor"/></symbol>
+    <symbol id="plane" viewBox="-12 -12 24 24"><path fill="currentColor" d="M-9 -3 L9 0 L-9 3 L-5 0 Z M-2 -1 L-6 -9 L-3 -9 L4 -1 Z M-2 1 L-6 9 L-3 9 L4 1 Z"/></symbol>
+    <filter id="ink"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" result="t"/><feColorMatrix in="t" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.3 1.45" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter>
+  </svg>
+
+  <aside class="side-panel" aria-label="Jejak — jurnal perjalanan">
+    <a href="../index.html" class="brand">Nirka Studio</a>
+    <div class="side-passport" aria-hidden="true"><span>Paspor cinta</span><svg><use href="#emblem"/></svg><strong class="couple-names"></strong></div>
+    <div class="side-copy"><h2 class="couple-names"></h2><p class="side-date"></p></div>
+    <nav class="side-nav" aria-label="Bagian undangan"></nav>
+    <span class="side-foot">Jejak · a travel journal</span>
+  </aside>
+
+  <main class="invitation" id="invitation">
+    <div id="load-status" class="load-status" role="status"><p id="load-message">Menyiapkan paspor…</p><button id="retry-load" class="btn ghost" type="button" hidden>Coba lagi</button></div>
+
+    <section class="cover" id="cover" aria-label="Sampul undangan" style="visibility:hidden">
+      <svg class="desk-map" viewBox="0 0 375 812" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g class="graticule"><path d="M-20 120 Q187 70 395 120M-20 260 Q187 215 395 260M-20 400 Q187 360 395 400M-20 540 Q187 505 395 540M-20 680 Q187 650 395 680"/><path d="M40 -20 Q10 406 40 832M135 -20 Q120 406 135 832M240 -20 Q255 406 240 832M335 -20 Q365 406 335 832"/></g>
+        <path id="desk-route" class="desk-route" d="M-30 720 C 60 640, 40 520, 120 470 S 300 430, 330 300 S 290 110, 410 60"/>
+        <g class="desk-plane"><use href="#plane" x="-8" y="-8" width="16" height="16"/><animateMotion dur="22s" repeatCount="indefinite" rotate="auto"><mpath href="#desk-route"/></animateMotion></g>
+      </svg>
+      <span class="desk-item desk-tag" aria-hidden="true"><b>JEJAK</b><small>Bagasi · 01</small></span>
+      <span class="desk-item desk-postage p1" aria-hidden="true"><span>♥</span></span>
+      <span class="desk-item desk-postage p2" aria-hidden="true"><span>✈</span></span>
+      <span class="brand">Nirka Studio</span>
+      <div class="cover-stage">
+        <div class="passport" id="passport">
+          <div class="passport-page" aria-hidden="true">
+            <span class="label">Visa · Halaman 01</span>
+            <span class="page-stamp">Approved</span>
+            <p>Selamat datang di perjalanan kami.</p>
+          </div>
+          <div class="passport-front">
+            <div class="face">
+              <span class="label">Paspor cinta</span>
+              <svg class="emblem" aria-hidden="true"><use href="#emblem"/></svg>
+              <h1 id="cover-names"></h1>
+              <span class="label" id="cover-date"></span>
+            </div>
+            <div class="back" aria-hidden="true"></div>
+          </div>
+        </div>
+        <span class="stamp teal cover-stamp" aria-hidden="true"><b id="cover-stamp-city">Tujuan</b><small id="cover-stamp-year"></small></span>
+        <div class="ticket recipient" id="recipient">
+          <div class="tk-main">
+            <span class="tk-kicker">Boarding pass · Kepada Yth.</span>
+            <span class="tk-k">Penumpang</span>
+            <strong id="guest-name">Tamu kehormatan</strong>
+            <div class="tk-row"><span><small>Tujuan</small><b id="ticket-dest">Hari bahagia kami</b></span><span><small>Tanggal</small><b id="ticket-date"></b></span></div>
+          </div>
+          <div class="tk-stub" aria-hidden="true"><small>Kursi</small><b>VIP</b></div>
+        </div>
+      </div>
+      <div class="cover-cta">
+        <button class="btn primary" id="open-button" type="button" disabled>Buka Undangan</button>
+        <span class="hint">Sentuh untuk membuka paspor</span>
+      </div>
+      <button class="skip-opening" id="skip-opening" type="button" hidden>Lewati animasi</button>
+    </section>
+
+    <div class="story" id="story" hidden>
+      <div id="mode-banner" class="mode-banner"></div>
+      <nav id="demo-options" class="demo-options" aria-label="Pilihan demo" hidden><span>Lihat tampilan:</span><a id="demo-without-photos" href="index.html">Tanpa foto</a><a id="demo-with-photos" href="index.html?demo=photos">Dengan foto</a></nav>
+
+      <div class="book" id="book">
+      <article class="page p-visa" id="p-visa" data-title="Visa" tabindex="-1">
+        <section class="sec visa-doc" id="pembuka" aria-labelledby="pembuka-title">
+          <div class="visa-attach" id="visa-attach" hidden>
+            <figure class="visa-photo" id="visa-photo"><span class="clip" aria-hidden="true"></span></figure>
+          </div>
+          <div class="visa-sticker">
+            <div class="visa-band"><span>Visa</span><span>Republik Cinta</span><b id="visa-no"></b></div>
+            <div class="visa-grid">
+              <span class="visa-seal" aria-hidden="true"><svg><use href="#emblem"/></svg></span>
+              <dl class="visa-fields">
+                <div><dt>Jenis</dt><dd>Undangan pernikahan</dd></div>
+                <div><dt>Masuk</dt><dd>Satu kali · seumur hidup</dd></div>
+                <div><dt>Berlaku</dt><dd id="visa-date"></dd></div>
+                <div><dt>Pemegang</dt><dd id="visa-holder">Tamu kehormatan</dd></div>
+              </dl>
+            </div>
+          </div>
+          <span class="stamp red visa-stamp reveal-stamp" aria-hidden="true"><b>Approved</b><small id="visa-stamp-date">Visa kebahagiaan</small></span>
+          <p class="hand visa-greet" id="pembuka-title">Dengan penuh syukur,</p>
+          <p class="visa-text">kami mengundang kamu untuk ikut dalam pemberhentian paling berarti dari perjalanan kami: hari pernikahan kami.</p>
+          <figure class="visa-quote" id="quote-block"><blockquote id="quote-text" class="word-reveal"></blockquote><figcaption class="label" id="quote-source"></figcaption></figure>
+          <p class="flip-hint label" aria-hidden="true">Geser untuk membalik halaman <span>→</span></p>
+        </section>
+      </article>
+
+      <article class="page p-id" id="p-identitas" data-title="Identitas" tabindex="-1">
+        <section class="sec datapage" id="mempelai" aria-labelledby="mempelai-title">
+          <header class="dp-band"><h2 id="mempelai-title">Paspor · Data mempelai</h2><span>Tipe P</span></header>
+          <div id="profiles" class="dp-people"></div>
+          <p class="dp-mrz" id="mrz" aria-hidden="true"></p>
+        </section>
+      </article>
+
+      <article class="page p-stamps" id="p-rute" data-title="Cap perjalanan" tabindex="-1">
+        <section class="sec stamps-page" id="kisah" aria-labelledby="kisah-title">
+          <header class="entries-head"><h2 id="kisah-title">Cap perjalanan · Entries</h2><span class="hand">jejak kami</span></header>
+          <div class="stamp-field" id="route">
+            <svg class="stamp-route" id="stamp-route" aria-hidden="true">
+              <defs><mask id="route-mask" maskUnits="userSpaceOnUse"><path id="stamp-mask-path" class="mask-path" pathLength="1"/></mask></defs>
+              <path id="stamp-path" class="route-line" mask="url(#route-mask)"/>
+              <g class="route-plane"><use href="#plane" x="-11" y="-11" width="22" height="22"/><animateMotion id="stamp-motion" dur="2.6s" begin="indefinite" fill="freeze" rotate="auto"><mpath href="#stamp-path"/></animateMotion></g>
+            </svg>
+          </div>
+          <p class="stamps-hint">Sentuh cap untuk membaca ceritanya.</p>
+          <p class="hand accent-text stamps-note">dan kamu ada di dalamnya.</p>
+        </section>
+      </article>
+
+      <article class="page p-board" id="p-keberangkatan" data-title="Keberangkatan" tabindex="-1">
+        <section class="sec departures" id="acara" aria-labelledby="acara-title">
+          <header class="dep-head">
+            <div><span class="dep-kicker">Keberangkatan</span><h2 id="acara-title">Departures</h2></div>
+            <div class="dep-clock"><b id="dep-clock">--:--</b><span id="board-status">On time</span></div>
+          </header>
+          <div class="dep-countdown" id="countdown">
+            <p>Destination: Forever</p>
+            <div class="flaps" id="flaps" aria-hidden="true"></div>
+            <p class="sr-only" id="countdown-text"></p>
+          </div>
+          <div class="dep-cols" aria-hidden="true"><span>Waktu</span><span>Acara · lokasi</span><span>Gate</span></div>
+          <div class="dep-table" id="event-list"></div>
+          <div class="dep-foot"><span id="board-date"></span><a class="btn light" id="calendar-link" download="jejak.ics">+ Simpan ke kalender</a></div>
+        </section>
+      </article>
+
+      <article class="page p-collage" id="p-kenangan" data-title="Kenangan" tabindex="-1">
+        <section class="sec collage-page" id="galeri" aria-labelledby="galeri-title">
+          <h2 class="hand collage-title" id="galeri-title">Oleh-oleh dari perjalanan</h2>
+          <div class="collage" id="gallery-grid"></div>
+        </section>
+      </article>
+
+      <article class="page p-form" id="p-checkin" data-title="Kartu kedatangan" tabindex="-1">
+        <section class="sec arrival" id="rsvp" aria-labelledby="rsvp-title">
+          <form id="rsvp-form" class="arrival-card" novalidate>
+            <header class="ac-head"><div><span class="ac-kicker">Kartu kedatangan · Arrival card</span><h2 id="rsvp-title">Konfirmasi kehadiran</h2></div><span class="ac-no">No. 0001</span></header>
+            <p class="ac-note" id="rsvp-note">Bantu kami menyiapkan tempat untukmu.</p>
+            <label class="ac-field"><span><i>1</i>Nama lengkap</span><input id="rsvp-name" class="comb" name="name" autocomplete="name" maxlength="100" required placeholder="Nama kamu"></label>
+            <fieldset class="ac-field"><legend><span><i>2</i>Kehadiran</span></legend>
+              <div class="ticks">
+                <label class="tick"><input type="radio" name="attendance" value="Hadir" checked><span class="box" aria-hidden="true"></span>Hadir</label>
+                <label class="tick"><input type="radio" name="attendance" value="Tidak Hadir"><span class="box" aria-hidden="true"></span>Tidak hadir</label>
+              </div>
+            </fieldset>
+            <div class="ac-field guest-field"><span id="guest-label"><i>3</i>Jumlah tamu (termasuk kamu)</span>
+              <span class="stepper"><button type="button" data-step="-1" aria-label="Kurangi tamu">−</button><input id="guest-count" name="guests" type="number" min="1" max="10" value="1" inputmode="numeric" aria-labelledby="guest-label"><button type="button" data-step="1" aria-label="Tambah tamu">+</button></span></div>
+            <label class="ac-field"><span><i>4</i>Titip doa (opsional)</span><textarea id="rsvp-message" class="lined" name="message" rows="3" maxlength="1500" placeholder="Sepatah kata untuk perjalanan kami…"></textarea></label>
+            <div class="ac-sign"><span class="hand">tanda tangan, cap, kirim</span><button id="rsvp-submit" type="submit" class="btn primary">Cap &amp; kirim</button></div>
+            <p id="rsvp-status" class="status" role="status"></p>
+            <span class="stamp teal ac-stamp" id="ac-stamp" aria-hidden="true" hidden><b>Diterima</b><small id="ac-stamp-note">Checked in</small></span>
+          </form>
+          <div class="guest-pass" id="guest-pass" hidden>
+            <div class="gp-main"><span class="label accent">Boarding pass tamu</span><strong id="gp-name"></strong><span class="label" id="gp-seat"></span></div>
+            <span class="stamp navy gp-stamp" id="gp-stamp"><b>Checked in</b><small>See you there</small></span>
+          </div>
+        </section>
+      </article>
+
+      <article class="page p-kraft" id="p-bagasi" data-title="Bagasi" tabindex="-1">
+        <section class="sec bagasi" id="hadiah" aria-labelledby="hadiah-title">
+          <div class="bag-label"><span class="label accent">Bagasi hadiah</span><h2 id="hadiah-title">Tanda kasih</h2><p>Doa dan kehadiranmu sudah lebih dari cukup. Jika ingin berbagi tanda kasih:</p></div>
+          <div class="tags" id="gift-list"></div>
+        </section>
+      </article>
+
+      <article class="page p-post" id="p-kartu-pos" data-title="Kartu pos" tabindex="-1">
+        <section class="sec postdeck" id="ucapan" aria-labelledby="ucapan-title">
+          <header class="post-head"><h2 class="hand" id="ucapan-title">Kiriman kartu pos</h2><span class="label" id="wish-total"></span></header>
+          <div class="deck" id="wishes-list" aria-live="polite"></div>
+          <div class="deck-nav" id="deck-nav" hidden><button class="pager-btn" id="wish-prev" type="button" aria-label="Kartu sebelumnya">‹</button><span id="wish-count"></span><button class="pager-btn" id="wish-next" type="button" aria-label="Kartu berikutnya">›</button></div>
+          <button id="wishes-retry" class="btn ghost" type="button" hidden>Muat ulang ucapan</button>
+          <div class="album" id="album" hidden>
+            <div class="album-head"><span>Album perangko</span><span id="album-tally"></span></div>
+            <div class="album-grid" id="album-grid"></div>
+            <div class="album-legend" aria-hidden="true"><span><i class="lg-in"></i>Hadir</span><span><i class="lg-out"></i>Berhalangan</span></div>
+          </div>
+          <button class="btn primary send-card" id="send-card" type="button">Kirim kartu pos kamu</button>
+        </section>
+      </article>
+
+      <article class="page p-senja" id="p-tujuan" data-title="Tujuan" tabindex="-1">
+        <section class="sec closing" id="penutup" aria-labelledby="closing-names">
+          <div class="finale sky">
+            <div class="dusk" aria-hidden="true">
+              <span class="dusk-kicker">Halaman terakhir · Tujuan</span>
+              <span class="sun"></span>
+              <span class="dusk-cloud d1"></span><span class="dusk-cloud d2"></span><span class="dusk-cloud d3"></span>
+              <svg viewBox="0 0 300 170" class="sky-svg">
+                <path id="heart-trail" class="trail" d="M-20 160 C 40 156, 100 142, 150 118 C 105 90, 98 44, 127 38 C 141 35, 150 46, 150 58 C 150 46, 159 35, 173 38 C 202 44, 195 90, 150 118 C 190 142, 252 146, 320 104"/>
+                <g class="sky-plane"><use href="#plane" x="-10" y="-10" width="20" height="20"/><animateMotion id="plane-motion" dur="3.2s" begin="indefinite" fill="freeze" rotate="auto"><mpath href="#heart-trail"/></animateMotion></g>
+              </svg>
+              <svg class="hills" viewBox="0 0 300 60" preserveAspectRatio="none"><path class="h1" d="M0 34 C 40 18, 70 30, 110 22 S 190 8, 230 24 S 280 30, 300 20 V60 H0Z"/><path class="h2" d="M0 46 C 50 34, 90 46, 140 38 S 230 30, 300 42 V60 H0Z"/></svg>
+            </div>
+            <div class="plane-window" id="closing-pocket" hidden>
+              <div class="window-view" id="closing-photo"></div>
+              <span class="window-glare" aria-hidden="true"></span>
+            </div>
+            <span class="hand closing-caption" id="closing-caption"></span>
+          </div>
+          <p class="closing-text">Terima kasih telah menjadi bagian dari awal perjalanan baru kami.</p>
+          <p class="hand closing-hand">Sampai jumpa di tujuan.</p>
+          <h2 id="closing-names" class="closing-names"></h2>
+        </section>
+      </article>
+      <article class="page p-back" id="p-belakang" data-title="Sampul belakang" tabindex="-1">
+        <section class="sec back-inner" id="akhir" aria-labelledby="back-title">
+          <span class="back-kicker">Sampul belakang · Catatan terakhir</span>
+          <div class="arrived-stamp stamp red reveal-stamp" aria-hidden="true"><small>Arrived</small><b id="arrived-city">Tujuan</b><small id="arrived-date"></small></div>
+          <h2 id="back-title" class="hand back-title">Perjalanan selesai, cerita baru dimulai.</h2>
+          <div class="back-pocket" aria-hidden="true">
+            <div class="torn-stub"><small>Boarding pass · Penumpang</small><b id="stub-guest">Tamu kehormatan</b><small id="stub-route">Kursi VIP</small><span class="stub-used">Terpakai</span></div>
+            <span class="pocket-lip"><span class="hand">Simpan untuk kenangan</span></span>
+          </div>
+          <button class="btn primary close-passport" id="close-passport" type="button">Tutup paspor</button>
+          <p class="back-hint">Ketuk untuk menutup paspor</p>
+        </section>
+      </article>
+      <button class="page-corner" id="page-corner" type="button" aria-label="Balik ke halaman berikutnya"></button>
+      <div class="back-cover" id="back-cover" aria-hidden="true"><span class="nirka-seal"></span><span class="nirka-mark"><span class="nm-word">nirka<svg class="nm-star" viewBox="0 0 32 32"><path d="M16 2v28M2 16h28M6.1 6.1l19.8 19.8M25.9 6.1 6.1 25.9"/></svg></span><small>STUDIO</small></span></div>
+      </div>
+      <nav class="pager" id="pager" aria-label="Halaman undangan">
+        <button class="music-button" id="music-button" type="button" aria-pressed="false" aria-label="Putar musik" hidden><span class="disc" aria-hidden="true"></span></button>
+        <button class="pager-btn" id="prev-page" type="button" aria-label="Halaman sebelumnya">‹</button>
+        <button class="pager-label" id="page-label" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="page-index"><span id="page-num">01 / 09</span><b id="page-name">Visa</b></button>
+        <button class="pager-btn" id="next-page" type="button" aria-label="Halaman berikutnya">›</button>
+        <div class="page-index" id="page-index" hidden></div>
+      </nav>
+    </div>
+
+    <section class="cover closed" id="closed" aria-labelledby="closed-title" hidden>
+      <svg class="desk-map" viewBox="0 0 375 812" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g class="graticule"><path d="M-20 120 Q187 70 395 120M-20 260 Q187 215 395 260M-20 400 Q187 360 395 400M-20 540 Q187 505 395 540M-20 680 Q187 650 395 680"/><path d="M40 -20 Q10 406 40 832M135 -20 Q120 406 135 832M240 -20 Q255 406 240 832M335 -20 Q365 406 335 832"/></g>
+        <path id="closed-route" class="desk-route" d="M60 560 C 120 520, 110 430, 190 400 S 330 330, 300 200 S 330 60, 420 -30"/>
+        <g class="desk-plane"><use href="#plane" x="-8" y="-8" width="16" height="16"/><animateMotion dur="16s" repeatCount="indefinite" rotate="auto"><mpath href="#closed-route"/></animateMotion></g>
+      </svg>
+      <span class="desk-item desk-tag" aria-hidden="true"><b>JEJAK</b><small>Tiba</small></span>
+      <span class="desk-item desk-postage p1" aria-hidden="true"><span>♥</span></span>
+      <span class="desk-item desk-postage p2" aria-hidden="true"><span>✈</span></span>
+      <div class="cover-stage">
+        <div class="passport closed-passport">
+          <div class="back-face">
+            <span class="nirka-seal" aria-hidden="true"></span>
+            <span class="nirka-mark" role="img" aria-label="Nirka Studio"><span class="nm-word">nirka<svg class="nm-star" viewBox="0 0 32 32"><path d="M16 2v28M2 16h28M6.1 6.1l19.8 19.8M25.9 6.1 6.1 25.9"/></svg></span><small>STUDIO</small></span>
+            <span class="nirka-rule" aria-hidden="true"></span>
+            <span class="closed-couple" id="closed-couple"></span>
+          </div>
+        </div>
+        <span class="stamp red closed-stamp" aria-hidden="true"><b>Tiba</b><small id="closed-stamp-date"></small></span>
+      </div>
+      <p class="hand closed-thanks" id="closed-title">Terima kasih telah ikut dalam perjalanan kami.</p>
+      <div class="cover-cta">
+        <button class="btn primary" id="reopen-button" type="button">Buka lagi</button>
+        <a class="closed-credit" href="../index.html">Buat undanganmu di Nirka Studio →</a>
+      </div>
+    </section>
+
+    <p id="announcement" class="sr-only" aria-live="polite"></p>
+    <noscript><p class="no-script">Aktifkan JavaScript untuk membuka undangan Jejak.</p></noscript>
+  </main>
+
+  <dialog id="story-sheet" class="sheet" aria-labelledby="sheet-place">
+    <div class="sheet-paper">
+      <button type="button" class="sheet-close" id="sheet-close" aria-label="Tutup cerita">×</button>
+      <span class="sheet-kicker" id="sheet-kicker"></span>
+      <h3 class="sheet-place" id="sheet-place"></h3>
+      <div class="sheet-photo" id="sheet-photo" hidden></div>
+      <p class="sheet-text" id="sheet-text"></p>
+    </div>
+  </dialog>
+  <dialog id="lightbox" class="lightbox"><button type="button" id="lightbox-close" aria-label="Tutup foto">×</button><img id="lightbox-image" alt=""></dialog>
+  <script src="script.js?v=6"></script>
+  <script type="module" src="content.mjs?v=13"></script>
+</body>
+</html>

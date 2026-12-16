@@ -1,0 +1,2 @@
+from pathlib import Path
+p=Path('assets/js/home.js');s=p.read_text(encoding='utf-8-sig');s=s.replace('const end = -messageWidth + innerWidth * .25;', '// Move the full line, including its trailing star, beyond the left clip edge.\n  const end = -messageWidth - 48;\n  const travel = segment(p, 0, .94);');s=s.replace('`${start + (end - start) * p}px`','`${start + (end - start) * travel}px`');p.write_text(s,encoding='utf-8')

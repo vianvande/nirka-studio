@@ -1,0 +1,723 @@
+
+/* =========================================================
+   INV INTERACTIVE - VERSI FIX SCROLL iOS
+   Tempel SELURUH isi file ini ke widget HTML Elementor
+========================================================= */
+
+/* ---------- OBJECT & HOTSPOT ---------- */
+
+body:not(.elementor-editor-active) .inv-object,
+body:not(.elementor-editor-active) .inv-hotspot{
+  position: relative;
+  cursor: pointer !important;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body:not(.elementor-editor-active) .inv-pulse-slow .elementor-widget-container,
+body:not(.elementor-editor-active) .inv-pulse-slow img{
+  animation-duration: 4.6s !important;
+}
+
+body:not(.elementor-editor-active) .inv-pulse-medium .elementor-widget-container,
+body:not(.elementor-editor-active) .inv-pulse-medium img{
+  animation-duration: 3.4s !important;
+}
+
+body:not(.elementor-editor-active) .inv-pulse-fast .elementor-widget-container,
+body:not(.elementor-editor-active) .inv-pulse-fast img{
+  animation-duration: 2.4s !important;
+}
+
+/* Hover: pause zoom, object sedikit membesar */
+body:not(.elementor-editor-active) .inv-object:hover .elementor-widget-container,
+body:not(.elementor-editor-active) .inv-hotspot:hover .elementor-widget-container,
+body:not(.elementor-editor-active) img.inv-object:hover,
+body:not(.elementor-editor-active) img.inv-hotspot:hover{
+  animation-play-state: paused !important;
+  transform: scale(1.08) translateY(-3px) !important;
+}
+
+/* Active click */
+body:not(.elementor-editor-active) .inv-object:active .elementor-widget-container,
+body:not(.elementor-editor-active) .inv-hotspot:active .elementor-widget-container,
+body:not(.elementor-editor-active) img.inv-object:active,
+body:not(.elementor-editor-active) img.inv-hotspot:active{
+  transform: scale(.96) !important;
+}
+
+body:not(.elementor-editor-active) .inv-main-stage .inv-object,
+body:not(.elementor-editor-active) .inv-main-stage .inv-hotspot,
+body:not(.elementor-editor-active) .inv-main-stage .inv-object img,
+body:not(.elementor-editor-active) .inv-main-stage .inv-hotspot img,
+body:not(.elementor-editor-active) .inv-main-stage img.inv-object,
+body:not(.elementor-editor-active) .inv-main-stage img.inv-hotspot{
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+body:not(.elementor-editor-active) .inv-main-stage .inv-object.elementor-invisible,
+body:not(.elementor-editor-active) .inv-main-stage .inv-hotspot.elementor-invisible,
+body:not(.elementor-editor-active) .inv-main-stage .inv-object .elementor-invisible,
+body:not(.elementor-editor-active) .inv-main-stage .inv-hotspot .elementor-invisible{
+  opacity: 1 !important;
+  visibility: visible !important;
+  animation-name: none !important;
+}
+
+body:not(.elementor-editor-active) .inv-main-stage img.lazy,
+body:not(.elementor-editor-active) .inv-main-stage img.lazyload,
+body:not(.elementor-editor-active) .inv-main-stage img.swiper-lazy,
+body:not(.elementor-editor-active) .inv-main-stage img[data-lazy-src],
+body:not(.elementor-editor-active) .inv-main-stage img[data-src]{
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* ---------- HOVER TEXT LABEL ---------- */
+
+body:not(.elementor-editor-active) .inv-label-host{
+  position: relative !important;
+}
+
+body:not(.elementor-editor-active) .inv-hover-label{
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 10px);
+  transform: translateX(-50%) translateY(6px) scale(.96);
+  z-index: 9999;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: max-content;
+  max-width: 180px;
+  padding: 7px 12px;
+
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: .2px;
+  text-align: center;
+  white-space: nowrap;
+
+  color: #fff;
+  background: rgba(20, 20, 20, .82);
+  border: 1px solid rgba(255, 255, 255, .22);
+  border-radius: 999px;
+  box-shadow:
+    0 8px 22px rgba(0,0,0,.28),
+    0 0 12px rgba(255,220,150,.18);
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+
+  transition:
+    opacity .22s ease,
+    visibility .22s ease,
+    transform .22s ease;
+}
+
+body:not(.elementor-editor-active) .inv-hover-label::after{
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  transform: translateX(-50%) rotate(45deg);
+
+  width: 10px;
+  height: 10px;
+  background: rgba(20, 20, 20, .82);
+  border-right: 1px solid rgba(255, 255, 255, .18);
+  border-bottom: 1px solid rgba(255, 255, 255, .18);
+}
+
+body:not(.elementor-editor-active) .inv-object:hover > .inv-hover-label,
+body:not(.elementor-editor-active) .inv-hotspot:hover > .inv-hover-label,
+body:not(.elementor-editor-active) .inv-object:focus-within > .inv-hover-label,
+body:not(.elementor-editor-active) .inv-hotspot:focus-within > .inv-hover-label,
+body:not(.elementor-editor-active) .inv-label-host:hover > .inv-hover-label,
+body:not(.elementor-editor-active) .inv-label-host:focus-within > .inv-hover-label{
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0) scale(1);
+}
+
+body:not(.elementor-editor-active) .inv-object.inv-label-bottom > .inv-hover-label,
+body:not(.elementor-editor-active) .inv-hotspot.inv-label-bottom > .inv-hover-label,
+body:not(.elementor-editor-active) .inv-label-host.inv-label-bottom > .inv-hover-label{
+  top: calc(100% + 10px);
+  bottom: auto;
+}
+
+body:not(.elementor-editor-active) .inv-object.inv-label-bottom > .inv-hover-label::after,
+body:not(.elementor-editor-active) .inv-hotspot.inv-label-bottom > .inv-hover-label::after,
+body:not(.elementor-editor-active) .inv-label-host.inv-label-bottom > .inv-hover-label::after{
+  top: -5px;
+  bottom: auto;
+  transform: translateX(-50%) rotate(45deg);
+  border-left: 1px solid rgba(255, 255, 255, .18);
+  border-top: 1px solid rgba(255, 255, 255, .18);
+  border-right: none;
+  border-bottom: none;
+}
+
+@media(max-width:767px){
+  body:not(.elementor-editor-active) .inv-hover-label{
+    font-size: 11px;
+    padding: 6px 10px;
+    max-width: 150px;
+  }
+}
+
+/* ---------- AUDIO CONTAINER ---------- */
+
+body:not(.elementor-editor-active) .inv-fixed,
+body:not(.elementor-editor-active) .inv-audio-fixed{
+  position: fixed !important;
+  z-index: 9000 !important;
+  width: auto !important;
+  max-width: calc(100vw - 24px) !important;
+  max-height: 20vh !important;
+  overflow: visible !important;
+  pointer-events: auto !important;
+}
+
+body:not(.elementor-editor-active) .inv-fixed *,
+body:not(.elementor-editor-active) .inv-audio-fixed *{
+  pointer-events: auto !important;
+}
+
+body:not(.elementor-editor-active) .inv-fixed *,
+body:not(.elementor-editor-active) .inv-audio-fixed *,
+body:not(.elementor-editor-active) .inv-fixed .elementor-widget,
+body:not(.elementor-editor-active) .inv-audio-fixed .elementor-widget,
+body:not(.elementor-editor-active) .inv-fixed .elementor-widget-container,
+body:not(.elementor-editor-active) .inv-audio-fixed .elementor-widget-container,
+body:not(.elementor-editor-active) .inv-fixed svg,
+body:not(.elementor-editor-active) .inv-audio-fixed svg,
+body:not(.elementor-editor-active) .inv-fixed canvas,
+body:not(.elementor-editor-active) .inv-audio-fixed canvas{
+  z-index: auto !important;
+}
+
+body:not(.elementor-editor-active) .inv-fixed.inv-fixed-top,
+body:not(.elementor-editor-active) .inv-audio-fixed{
+  top: 16px !important;
+  bottom: auto !important;
+}
+
+body:not(.elementor-editor-active) .inv-fixed.inv-fixed-bottom{
+  bottom: 16px !important;
+  top: auto !important;
+}
+
+body:not(.elementor-editor-active) .inv-fixed.inv-fixed-right,
+body:not(.elementor-editor-active) .inv-audio-fixed{
+  right: 16px !important;
+  left: auto !important;
+}
+
+body:not(.elementor-editor-active) .inv-fixed.inv-fixed-left{
+  left: 16px !important;
+  right: auto !important;
+}
+
+body:not(.elementor-editor-active) .inv-fixed:not(.inv-fixed-top):not(.inv-fixed-bottom){
+  top: 16px !important;
+}
+
+body:not(.elementor-editor-active) .inv-fixed:not(.inv-fixed-left):not(.inv-fixed-right){
+  right: 16px !important;
+}
+
+body:not(.elementor-editor-active) #cover{
+  z-index: 99999 !important;
+}
+
+body:not(.elementor-editor-active).inv-popup-open .inv-fixed,
+body:not(.elementor-editor-active).inv-popup-open .inv-audio-fixed{
+  z-index: 9000 !important;
+}
+
+@media(max-width:767px){
+  body:not(.elementor-editor-active) .inv-fixed,
+  body:not(.elementor-editor-active) .inv-audio-fixed{
+    max-width: calc(100vw - 20px) !important;
+    max-height: 18vh !important;
+  }
+
+  body:not(.elementor-editor-active) .inv-fixed.inv-fixed-top,
+  body:not(.elementor-editor-active) .inv-audio-fixed{
+    top: 10px !important;
+  }
+
+  body:not(.elementor-editor-active) .inv-fixed.inv-fixed-bottom{
+    bottom: 10px !important;
+  }
+
+  body:not(.elementor-editor-active) .inv-fixed.inv-fixed-right,
+  body:not(.elementor-editor-active) .inv-audio-fixed{
+    right: 10px !important;
+  }
+
+  body:not(.elementor-editor-active) .inv-fixed.inv-fixed-left{
+    left: 10px !important;
+  }
+}
+
+/* ---------- POPUP OVERLAY ---------- */
+
+body:not(.elementor-editor-active) #invPopupOverlay{
+  position: fixed !important;
+  inset: 0 !important;
+  background: rgba(0,0,0,.65) !important;
+  z-index: 99998 !important;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .22s ease, visibility .22s ease !important;
+}
+
+body:not(.elementor-editor-active) #invPopupOverlay.active{
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* ---------- POPUP SECTION ---------- */
+
+body:not(.elementor-editor-active) .inv-popup-section{
+  display: none !important;
+}
+
+body:not(.elementor-editor-active) .inv-popup-section.inv-popup-active{
+  display: block !important;
+  position: fixed !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+
+  z-index: 99999 !important;
+  max-width: 90vw !important;
+  max-height: 80vh !important;
+  max-height: 80dvh !important;           /* FIX iOS: tinggi mengikuti toolbar Safari */
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  -webkit-overflow-scrolling: touch;      /* FIX iOS: scroll halus */
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+
+  animation: invPopupSimpleIn .22s ease-out both !important;
+}
+
+@keyframes invPopupSimpleIn{
+  from{
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(.97);
+  }
+  to{
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+/* Kunci scroll saat popup terbuka (tanpa position:fixed agar tidak melompat di iOS) */
+html.inv-scroll-lock,
+html.inv-scroll-lock body{
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+  scroll-behavior: auto !important;
+}
+
+/* Overlay tidak boleh meneruskan gesture ke halaman di belakangnya */
+body:not(.elementor-editor-active) #invPopupOverlay{
+  touch-action: none;
+}
+
+/* ---------- STICKY HEADER DI DALAM POPUP ---------- */
+
+body:not(.elementor-editor-active) .inv-popup-section.inv-popup-active .inv-popup-sticky{
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 20 !important;
+}
+
+/* ---------- CLOSE POPUP ---------- */
+
+.inv-popup-close{
+  cursor: pointer !important;
+}
+
+body:not(.elementor-editor-active):not(.inv-popup-open) .inv-popup-close{
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+body:not(.elementor-editor-active).inv-popup-open .inv-popup-close{
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+
+/* ---------- MAIN STAGE (FIX SCROLL iOS) ---------- */
+
+/* Tinggi tetap mengikuti pengaturan Elementor.
+   Lebar dikunci 100% (BUKAN 100vw) agar tidak ada overflow horizontal di iOS.
+   overflow: clip tidak membuat stage menjadi scroll container. */
+body:not(.elementor-editor-active) .inv-main-stage,
+body.elementor-editor-active .inv-main-stage,
+html.elementor-html .inv-main-stage{
+  position: relative !important;
+  overflow: hidden !important;   /* fallback iOS lama */
+  overflow: clip !important;     /* iOS 16+ */
+}
+
+body:not(.elementor-editor-active) .inv-main-stage{
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  left: auto !important;
+  right: auto !important;
+  isolation: isolate !important;
+  overscroll-behavior: auto !important;
+  -webkit-overflow-scrolling: auto !important;
+  --inv-dark-overlay: rgba(3, 7, 14, .74);
+}
+
+/* Semua isi stage mengizinkan geser vertikal */
+body:not(.elementor-editor-active) .inv-main-stage,
+body:not(.elementor-editor-active) .inv-main-stage *{
+  touch-action: pan-y !important;
+}
+
+/* Halaman tidak boleh melebar ke samping */
+html,
+body{
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.inv-object,
+.inv-hotspot{
+  cursor: pointer !important;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.inv-object img,
+.inv-hotspot img{
+  max-width: 100%;
+  height: auto;
+}
+
+/* ---------- MODE GELAP / NORMAL ---------- */
+
+/* Lapisan gelap dibuat otomatis oleh JavaScript */
+body:not(.elementor-editor-active) .inv-stage-dark-overlay{
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 1 !important;              /* di belakang seluruh isi stage */
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  background: var(--inv-dark-overlay) !important;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none !important;
+  transition:
+    opacity .38s ease,
+    visibility .38s ease !important;
+}
+
+body:not(.elementor-editor-active)
+.inv-main-stage.inv-dark-mode
+.inv-stage-dark-overlay{
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Batalkan filter/opacity lama pada stage */
+body:not(.elementor-editor-active)
+.inv-main-stage.inv-dark-mode{
+  filter: none !important;
+  -webkit-filter: none !important;
+  opacity: 1 !important;
+}
+
+/* Semua anak utama Elementor di atas overlay */
+body:not(.elementor-editor-active)
+.inv-main-stage > .inv-stage-content-layer{
+  z-index: 20 !important;
+  opacity: 1 !important;
+  filter: none !important;
+  -webkit-filter: none !important;
+}
+
+body:not(.elementor-editor-active)
+.inv-main-stage > .inv-stage-static-layer{
+  position: relative !important;
+}
+
+/* Object dan tombol mode selalu di atas lapisan gelap */
+body:not(.elementor-editor-active)
+.inv-main-stage .inv-object-layer,
+body:not(.elementor-editor-active)
+.inv-main-stage .inv-mode-control{
+  z-index: 30 !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
+body:not(.elementor-editor-active)
+.inv-main-stage .inv-mode-control{
+  position: relative;
+}
+
+body:not(.elementor-editor-active)
+.inv-main-stage.inv-dark-mode .elementor-button-wrapper,
+body:not(.elementor-editor-active)
+.inv-main-stage.inv-dark-mode .elementor-button,
+body:not(.elementor-editor-active)
+.inv-main-stage.inv-dark-mode button,
+body:not(.elementor-editor-active)
+.inv-main-stage.inv-dark-mode a{
+  opacity: 1 !important;
+}
+
+/* Gambar object: transisi cahaya */
+body:not(.elementor-editor-active)
+.inv-main-stage .inv-object img,
+body:not(.elementor-editor-active)
+.inv-main-stage .inv-hotspot img,
+body:not(.elementor-editor-active)
+.inv-main-stage img.inv-object,
+body:not(.elementor-editor-active)
+.inv-main-stage img.inv-hotspot{
+  filter: none !important;
+  -webkit-filter: none !important;
+  transition:
+    filter .25s ease,
+    opacity .25s ease !important;
+}
+
+/* Saat gelap: object tetap terang dan bercahaya lembut */
+body:not(.elementor-editor-active)
+.inv-main-stage.inv-dark-mode .inv-object img,
+body:not(.elementor-editor-active)
+.inv-main-stage.inv-dark-mode .inv-hotspot img,
+body:not(.elementor-editor-active)
+.inv-main-stage.inv-dark-mode img.inv-object,
+body:not(.elementor-editor-active)
+.inv-main-stage.inv-dark-mode img.inv-hotspot{
+  opacity: 1 !important;
+  visibility: visible !important;
+  filter:
+    brightness(1.14)
+    saturate(1.04)
+    drop-shadow(0 0 3px rgba(255,255,255,.55))
+    drop-shadow(0 0 7px rgba(255,224,160,.28)) !important;
+  -webkit-filter:
+    brightness(1.14)
+    saturate(1.04)
+    drop-shadow(0 0 3px rgba(255,255,255,.55))
+    drop-shadow(0 0 7px rgba(255,224,160,.28)) !important;
+}
+
+/* Hover mode normal */
+body:not(.elementor-editor-active)
+.inv-main-stage:not(.inv-dark-mode) .inv-object:hover img,
+body:not(.elementor-editor-active)
+.inv-main-stage:not(.inv-dark-mode) .inv-hotspot:hover img,
+body:not(.elementor-editor-active)
+.inv-main-stage:not(.inv-dark-mode) img.inv-object:hover,
+body:not(.elementor-editor-active)
+.inv-main-stage:not(.inv-dark-mode) img.inv-hotspot:hover{
+  filter:
+    brightness(1.05)
+    drop-shadow(0 0 2px rgba(255,255,255,.95))
+    drop-shadow(0 0 5px rgba(255,220,145,.48)) !important;
+  -webkit-filter:
+    brightness(1.05)
+    drop-shadow(0 0 2px rgba(255,255,255,.95))
+    drop-shadow(0 0 5px rgba(255,220,145,.48)) !important;
+}
+
+/* Hover mode gelap */
+body:not(.elementor-editor-active)
+.inv-main-stage.inv-dark-mode .inv-object:hover img,
+body:not(.elementor-editor-active)
+.inv-main-stage.inv-dark-mode .inv-hotspot:hover img,
+body:not(.elementor-editor-active)
+.inv-main-stage.inv-dark-mode img.inv-object:hover,
+body:not(.elementor-editor-active)
+.inv-main-stage.inv-dark-mode img.inv-hotspot:hover{
+  filter:
+    brightness(1.20)
+    saturate(1.06)
+    drop-shadow(0 0 2px rgba(255,255,255,1))
+    drop-shadow(0 0 7px rgba(255,220,145,.62)) !important;
+  -webkit-filter:
+    brightness(1.20)
+    saturate(1.06)
+    drop-shadow(0 0 2px rgba(255,255,255,1))
+    drop-shadow(0 0 7px rgba(255,220,145,.62)) !important;
+}
+
+/* ---------- EDITOR ELEMENTOR ---------- */
+
+body.elementor-editor-active .inv-stage-dark-overlay,
+html.elementor-html .inv-stage-dark-overlay{
+  display: none !important;
+}
+
+body.elementor-editor-active .inv-popup-section,
+html.elementor-html .inv-popup-section{
+  display: block !important;
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  transform: none !important;
+  z-index: auto !important;
+  max-width: none !important;
+  max-height: none !important;
+  overflow: visible !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  animation: none !important;
+}
+
+body.elementor-editor-active #invPopupOverlay,
+html.elementor-html #invPopupOverlay{
+  display: none !important;
+}
+
+body.elementor-editor-active .inv-popup-close,
+html.elementor-html .inv-popup-close{
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+
+body.elementor-editor-active .inv-object .elementor-widget-container,
+body.elementor-editor-active .inv-hotspot .elementor-widget-container,
+body.elementor-editor-active img.inv-object,
+body.elementor-editor-active img.inv-hotspot,
+html.elementor-html .inv-object .elementor-widget-container,
+html.elementor-html .inv-hotspot .elementor-widget-container,
+html.elementor-html img.inv-object,
+html.elementor-html img.inv-hotspot{
+  animation: none !important;
+  transform: none !important;
+  filter: none !important;
+}
+
+body.elementor-editor-active .inv-object img,
+body.elementor-editor-active .inv-hotspot img,
+html.elementor-html .inv-object img,
+html.elementor-html .inv-hotspot img{
+  filter: none !important;
+  transform: none !important;
+}
+
+body.elementor-editor-active .inv-hover-label,
+html.elementor-html .inv-hover-label{
+  display: none !important;
+}
+
+body.elementor-editor-active .inv-fixed,
+body.elementor-editor-active .inv-audio-fixed,
+html.elementor-html .inv-fixed,
+html.elementor-html .inv-audio-fixed{
+  position: relative !important;
+  top: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  z-index: auto !important;
+}
+
+/* ---------- HIDE SCROLLBAR DESKTOP ONLY ---------- */
+
+@media (min-width: 768px){
+
+  html:not(.elementor-html),
+  body:not(.elementor-editor-active){
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+  }
+
+  html:not(.elementor-html)::-webkit-scrollbar,
+  body:not(.elementor-editor-active)::-webkit-scrollbar{
+    width: 0 !important;
+    height: 0 !important;
+    display: none !important;
+  }
+
+  body:not(.elementor-editor-active) *{
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+  }
+
+  body:not(.elementor-editor-active) *::-webkit-scrollbar{
+    width: 0 !important;
+    height: 0 !important;
+    display: none !important;
+  }
+}
+
+/* ---------- PERANGKAT SENTUH (iPhone/iPad/Android) ----------
+   Matikan hover menempel dan efek berat agar scroll lancar */
+
+@media (hover: none){
+
+  body:not(.elementor-editor-active) .inv-object:hover .elementor-widget-container,
+  body:not(.elementor-editor-active) .inv-hotspot:hover .elementor-widget-container,
+  body:not(.elementor-editor-active) img.inv-object:hover,
+  body:not(.elementor-editor-active) img.inv-hotspot:hover{
+    transform: none !important;
+    animation-play-state: running !important;
+  }
+
+  /* drop-shadow berlapis diganti filter ringan */
+  body:not(.elementor-editor-active) .inv-main-stage.inv-dark-mode .inv-object img,
+  body:not(.elementor-editor-active) .inv-main-stage.inv-dark-mode .inv-hotspot img,
+  body:not(.elementor-editor-active) .inv-main-stage.inv-dark-mode img.inv-object,
+  body:not(.elementor-editor-active) .inv-main-stage.inv-dark-mode img.inv-hotspot,
+  body:not(.elementor-editor-active) .inv-main-stage .inv-object:hover img,
+  body:not(.elementor-editor-active) .inv-main-stage .inv-hotspot:hover img,
+  body:not(.elementor-editor-active) .inv-main-stage.inv-dark-mode .inv-object:hover img,
+  body:not(.elementor-editor-active) .inv-main-stage.inv-dark-mode .inv-hotspot:hover img{
+    filter: brightness(1.12) !important;
+    -webkit-filter: brightness(1.12) !important;
+  }
+
+  .inv-hover-label{
+    display: none !important;
+  }
+}
+
+/* ---------- REDUCE MOTION ---------- */
+
+@media (prefers-reduced-motion: reduce){
+  body:not(.elementor-editor-active) .inv-object .elementor-widget-container,
+  body:not(.elementor-editor-active) .inv-hotspot .elementor-widget-container,
+  body:not(.elementor-editor-active) img.inv-object,
+  body:not(.elementor-editor-active) img.inv-hotspot{
+    animation: none !important;
+  }
+
+  body:not(.elementor-editor-active) .inv-popup-section.inv-popup-active{
+    animation: none !important;
+  }
+}

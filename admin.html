@@ -602,6 +602,11 @@
     .td-name {
       font-weight: 500;
       color: var(--text);
+      white-space: normal;
+      word-break: normal;
+      overflow-wrap: break-word;
+      line-height: 1.4;
+      max-width: 280px;
     }
 
     .td-id {
@@ -1199,6 +1204,7 @@
       margin-right: 12px;
     }
   </style>
+  <link rel="stylesheet" href="assets/css/admin-workspace.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 
@@ -1428,7 +1434,15 @@
 
       <!-- ===== PAGE: KEUANGAN ===== -->
       <div class="page" id="page-keuangan">
-        <!-- ... existing keuangan content ... -->
+        <div class="workspace-heading"><div><div class="workspace-eyebrow">KEUANGAN</div><h1>Ringkasan nilai pesanan</h1><p>Estimasi berdasarkan harga paket dan status pembayaran yang tercatat.</p></div></div>
+        <p class="workspace-notice">DP di bawah ini diestimasi 50% harga paket. Ringkasan ini belum mencatat transaksi atau penerimaan pembayaran aktual.</p>
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-val" id="k-total">—</div><div class="stat-lbl">Nilai seluruh pesanan</div></div>
+          <div class="stat-card"><div class="stat-val" id="k-lunas">—</div><div class="stat-lbl">Nilai pesanan berstatus lunas</div></div>
+          <div class="stat-card"><div class="stat-val" id="k-dp">—</div><div class="stat-lbl">Estimasi DP</div></div>
+          <div class="stat-card"><div class="stat-val" id="k-belum">—</div><div class="stat-lbl">Nilai pesanan belum bayar</div></div>
+        </div>
+        <div class="table-wrap"><table><thead><tr><th>ID</th><th>Pasangan</th><th>Paket</th><th>Nilai paket</th><th>Pembayaran</th><th>Tanggal pesan</th></tr></thead><tbody id="keuangan-tbody"></tbody></table></div>
       </div>
 
       <!-- ===== PAGE: EDITOR ===== -->
@@ -1666,45 +1680,8 @@
             </div>
           </div>
 
-          <!-- Right: Preview Info -->
-          <div style="position:sticky; top:100px;">
-            <div class="stat-card gold" style="padding:24px;">
-              <div class="sec-title" style="margin-bottom:20px; color:var(--gold);">Preview Undangan</div>
-              <div
-                style="background:var(--bg3); aspect-ratio:9/16; border-radius:20px; border:8px solid #000; overflow:hidden; position:relative;">
-                <div id="mock-preview"
-                  style="height:100%; position:relative; background:#fdfdfd; display:flex; flex-direction:column; align-items:center; overflow-y:auto; overflow-x:hidden;">
-                  <div id="mock-header"
-                    style="width:100%; height:180px; position:relative; background:url('invitation-special-03/assets/cover.png') center/cover; margin-bottom:20px;">
-                    <div
-                      style="position:absolute; inset:0; background:linear-gradient(to bottom, transparent, rgba(26,43,72,0.8));">
-                    </div>
-                  </div>
-                  <div id="mock-arch"
-                    style="width:100px; height:140px; border-radius:50px 50px 0 0; border:2px solid var(--gold); overflow:hidden; margin-top:-70px; position:relative; z-index:2; background:white; box-shadow:0 10px 20px rgba(0,0,0,0.1);">
-                    <img id="mock-cover-img" src="invitation-special-03/assets/cover.png"
-                      style="width:100%; height:100%; object-fit:cover;">
-                  </div>
-                  <div style="padding:15px; text-align:center;">
-                    <p
-                      style="font-family:'Great Vibes', cursive; font-size:14px; color:var(--gold); margin-bottom:5px;">
-                      Save the Date</p>
-                    <h2 id="mock-names"
-                      style="font-family:'Playfair Display', serif; font-size:18px; color:var(--primary); margin:0;">
-                      Pria & Wanita</h2>
-                    <p id="mock-date"
-                      style="font-size:10px; letter-spacing:2px; color:var(--text-mid); margin-top:5px;">24 . 05 . 2026
-                    </p>
-                    <div style="width:40px; height:1px; background:var(--gold); margin:15px auto;"></div>
-                    <p style="font-size:9px; color:var(--text-dim); line-height:1.5;">Kami mengundang Anda untuk
-                      menghadiri<br>pernikahan kami.</p>
-                  </div>
-                </div>
-              </div>
-              <button class="add-btn" style="width:100%; margin-top:20px;" onclick="viewLiveInvitation()">👁️ Lihat Live
-                Preview</button>
-            </div>
-          </div>
+          <!-- Right: actual template preview, initialized by NirkaPreview. -->
+          <div aria-label="Preview draf undangan"></div>
         </div>
       </div>
 
@@ -1940,9 +1917,17 @@
         </div>
         <div class="form-row">
           <div class="form-group">
+            <label class="form-label" for="f-deadline">Deadline pengerjaan</label>
+            <input type="date" class="form-input" id="f-deadline">
+          </div>
+          <div class="form-group">
             <label class="form-label">Template</label>
             <select class="form-select" id="f-template">
               <option value="Special 03">Special 03 (Premium)</option>
+              <option value="Special 04 (Editorial Minimal)">Special 04 (Editorial Minimal)</option>
+              <option value="Special 05 (Romantic Doodle)">Special 05 (Romantic Doodle)</option>
+              <option value="Laras">Laras (Modern Heritage)</option>
+              <option value="Kala">Kala (Photo Editorial)</option>
             </select>
           </div>
           <div class="form-group">
@@ -2079,12 +2064,29 @@
     // ===== DATA =====
     const PAKET_HARGA = { Starter: 149000, Premium: 249000, VIP: 399000 };
     const TMPL_CLASS = {
+      'Special 03': 'gold-t',
+      'Special 04 (No Photo)': 'minimal-t',
+      'Special 04 (Editorial Minimal)': 'minimal-t',
+      'Special 05 (Romantic Doodle)': 'floral-t',
+      'Kala': 'minimal-t',
+      'Laras': 'minimal-t',
       'Elegant Gold': 'gold-t',
       'Nusantara Heritage': 'java-t',
       'Floral Romance': 'floral-t',
       'Minimalist Modern': 'minimal-t',
       'Bold Contemporary': 'bold-t'
     };
+
+    function getTemplateFolder(tmplName) {
+      if (tmplName === 'Laras') return 'invitation-laras';
+      if (tmplName === 'Kala') return 'invitation-kala';
+      if (!tmplName) return 'invitation-special-04';
+      if (tmplName === 'Special 05 (Romantic Doodle)') return 'invitation-special-05';
+      if (tmplName.includes('04') || tmplName.includes('Minimal') || tmplName.includes('No Photo')) {
+        return 'invitation-special-04';
+      }
+      return 'invitation-special-03';
+    }
 
     let pesanan = JSON.parse(localStorage.getItem('ns_pesanan') || '[]');
     let editId = null;
@@ -2192,7 +2194,7 @@
     }
 
     function clearStorageAndReset() {
-      if (confirm("Apakah Anda yakin ingin menghapus seluruh foto kustom dan mereset memori penyimpanan? Ini akan membersihkan memori browser Anda dan mengembalikan data demo awal untuk mengosongkan ruang.")) {
+      if (confirm("Apakah Anda yakin ingin menghapus seluruh foto kustom dan mereset memori penyimpanan? Salinan lokal akan dihapus. Data cloud tidak dihapus dan akan dimuat kembali saat Anda masuk.")) {
         localStorage.removeItem('ns_pesanan');
         location.reload();
       }
@@ -2210,18 +2212,21 @@
           } else {
             if (height > maxHeight) { width *= maxHeight / height; height = maxHeight; }
           }
+          try {
           const canvas = document.createElement('canvas');
           canvas.width = width;
           canvas.height = height;
           const ctx = canvas.getContext('2d');
           ctx.drawImage(img, 0, 0, width, height);
           callback(canvas.toDataURL('image/jpeg', quality));
+          } catch { callback(null); }
         };
         img.onerror = function() {
-          callback(e.target.result); // Fallback to raw base64 if canvas drawing fails
+          callback(null);
         };
         img.src = e.target.result;
       };
+      reader.onerror = () => callback(null);
       reader.readAsDataURL(file);
     }
 
@@ -2379,24 +2384,7 @@
     });
     save();
 
-    // Seed demo data kalau kosong
-    if (pesanan.length === 0) {
-      const now = new Date();
-      const fmt = d => d.toISOString().split('T')[0];
-      const ago = n => { let d = new Date(now); d.setDate(d.getDate() - n); return fmt(d); };
-      const fwd = n => { let d = new Date(now); d.setDate(d.getDate() + n); return fmt(d); };
-
-      pesanan = [
-        { id: 'NS-001', pria: 'Arjuna', wanita: 'Salsabila', wa: '081234567890', tglnikah: '2025-06-14', template: 'Elegant Gold', paket: 'Premium', status: 'Selesai', bayar: 'Lunas', tglpesan: ago(10), deadline: ago(8), catatan: 'Prioritas' },
-        { id: 'NS-002', pria: 'Bima', wanita: 'Sekar', wa: '081234567891', tglnikah: '2025-09-20', template: 'Nusantara Heritage', paket: 'VIP', status: 'Selesai', bayar: 'Lunas', tglpesan: ago(7), deadline: ago(5), catatan: '' },
-        { id: 'NS-003', pria: 'Rizal', wanita: 'Dinda', wa: '081234567892', tglnikah: '2025-06-15', template: 'Floral Romance', paket: 'Premium', status: 'Proses', bayar: 'DP', tglpesan: ago(4), deadline: fwd(2), catatan: 'Minta warna pink lebih soft' },
-        { id: 'NS-004', pria: 'Rafi', wanita: 'Aulia', wa: '081234567893', tglnikah: '2025-10-10', template: 'Minimalist Modern', paket: 'Starter', status: 'Revisi', bayar: 'Lunas', tglpesan: ago(3), deadline: fwd(1), catatan: 'Revisi jam akad' },
-        { id: 'NS-005', pria: 'Bagas', wanita: 'Tiara', wa: '081234567894', tglnikah: '2025-11-22', template: 'Bold Contemporary', paket: 'VIP', status: 'Proses', bayar: 'DP', tglpesan: ago(2), deadline: fwd(3), catatan: 'VIP 6 jam' },
-        { id: 'NS-006', pria: 'Fahri', wanita: 'Nadira', wa: '081234567895', tglnikah: '2025-08-05', template: 'Elegant Gold', paket: 'Premium', status: 'Baru', bayar: 'Belum', tglpesan: ago(1), deadline: fwd(2), catatan: '' },
-        { id: 'NS-007', pria: 'Dimas', wanita: 'Putri', wa: '081234567896', tglnikah: '2025-12-12', template: 'Floral Romance', paket: 'Starter', status: 'Baru', bayar: 'Belum', tglpesan: ago(0), deadline: fwd(2), catatan: 'Budget terbatas' },
-      ];
-      save();
-    }
+    // An empty workspace stays empty; sample orders must never be seeded as live work.
 
     function save(pToSync) {
       try {
@@ -2411,8 +2399,7 @@
     }
 
     function genId() {
-      const n = pesanan.length + 1;
-      return 'NS-' + String(n).padStart(3, '0');
+      return 'NS-' + crypto.randomUUID();
     }
 
     // ===== LOGIN =====
@@ -2439,6 +2426,8 @@
       updateTopbarDate();
       setInterval(updateTopbarDate, 60000);
 
+      window.NirkaAdminLoadState = { status: 'local', failed: true };
+
       // Fetch dynamic order data from Supabase Cloud Database!
       if (supabaseClient) {
         try {
@@ -2448,19 +2437,18 @@
             .select('*');
             
           if (!error && cloudPesanan) {
-            console.log('☁️ Loaded pesanan list from Supabase:', cloudPesanan);
+            window.NirkaAdminLoadState = { status: 'cloud', failed: false };
+            console.log('☁️ Loaded order count:', cloudPesanan.length);
             
             // Merge cloud orders with local orders (cloud overwrites local for matches)
             let localPesanan = JSON.parse(localStorage.getItem('ns_pesanan') || '[]');
-            cloudPesanan.forEach(cp => {
+            if (window.NirkaAutosave) localPesanan = NirkaAutosave.mergeCloud(cloudPesanan,localPesanan);
+            else cloudPesanan.forEach(cp => {
               const idx = localPesanan.findIndex(lp => lp.id === cp.id);
-              if (idx !== -1) {
-                localPesanan[idx] = { ...localPesanan[idx], ...cp };
-              } else {
-                localPesanan.push(cp);
-              }
+              if (idx !== -1) localPesanan[idx] = { ...localPesanan[idx], ...cp };
+              else localPesanan.push(cp);
             });
-            
+
             pesanan = localPesanan;
             localStorage.setItem('ns_pesanan', JSON.stringify(pesanan));
             showToast('☁️', 'Database Cloud berhasil disinkronkan!');
@@ -2468,6 +2456,7 @@
             console.error('Supabase fetch error:', error);
           }
         } catch (err) {
+          window.NirkaAdminLoadState = { status: 'local', failed: true };
           console.error('Supabase setup error:', err);
         }
       }
@@ -2564,9 +2553,10 @@
       document.getElementById('s-selesai').textContent = selesai;
       document.getElementById('s-proses').textContent = proses;
       document.getElementById('s-baru').textContent = baru;
-      document.getElementById('s-rsvp').textContent = allRsvp;
-      document.getElementById('s-delta-rsvp').textContent = `${allPorsi} porsi`;
-      document.getElementById('s-ucapan').textContent = allUcapan;
+      if (document.getElementById('s-rsvp')) document.getElementById('s-rsvp').textContent = allRsvp;
+      if (document.getElementById('s-delta-rsvp')) document.getElementById('s-delta-rsvp').textContent = `${allPorsi} porsi`;
+      if (document.getElementById('s-ucapan')) document.getElementById('s-ucapan').textContent = allUcapan;
+      document.getElementById('s-revenue').textContent = (pesanan.reduce((sum, p) => sum + (PAKET_HARGA[p.paket] || 0), 0) / 1000).toLocaleString('id-ID');
 
       document.getElementById('s-delta-total').textContent = `+${total}`;
       document.getElementById('s-delta-proses').textContent = proses > 0 ? `${proses} aktif` : '';
@@ -2768,6 +2758,9 @@
 
     function renderTemplateStats() {
       const tmplData = [
+        { name: 'Laras · Modern Heritage', key: 'Laras', icon: '◇', color: 'orange' },
+        { name: 'Kala · Photo Editorial', key: 'Kala', icon: '◩', color: 'blue' },
+        { name: 'Special 05 · Romantic Doodle', key: 'Special 05 (Romantic Doodle)', icon: '♡', color: 'purple' },
         { name: 'Elegant Gold', key: 'Elegant Gold', icon: '🥇', color: 'gold' },
         { name: 'Nusantara Heritage', key: 'Nusantara Heritage', icon: '🏛️', color: 'orange' },
         { name: 'Floral Romance', key: 'Floral Romance', icon: '🌸', color: 'purple' },
@@ -2776,7 +2769,7 @@
       ];
       document.getElementById('template-stats').innerHTML = tmplData.map(t => {
         const cnt = pesanan.filter(p => p.template === t.key).length;
-        const rev = pesanan.filter(p => p.template === t.key && p.bayar === 'Lunas').reduce((s, p) => s + PAKET_HARGA[p.paket], 0);
+        const rev = pesanan.filter(p => p.template === t.key && p.bayar === 'Lunas').reduce((s, p) => s + (PAKET_HARGA[p.paket] || 0), 0);
         return `
       <div class="stat-card ${t.color}">
         <span class="stat-icon">${t.icon}</span>
@@ -2788,10 +2781,10 @@
     }
 
     function renderKeuangan() {
-      const total = pesanan.reduce((s, p) => s + PAKET_HARGA[p.paket], 0);
-      const lunas = pesanan.filter(p => p.bayar === 'Lunas').reduce((s, p) => s + PAKET_HARGA[p.paket], 0);
-      const dp = pesanan.filter(p => p.bayar === 'DP').reduce((s, p) => s + PAKET_HARGA[p.paket] * 0.5, 0);
-      const belum = pesanan.filter(p => p.bayar === 'Belum').reduce((s, p) => s + PAKET_HARGA[p.paket], 0);
+      const total = pesanan.reduce((s, p) => s + (PAKET_HARGA[p.paket] || 0), 0);
+      const lunas = pesanan.filter(p => p.bayar === 'Lunas').reduce((s, p) => s + (PAKET_HARGA[p.paket] || 0), 0);
+      const dp = pesanan.filter(p => p.bayar === 'DP').reduce((s, p) => s + (PAKET_HARGA[p.paket] || 0) * 0.5, 0);
+      const belum = pesanan.filter(p => p.bayar === 'Belum').reduce((s, p) => s + (PAKET_HARGA[p.paket] || 0), 0);
 
       const fmt = n => 'Rp' + (n / 1000).toFixed(0) + 'rb';
       document.getElementById('k-total').textContent = fmt(total);
@@ -2806,7 +2799,7 @@
         <td class="td-id">${p.id}</td>
         <td class="td-name">${p.pria} & ${p.wanita}</td>
         <td style="font-size:12px;color:var(--text-mid);">${p.paket}</td>
-        <td style="font-family:'DM Mono',monospace;font-size:13px;color:var(--text);">Rp${(PAKET_HARGA[p.paket] / 1000).toFixed(0)}rb</td>
+        <td style="font-family:'DM Mono',monospace;font-size:13px;color:var(--text);">Rp${((PAKET_HARGA[p.paket] || 0) / 1000).toFixed(0)}rb</td>
         <td>${badgeHtml(p.bayar, 'bayar')}</td>
         <td class="td-date">${p.tglpesan}</td>
       </tr>`).join('');
@@ -2877,15 +2870,22 @@
 
       if (id) {
         const p = pesanan.find(x => x.id === id);
-        document.getElementById('f-pria').value = p.pria;
-        document.getElementById('f-wanita').value = p.wanita;
-        document.getElementById('f-wa').value = p.wa;
-        document.getElementById('f-tglnikah').value = p.tglnikah;
-        document.getElementById('f-template').value = p.template;
-        document.getElementById('f-paket').value = p.paket;
-        document.getElementById('f-status').value = p.status;
-        document.getElementById('f-bayar').value = p.bayar;
-        document.getElementById('f-catatan').value = p.catatan;
+        document.getElementById('f-pria').value = p.pria ?? '';
+        document.getElementById('f-wanita').value = p.wanita ?? '';
+        document.getElementById('f-wa').value = p.wa ?? '';
+        document.getElementById('f-tglnikah').value = p.tglnikah ?? '';
+        document.getElementById('f-deadline').value = p.deadline || '';
+        const templateSelect = document.getElementById('f-template');
+        if (p.template && ![...templateSelect.options].some(option => option.value === p.template)) {
+          templateSelect.add(new Option(p.template,p.template));
+        }
+        templateSelect.value = p.template;
+        for (const field of ['paket','status','bayar']) {
+          const select = document.getElementById('f-'+field), value = p[field] ?? '';
+          if (![...select.options].some(option => option.value === value)) select.add(new Option(value || 'Belum diatur',value));
+          select.value = value;
+        }
+        document.getElementById('f-catatan').value = p.catatan ?? '';
         document.getElementById('f-akad-tgl').value = p.akadTgl || '';
         document.getElementById('f-akad-jam').value = p.akadJam || '';
         document.getElementById('f-akad-lokasi').value = p.akadLokasi || '';
@@ -2900,6 +2900,8 @@
         document.getElementById('f-paket').value = 'Premium';
         document.getElementById('f-status').value = 'Baru';
         document.getElementById('f-bayar').value = 'Belum';
+        const businessDate = NirkaAdminCore.businessToday(new Date(),window.NirkaAdminConfig?.timeZone || NirkaAdminCore.DEFAULT_TIME_ZONE);
+        document.getElementById('f-deadline').value = new Date(Date.parse(businessDate+'T00:00:00Z')+2*86400000).toISOString().slice(0,10);
       }
       document.getElementById('modal-overlay').classList.add('open');
     }
@@ -2923,6 +2925,7 @@
         pria, wanita,
         wa: document.getElementById('f-wa').value.trim(),
         tglnikah: document.getElementById('f-tglnikah').value,
+        deadline: document.getElementById('f-deadline').value,
         template: document.getElementById('f-template').value,
         paket: document.getElementById('f-paket').value,
         status: document.getElementById('f-status').value,
@@ -2946,13 +2949,11 @@
           showToast('✅', `Pesanan ${editId} berhasil diupdate`);
         }
       } else {
-        const now = new Date().toISOString().split('T')[0];
-        const deadline = new Date(); deadline.setDate(deadline.getDate() + 2);
-        const dlStr = deadline.toISOString().split('T')[0];
+        const now = NirkaAdminCore.businessToday(new Date(),window.NirkaAdminConfig?.timeZone || NirkaAdminCore.DEFAULT_TIME_ZONE);
         
         data.id = genId();
+        data._nsNew = true;
         data.tglpesan = now;
-        data.deadline = dlStr;
         data.rsvp = [];
         data.ucapan = [];
         data.gallery = [];
@@ -3302,24 +3303,24 @@
       document.getElementById('ed-wanita-ig').value = p.wanitaIg || '';
       document.getElementById('ed-gift-address').value = p.giftAddress || '';
 
-      // Load multiple gift accounts
-      let giftAccounts = [];
-      try {
-        if (p.giftAcc && p.giftAcc.trim().startsWith('[')) {
-          giftAccounts = JSON.parse(p.giftAcc);
+      // Helper function to safely parse Array or JSON string
+      function parseArrayOrJson(val) {
+        if (!val) return [];
+        if (Array.isArray(val)) return val;
+        if (typeof val === 'string') {
+          const trimmed = val.trim();
+          if (trimmed.startsWith('[') || trimmed.startsWith('{')) {
+            try {
+              const parsed = JSON.parse(trimmed);
+              return Array.isArray(parsed) ? parsed : [parsed];
+            } catch (e) {}
+          }
         }
-      } catch (e) {
-        console.error('Error parsing multiple gift accounts on edit load:', e);
+        return [];
       }
-      if (giftAccounts.length === 0 && (p.giftAcc || p.giftBank)) {
-        giftAccounts.push({
-          bank: p.giftBank || 'BCA',
-          acc: p.giftAcc || '',
-          name: p.giftName || '',
-          logo: p.giftLogo || ''
-        });
-      }
-      renderGiftAccountsEditor(giftAccounts);
+
+      // Serialized empty arrays must not create an invented bank account.
+      renderGiftAccountsEditor(NirkaAdminCore.editorAccounts(p));
 
       if (p.cover) document.getElementById('ed-preview-cover').style.backgroundImage = `url(${p.cover})`;
       else document.getElementById('ed-preview-cover').style.backgroundImage = 'none';
@@ -3330,7 +3331,8 @@
       if (p.wanitaPhoto) document.getElementById('ed-preview-wanita').style.backgroundImage = `url(${p.wanitaPhoto})`;
       else document.getElementById('ed-preview-wanita').style.backgroundImage = 'none';
 
-      renderStoryEditor(p.stories || []);
+      let storiesList = parseArrayOrJson(p.stories);
+      renderStoryEditor(storiesList);
       renderGalleryEditor();
       updateMockPreview();
     }
@@ -3456,12 +3458,12 @@
       showToast('📦', 'data.json berhasil diunduh! Taruh di folder undangan Anda.');
     }
 
-    function saveEditorData() {
-      if (!currentEdPesananId) { showToast('⚠️', 'Pilih pesanan terlebih dahulu'); return; }
+    function collectEditorData() {
+      if (!currentEdPesananId) { showToast('⚠️', 'Pilih pesanan terlebih dahulu'); return false; }
       const idx = pesanan.findIndex(p => p.id === currentEdPesananId);
-      if (idx === -1) return;
+      if (idx === -1) { showToast('⚠️', 'Pesanan tidak ditemukan. Perubahan belum disimpan.'); return false; }
 
-      const p = pesanan[idx];
+      const p = { ...pesanan[idx] };
       p.pria = document.getElementById('ed-pria').value;
       p.wanita = document.getElementById('ed-wanita').value;
       p.akadTgl = document.getElementById('ed-akad-tgl').value;
@@ -3518,10 +3520,13 @@
         photo: item.querySelector('.st-photo-prev').dataset.photo || ''
       }));
 
-      save(p);
-      renderAll();
-      showToast('✅', 'Perubahan editor berhasil disimpan');
-      updateMockPreview();
+      return p;
+    }
+
+    function saveEditorData() {
+      const candidate = collectEditorData();
+      if (!candidate) return false;
+      return window.NirkaAutosave ? NirkaAutosave.commit(candidate) : false;
     }
 
     function handleMusicUpload(input) {
@@ -3634,25 +3639,20 @@
     }
 
     function updateMockPreview() {
-      const pria = document.getElementById('ed-pria').value || 'Pria';
-      const wanita = document.getElementById('ed-wanita').value || 'Wanita';
-      const tgl = document.getElementById('ed-akad-tgl').value || '2026-05-24';
-
-      document.getElementById('mock-names').textContent = `${pria} & ${wanita}`;
-      document.getElementById('mock-date').textContent = tgl.split('-').reverse().join(' . ');
-
-      // Update Cover Mock
-      const coverBg = document.getElementById('ed-preview-cover').style.backgroundImage;
-      if (coverBg && coverBg !== 'none') {
-        const url = cleanBgUrl(coverBg);
-        document.getElementById('mock-header').style.backgroundImage = `url(${url})`;
-        document.getElementById('mock-cover-img').src = url;
-      }
+      window.NirkaEditor?.refresh();
     }
 
     function viewLiveInvitation() {
       if (!currentEdPesananId) { showToast('⚠️', 'Pilih pesanan terlebih dahulu'); return; }
-      window.open(`invitation-special-03/index.html?id=${currentEdPesananId}`, '_blank');
+      const p = pesanan.find(x => x.id === currentEdPesananId);
+      const folder = getTemplateFolder(p ? p.template : '');
+      window.open(`${folder}/index.html?id=${encodeURIComponent(currentEdPesananId)}`, '_blank');
+    }
+
+    function viewLocalDoodlePreview() {
+      if (!currentEdPesananId) return;
+      const order = pesanan.find(p => p.id === currentEdPesananId);
+      window.open(`${getTemplateFolder(order?.template)}/index.html?id=${encodeURIComponent(currentEdPesananId)}&preview=local`, '_blank');
     }
 
     // ===== GUEST MANAGEMENT =====
@@ -3692,7 +3692,9 @@
 
     function getInviteLink(orderId, guestName) {
       const base = window.location.origin + window.location.pathname.replace('admin.html', '');
-      return `${base}invitation-special-03/index.html?id=${encodeURIComponent(orderId)}&to=${encodeURIComponent(guestName)}`;
+      const p = pesanan.find(x => x.id === orderId);
+      const folder = getTemplateFolder(p ? p.template : '');
+      return `${base}${folder}/index.html?id=${encodeURIComponent(orderId)}&to=${encodeURIComponent(guestName)}`;
     }
 
     function addTamu() {
@@ -3828,6 +3830,14 @@
       }).join('');
     }
   </script>
+  <script src="assets/js/admin-workspace-core.js"></script>
+  <script src="assets/js/admin-sync-core.js"></script>
+  <script src="assets/js/admin-preview-core.js"></script>
+  <script src="assets/js/admin-preview-runtime.js"></script>
+  <script src="assets/js/admin-preview.js"></script>
+  <script src="assets/js/admin-editor.js"></script>
+  <script src="assets/js/admin-autosave.js"></script>
+  <script src="assets/js/admin-workspace.js"></script>
 </body>
 
 </html>

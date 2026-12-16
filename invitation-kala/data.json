@@ -1,0 +1,51 @@
+{
+  "id": "DEMO-KALA",
+  "pria": "Raka Aditya",
+  "wanita": "Alya Kirana",
+  "priaFather": "Bapak Aditya",
+  "priaMother": "Ibu Ratna",
+  "wanitaFather": "Bapak Surya",
+  "wanitaMother": "Ibu Kirana",
+  "akadTgl": "2026-12-20",
+  "akadJam": "08.00 — 10.00 WIB",
+  "akadLokasi": "Taman Seruni, Bandung",
+  "resepsiTgl": "2026-12-20",
+  "resepsiJam": "11.00 — 14.00 WIB",
+  "resepsiLokasi": "Rumah Kaca Seruni, Bandung",
+  "quote": "Di antara banyak perjalanan, menemukanmu adalah jalan pulang yang paling indah.",
+  "quoteRef": "Alya & Raka",
+  "stories": [
+    {
+      "title": "Pertemuan sederhana",
+      "desc": "Berawal dari obrolan kecil dan secangkir kopi, kami menemukan begitu banyak hal untuk diceritakan."
+    },
+    {
+      "title": "Tumbuh bersama",
+      "desc": "Hari demi hari, kami belajar mendengar, saling mendukung, dan merayakan hal-hal kecil bersama."
+    },
+    {
+      "title": "Memilih selamanya",
+      "desc": "Dengan restu keluarga, kami memilih melangkah bersama. Kini, cerita kami memasuki bab yang baru."
+    }
+  ],
+  "gallery": [
+    "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1800&q=85",
+    "https://images.unsplash.com/photo-1532712938310-34cb3982ef74?auto=format&fit=crop&w=1200&q=85",
+    "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1200&q=85",
+    "https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=1200&q=85"
+  ],
+  "giftBank": "",
+  "giftAcc": "",
+  "giftName": "",
+  "giftAddress": "",
+  "ucapan": [
+    {
+      "name": "Sahabat Alya & Raka",
+      "message": "Semoga setiap hari dipenuhi tawa, kasih, dan cerita baru yang indah. Sampai bertemu di hari bahagia kalian!",
+      "attendance": "Hadir"
+    }
+  ],
+  "cover": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1800&q=85",
+  "wanitaPhoto": "https://images.unsplash.com/photo-1532712938310-34cb3982ef74?auto=format&fit=crop&w=1200&q=85",
+  "priaPhoto": "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1200&q=85"
+}

@@ -1,0 +1,15 @@
+{
+  "publicBaseUrl": "https://nirka.id/",
+  "pages": {
+    "index.html": {
+      "title": "Nirka Studio — Undangan Digital untuk Cerita Kalian",
+      "description": "Temukan undangan digital yang terasa seperti kalian. Jelajahi desain, coba demo, lihat paket mulai Rp149rb, lalu konsultasikan hari istimewamu bersama Nirka Studio.",
+      "robots": "index, follow, max-image-preview:large"
+    },
+    "order.html": {
+      "title": "Pesan Undangan Digital — Nirka Studio",
+      "description": "Pilih desain dan paket undangan digital Nirka Studio, isi data singkat, lalu periksa ringkasan sebelum melanjutkan konsultasi melalui WhatsApp.",
+      "robots": "noindex, follow"
+    }
+  }
+}

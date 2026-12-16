@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+  <title>The Wedding of Yeobo &amp; Aein — Invitation Quest Garden</title>
+  <meta name="description"
+    content="Undangan pernikahan digital interaktif 2D: Jelajahi taman pernikahan cinta Yeobo &amp; Aein, temukan jadwal acara, galeri, dan isi RSVP." />
+
+  <!-- Google Fonts: Cormorant Garamond (Editorial Serif), DM Sans (Clean Sans), Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- Ambient Floating Petals Background -->
+  <div class="ambient-petals" id="ambient-petals" aria-hidden="true"></div>
+
+  <!-- Device Frame (Centered Mobile Container) -->
+  <div class="device-frame" id="device-frame">
+    <main class="app-shell" id="app-shell">
+
+      <!-- ============================================================
+           SCREEN 1: COVER SCREEN (NIRKA SIGNATURE WATERCOLOR GARDEN)
+           ============================================================ -->
+      <section id="cover" class="screen screen--active" aria-label="Halaman Sampul Undangan">
+        <div class="cover-art-bg" aria-hidden="true">
+          <img class="cover-art-img" src="assets/cover.webp" alt="" width="1024" height="1536" decoding="async" fetchpriority="high" />
+          <div class="cover-art-veil"></div>
+        </div>
+
+        <div class="cover-content">
+          <p class="cover-pretitle">The Wedding of</p>
+          <h1 class="cover-title">
+            <span id="cover-name-a">Yeobo</span>
+            <span class="cover-title-amp">&amp;</span>
+            <span id="cover-name-b">Aein</span>
+          </h1>
+          <p class="cover-date" id="cover-date">12.12.2027</p>
+
+          <!-- Guest Honorific Card -->
+          <div class="cover-guest-card">
+            <p class="cover-guest-label">Kepada Yth :</p>
+            <strong class="cover-guest-name" id="cover-guest-name">Tamu Undangan</strong>
+            <p class="cover-guest-note">*Mohon maaf jika ada kesalahan penulisan nama dan gelar.</p>
+          </div>
+
+          <!-- Start Journey CTA -->
+          <button id="start-button" class="button-start-quest" aria-label="Mulai petualangan undangan">
+            <span class="btn-sparkle">🌸</span>
+            <span>Mulai Perjalanan</span>
+            <span class="btn-arrow">➔</span>
+          </button>
+
+          <button id="cover-skip-btn" class="cover-skip-link">
+            Buka langsung mode daftar undangan ↗
+          </button>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SCREEN 2: AVATAR SELECTION DIALOG (CANVAS PROCEDURAL AVATARS)
+           ============================================================ -->
+      <section id="avatar-screen" class="screen" hidden aria-label="Pemilihan Karakter Tamu">
+        <div class="avatar-modal-backdrop"></div>
+        <div class="avatar-card-dialog">
+          <h2 class="avatar-dialog-title" id="avatar-dialog-title">Pilih karakter Anda</h2>
+          <p class="avatar-dialog-subtitle" id="avatar-dialog-subtitle">Selamat datang, Tamu!</p>
+
+          <div class="avatar-choices" id="avatar-step-1" role="radiogroup" aria-label="Pilihan karakter">
+            <button class="avatar-pick-item" data-choice="m" aria-label="Pilih Karakter Pria">
+              <img class="avatar-pick-img" src="assets/pick-pria.webp" alt="" width="256" height="320" decoding="async" />
+              <span class="avatar-pick-label">Pria</span>
+            </button>
+            <button class="avatar-pick-item" data-choice="f" aria-label="Pilih Karakter Wanita">
+              <img class="avatar-pick-img" src="assets/pick-wanita.webp" alt="" width="256" height="320" decoding="async" />
+              <span class="avatar-pick-label">Wanita</span>
+            </button>
+          </div>
+
+          <p class="avatar-dialog-hint">Ketuk karakter untuk mulai</p>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SCREEN 3: THE GARDEN GAME WORLD SCREEN (HTML5 CANVAS ENGINE)
+           ============================================================ -->
+      <section id="world" class="screen world" hidden aria-label="Taman Pernikahan Interaktif">
+        <!-- World Top Status Navigation Bar -->
+        <header class="world-topbar">
+          <div class="topbar-badge topbar-badge--couple">
+            <span class="topbar-icon">🌿</span>
+            <strong id="world-couple-title">Yeobo &amp; Aein</strong>
+          </div>
+
+          <div class="topbar-badge topbar-badge--counter" id="world-counter-badge"
+            title="Titik taman yang sudah dikunjungi">
+            <span class="counter-flower">🌸</span>
+            <span id="visited-counter">0/6</span>
+          </div>
+
+          <div class="topbar-actions">
+            <!-- Skip Button to direct linear view -->
+            <button id="skip-to-list-btn" class="topbar-skip-btn" title="Lewati game & lihat isi undangan">
+              <span>Lewati</span>
+              <span class="skip-arrow">⤸</span>
+            </button>
+
+            <!-- Night Mode Toggle (🌙/☀️) -->
+            <button id="night-toggle-btn" class="topbar-icon-btn" aria-label="Mode Malam/Siang"
+              title="Mode Malam/Siang">
+              <span id="night-icon">🌙</span>
+            </button>
+
+            <!-- Audio Music Toggle Button -->
+            <button id="audio-toggle-btn" class="topbar-icon-btn" aria-label="Toggle Musik" title="Musik Latar">
+              <span id="audio-btn-icon">🔇</span>
+            </button>
+
+            <!-- Quick Menu Button -->
+            <button id="menu-toggle-btn" class="topbar-icon-btn" aria-label="Buka Menu" title="Menu Cepat">
+              <span>☰</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Tap-To-Walk Hint Speech Bubble -->
+        <div class="tap-hint-pill" id="tap-hint-pill">
+          <span>✨ Ketuk layar atau gunakan tombol panah/WASD untuk berjalan</span>
+        </div>
+
+        <!-- The Canvas Stage Container (360x640 Virtual Resolution) -->
+        <div class="map-container" id="map-container">
+          <div class="garden-stage" id="garden-stage">
+            <canvas id="rpgc" width="720" height="1280" aria-label="Peta taman interaktif"></canvas>
+
+            <!-- Floating Speech Bubble for Easter Eggs ("Nyam nyam...", "Byuur!") -->
+            <div id="rpghint" class="game-speech-bubble" style="display: none;"></div>
+
+            <!-- Floating Live Wishes Notification Toast -->
+            <div id="rpgwish" class="floating-wish-toast" role="status">
+              <div class="wish-toast-avatar">💌</div>
+              <div class="wish-toast-content">
+                <b id="wish-toast-author">Tamu</b>
+                <span id="wish-toast-msg">Selamat berbahagia!</span>
+              </div>
+            </div>
+
+            <!-- On-Screen Virtual D-Pad for Mobile Touch -->
+            <div id="rpgpad" class="mobile-dpad">
+              <button class="pad-btn pad-u" data-key="up" aria-label="Atas">▲</button>
+              <button class="pad-btn pad-l" data-key="left" aria-label="Kiri">◀</button>
+              <button class="pad-btn pad-d" data-key="down" aria-label="Bawah">▼</button>
+              <button class="pad-btn pad-r" data-key="right" aria-label="Kanan">▶</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SCREEN 4: FALLBACK ACCESSIBLE LINEAR VIEW ("LEWATI")
+           ============================================================ -->
+      <section id="fallback-screen" class="screen fallback-screen" hidden aria-label="Mode Daftar Undangan Lengkap">
+        <header class="fallback-hero-banner">
+          <div class="fallback-top-bar">
+            <button id="fb-back-game-btn" class="button-game-toggle">
+              🎮 Kembali Menjelajah Taman
+            </button>
+            <div class="fb-top-actions">
+              <button id="fb-night-toggle-btn" class="topbar-icon-btn">
+                <span id="fb-night-icon">🌙</span>
+              </button>
+              <button id="fb-audio-toggle-btn" class="topbar-icon-btn">
+                <span id="fb-audio-icon">🔇</span>
+              </button>
+            </div>
+          </div>
+
+          <p class="cover-pretitle" style="margin-top: 10px;">The Wedding of</p>
+          <h1 class="cover-title" style="font-size: 2.8rem; margin: 4px 0 8px;">
+            <span class="fb-couple-name-a">Yeobo</span> &amp; <span class="fb-couple-name-b">Aein</span>
+          </h1>
+          <p class="cover-date" id="fb-cover-date">12.12.2027</p>
+
+          <!-- Live Countdown Timer -->
+          <div class="countdown-widget" id="fb-countdown-widget">
+            <p class="countdown-title">Hitung Mundur Hari Bahagia</p>
+            <div class="countdown-grid">
+              <div class="countdown-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+              <div class="countdown-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+              <div class="countdown-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+              <div class="countdown-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+            </div>
+          </div>
+
+          <blockquote class="fb-quote" id="fb-quote-text">
+            "Di antara ribuan jalan setapak di dunia, langkah kami memilih untuk saling menemukan dan menua bersama di
+            taman cinta ini."
+          </blockquote>
+        </header>
+
+        <div class="fallback-container">
+          <!-- 1. Pengantin (Bride & Groom) -->
+          <article class="fallback-section-card" id="fb-card-pengantin">
+            <div class="card-window-header">
+              <span class="window-dot window-dot--pink"></span>
+              <span class="window-url-pill">yeobo - aein / pengantin</span>
+              <span class="window-star">★</span>
+            </div>
+            <div class="card-inner-body" id="fb-mount-pengantin"></div>
+          </article>
+
+          <!-- 1b. Perjalanan Kami (kisah cinta) -->
+          <article class="fallback-section-card" id="fb-card-perjalanan">
+            <div class="card-window-header">
+              <span class="window-dot window-dot--pink"></span>
+              <span class="window-url-pill">yeobo - aein / perjalanan</span>
+              <span class="window-star">★</span>
+            </div>
+            <div class="card-inner-body" id="fb-mount-perjalanan"></div>
+          </article>
+
+          <!-- 2. Lokasi Acara (Events & Maps) -->
+          <article class="fallback-section-card" id="fb-card-acara">
+            <div class="card-window-header">
+              <span class="window-dot window-dot--pink"></span>
+              <span class="window-url-pill">yeobo - aein / acara</span>
+              <span class="window-star">★</span>
+            </div>
+            <div class="card-inner-body" id="fb-mount-acara"></div>
+          </article>
+
+          <!-- 3. Photo Booth & Galeri -->
+          <article class="fallback-section-card" id="fb-card-photobooth">
+            <div class="card-window-header">
+              <span class="window-dot window-dot--pink"></span>
+              <span class="window-url-pill">yeobo - aein / galeri</span>
+              <span class="window-star">★</span>
+            </div>
+            <div class="card-inner-body" id="fb-mount-photobooth"></div>
+          </article>
+
+          <!-- 4. Meja Tamu (RSVP) -->
+          <article class="fallback-section-card" id="fb-card-rsvp">
+            <div class="card-window-header">
+              <span class="window-dot window-dot--pink"></span>
+              <span class="window-url-pill">yeobo - aein / rsvp</span>
+              <span class="window-star">★</span>
+            </div>
+            <div class="card-inner-body" id="fb-mount-rsvp"></div>
+          </article>
+
+          <!-- 5. Kotak Amplop (Tanda Kasih) -->
+          <article class="fallback-section-card" id="fb-card-amplop">
+            <div class="card-window-header">
+              <span class="window-dot window-dot--pink"></span>
+              <span class="window-url-pill">yeobo - aein / amplop</span>
+              <span class="window-star">★</span>
+            </div>
+            <div class="card-inner-body" id="fb-mount-amplop"></div>
+          </article>
+        </div>
+
+        <footer class="fallback-footer">
+          <p>Terima kasih atas doa restu dan kehadiran Anda,</p>
+          <strong class="fallback-footer-couple">Yeobo &amp; Aein</strong>
+          <button id="fb-bottom-return-btn" class="button-start-quest" style="margin-top: 14px;">
+            🎮 Kembali ke Mode Game Taman
+          </button>
+        </footer>
+      </section>
+
+      <!-- ============================================================
+           MODAL WINDOW: CUTE RETRO BROWSER WINDOW (MATCHES ROSE-RING)
+           ============================================================ -->
+      <dialog id="window-modal" class="window-modal" aria-labelledby="window-url-text">
+        <div class="window-modal-frame">
+          <div class="window-header-bar">
+            <button id="btn-close-window" class="window-close-btn" aria-label="Tutup jendela">
+              <span>✕</span>
+            </button>
+            <div class="window-url-bar">
+              <span class="url-lock-icon">🔒</span>
+              <span id="window-url-text">yeobo - aein</span>
+            </div>
+            <div class="window-star-icon" title="Garden Quest">★</div>
+          </div>
+
+          <div class="window-content-body" id="window-content-body"></div>
+        </div>
+      </dialog>
+
+      <!-- ============================================================
+           MODAL 2: QUICK ALTERNATIVE MENU
+           ============================================================ -->
+      <dialog id="menu-modal" class="menu-modal" aria-label="Menu Cepat Undangan">
+        <div class="menu-modal-frame">
+          <div class="menu-modal-top">
+            <h3>Menu Cepat Taman</h3>
+            <button id="btn-close-menu" class="menu-close-btn" aria-label="Tutup menu">✕</button>
+          </div>
+          <div class="menu-items-grid">
+            <button class="menu-jump-item" data-jump="pengantin">
+              <span class="menu-jump-icon">👑</span>
+              <span class="menu-jump-name">Pengantin</span>
+              <span class="menu-jump-desc">Profil mempelai</span>
+            </button>
+            <button class="menu-jump-item" data-jump="acara">
+              <span class="menu-jump-icon">🗓️</span>
+              <span class="menu-jump-name">Lokasi Acara</span>
+              <span class="menu-jump-desc">Akad, Resepsi, Maps &amp; Kalender</span>
+            </button>
+            <button class="menu-jump-item" data-jump="perjalanan">
+              <span class="menu-jump-icon">💗</span>
+              <span class="menu-jump-name">Perjalanan Kami</span>
+              <span class="menu-jump-desc">Kisah cinta dari awal</span>
+            </button>
+            <button class="menu-jump-item" data-jump="photobooth">
+              <span class="menu-jump-icon">📷</span>
+              <span class="menu-jump-name">Photo Booth</span>
+              <span class="menu-jump-desc">Galeri foto kenangan</span>
+            </button>
+            <button class="menu-jump-item" data-jump="rsvp">
+              <span class="menu-jump-icon">📝</span>
+              <span class="menu-jump-name">Meja Tamu (RSVP)</span>
+              <span class="menu-jump-desc">Isi konfirmasi &amp; buku doa</span>
+            </button>
+            <button class="menu-jump-item" data-jump="amplop">
+              <span class="menu-jump-icon">💌</span>
+              <span class="menu-jump-name">Kotak Amplop</span>
+              <span class="menu-jump-desc">Tanda kasih transfer digital</span>
+            </button>
+            <button class="menu-jump-item" data-jump="switch-list">
+              <span class="menu-jump-icon">📜</span>
+              <span class="menu-jump-name">Mode Daftar</span>
+              <span class="menu-jump-desc">Baca lengkap tanpa berjalan</span>
+            </button>
+            <button class="menu-jump-item" data-jump="change-avatar">
+              <span class="menu-jump-icon">🔄</span>
+              <span class="menu-jump-name">Ganti Karakter</span>
+              <span class="menu-jump-desc">Pria atau Wanita</span>
+            </button>
+            <button class="menu-jump-item" data-jump="back-cover">
+              <span class="menu-jump-icon">🏠</span>
+              <span class="menu-jump-name">Halaman Sampul</span>
+              <span class="menu-jump-desc">Kembali ke tampilan awal</span>
+            </button>
+          </div>
+        </div>
+      </dialog>
+
+      <!-- ============================================================
+           MODAL 3: LIGHTBOX FOR GALLERY PHOTOS
+           ============================================================ -->
+      <dialog id="lightbox-modal" class="lightbox-modal" aria-label="Pratinjau Foto Layar Penuh">
+        <div class="lightbox-frame">
+          <button id="btn-close-lightbox" class="lightbox-close-btn" aria-label="Tutup pratinjau">✕</button>
+          <img id="lightbox-image" class="lightbox-image" src="" alt="Foto Momen Pernikahan" />
+          <p id="lightbox-caption" class="lightbox-caption"></p>
+        </div>
+      </dialog>
+
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>The Wedding of Julian & Adeline | Editorial Minimal Invitation</title>
+    <meta property="og:title" content="The Wedding of Julian & Adeline | Editorial Minimal Invitation">
+    <meta property="og:description"
+        content="Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir.">
+    <meta property="og:type" content="website">
+
+    <!-- Google Fonts: Cormorant Garamond (Editorial Serif) & Plus Jakarta Sans (Clean Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css?v=3">
+<meta name="robots" content="noindex, nofollow">
+</head>
+
+<body>
+
+    <!-- ===== SYSTEM LOADER ===== -->
+    <div id="app-loading">
+        <div class="app-spinner"></div>
+    </div>
+
+    <!-- ===== APP CONTAINER ===== -->
+    <div class="app-container" id="app">
+
+        <!-- ===== OPENING OVERLAY ===== -->
+        <div class="overlay" id="overlay">
+            <div class="overlay-frame">
+                <div class="overlay-header">
+                    <span class="editorial-label">THE WEDDING</span>
+                    <div class="monogram-emblem" id="overlay-monogram">J &amp; A</div>
+                </div>
+
+                <div class="overlay-body">
+                    <h1 class="overlay-title" id="overlay-names">Julian<br>&amp; Adeline</h1>
+                    <p class="overlay-date-text" id="overlay-date">12 SEPTEMBER 2026</p>
+                </div>
+
+                <div class="overlay-footer">
+                    <p class="overlay-to-label">KEPADA YTH.</p>
+                    <p class="overlay-guest-title" id="overlay-guest-name">Tamu Undangan</p>
+
+                    <button class="btn-open-editorial" id="btn-open">
+                        BUKA UNDANGAN
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== FLOATING MUSIC CONTROLS ===== -->
+        <div class="fab-group" id="fab-group" style="display:none">
+            <button class="fab fab-music" id="fab-music" title="Toggle Music">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 18V5l12-2v13M9 18a3 3 0 11-6 0 3 3 0 016 0zm12 0a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- ===== HERO SECTION ===== -->
+        <section class="hero-section" id="hero">
+            <div class="hero-content">
+                <span class="editorial-label reveal">THE WEDDING OF</span>
+                <div class="monogram-subtle reveal delay-1" id="hero-monogram">J &amp; A</div>
+
+                <h1 class="hero-stacked-names reveal delay-2" id="hero-names">
+                    JULIAN<br><span class="ampersand-char">&amp;</span><br>ADELINE
+                </h1>
+
+                <div class="editorial-divider-line reveal delay-3"></div>
+
+                <p class="hero-date-large reveal delay-4" id="hero-date">12 SEPTEMBER 2026</p>
+
+                <div class="scroll-hint reveal delay-4">
+                    <span>SCROLL</span>
+                    <div class="scroll-line"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== QUOTE SECTION ===== -->
+        <section class="quote-section" id="quote">
+            <div class="quote-wrapper reveal">
+                <div class="monogram-small" id="monogram-logo">J &amp; A</div>
+                <blockquote class="editorial-quote" id="quote-text">
+                    "Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari
+                    jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu
+                    rasa kasih dan sayang."
+                </blockquote>
+                <p class="quote-reference" id="quote-ref">QS. AR-RUM : 21</p>
+                <div class="editorial-divider-line"></div>
+            </div>
+        </section>
+
+        <!-- ===== COUPLE SECTION (EDITORIAL INTRODUCTION) ===== -->
+        <section class="couple-section" id="couple">
+            <div class="section-header reveal">
+                <span class="editorial-label">MEMPELAI</span>
+                <h2 class="section-editorial-title">The Bride &amp; Groom</h2>
+            </div>
+
+            <div class="couple-editorial-grid">
+                <!-- Groom Card -->
+                <div class="groom-block reveal delay-1">
+                    <span class="couple-role-tag">THE GROOM</span>
+                    <div class="couple-portrait-wrapper" id="pria-portrait-wrap">
+                        <div class="couple-initial-fallback" id="pria-avatar">J</div>
+                    </div>
+                    <h3 class="couple-full-name" id="pria-name">Julian Putra, S.T.</h3>
+                    <p class="couple-parents-info" id="pria-parents">Putra dari Bpk. Rahmat Santoso<br>&amp; Ibu Ratna
+                        Rahayu</p>
+                    <a href="#" class="couple-social-link" id="pria-ig" target="_blank">@julian_putra</a>
+                </div>
+
+                <div class="couple-editorial-divider reveal delay-2">
+                    <span>&amp;</span>
+                </div>
+
+                <!-- Bride Card -->
+                <div class="bride-block reveal delay-3">
+                    <span class="couple-role-tag">THE BRIDE</span>
+                    <div class="couple-portrait-wrapper" id="wanita-portrait-wrap">
+                        <div class="couple-initial-fallback" id="wanita-avatar">A</div>
+                    </div>
+                    <h3 class="couple-full-name" id="wanita-name">Adeline Putri, S.E.</h3>
+                    <p class="couple-parents-info" id="wanita-parents">Putri dari Bpk. Hendra Fauzi<br>&amp; Ibu Maya
+                        Kusuma</p>
+                    <a href="#" class="couple-social-link" id="wanita-ig" target="_blank">@adeline_putri</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== WEDDING EVENT SECTION ===== -->
+        <section class="event-section" id="event">
+            <div class="section-header reveal">
+                <span class="editorial-label">THE WEDDING</span>
+                <h2 class="section-editorial-title">Event Schedule</h2>
+            </div>
+
+            <!-- Countdown Bar -->
+            <div class="countdown-editorial-bar reveal delay-1">
+                <div class="count-col"><span id="days">00</span><label>DAYS</label></div>
+                <span class="count-sep">|</span>
+                <div class="count-col"><span id="hours">00</span><label>HOURS</label></div>
+                <span class="count-sep">|</span>
+                <div class="count-col"><span id="mins">00</span><label>MINUTES</label></div>
+                <span class="count-sep">|</span>
+                <div class="count-col"><span id="secs">00</span><label>SECONDS</label></div>
+            </div>
+
+            <div class="event-cards-editorial">
+                <!-- Akad Nikah -->
+                <div class="event-editorial-block reveal delay-2">
+                    <span class="event-type-badge">AKAD NIKAH</span>
+                    <h3 class="event-date-head" id="akad-datetime">Saturday, 12 September 2026<br>08.00 — 10.00 WIB</h3>
+                    <p class="event-venue-name" id="akad-lokasi">Masjid Raya Al-Azhar, Jakarta</p>
+                    <button class="btn-map-editorial" id="akad-map-btn"
+                        onclick="window.open('https://maps.google.com')">
+                        LIHAT PETA
+                    </button>
+                </div>
+
+                <div class="editorial-divider-line reveal"></div>
+
+                <!-- Resepsi -->
+                <div class="event-editorial-block reveal delay-3">
+                    <span class="event-type-badge">RESEPSI PERNIKAHAN</span>
+                    <h3 class="event-date-head" id="resepsi-datetime">Saturday, 12 September 2026<br>11.00 — 14.00 WIB
+                    </h3>
+                    <p class="event-venue-name" id="resepsi-lokasi">The Grand Ballroom, Jakarta</p>
+                    <button class="btn-map-editorial" id="resepsi-map-btn"
+                        onclick="window.open('https://maps.google.com')">
+                        LIHAT PETA
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== OUR STORY SECTION ===== -->
+        <section class="story-section" id="love-story-section">
+            <div class="section-header reveal">
+                <span class="editorial-label">OUR STORY</span>
+                <h2 class="section-editorial-title">The Journey</h2>
+            </div>
+
+            <div class="story-editorial-timeline" id="love-story-container">
+                <!-- Rendered dynamically by script.js -->
+                <div class="story-editorial-item reveal">
+                    <span class="story-num">01</span>
+                    <h4 class="story-title">Awal Bertemu</h4>
+                    <p class="story-desc">Kisah kami dimulai dari sebuah pertemuan sederhana yang mengubah alur cerita
+                        hidup kami berdua.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== GALLERY / OUR MOMENTS SECTION ===== -->
+        <section class="gallery-section" id="gallery">
+            <div class="section-header reveal">
+                <span class="editorial-label">OUR MOMENTS</span>
+                <h2 class="section-editorial-title">Gallery</h2>
+            </div>
+            <div id="gallery-container" class="gallery-editorial-grid reveal delay-1">
+                <!-- Dynamic gallery photos rendered here -->
+            </div>
+        </section>
+
+        <!-- LIGHTBOX -->
+        <div id="lightbox" class="lightbox" onclick="this.style.display='none'">
+            <span class="close-lightbox">&times;</span>
+            <img class="lightbox-content" id="lightbox-img">
+        </div>
+
+        <!-- ===== WEDDING GIFT SECTION ===== -->
+        <section class="gift-section" id="gift">
+            <div class="section-header reveal">
+                <span class="editorial-label">TANDA KASIH</span>
+                <h2 class="section-editorial-title">Wedding Gift</h2>
+            </div>
+
+            <p class="gift-editorial-sub reveal delay-1">
+                Your presence is our greatest gift. Should you wish to honor us with a gift, you may send it to:
+            </p>
+
+            <div id="gift-accounts-container" class="gift-accounts-editorial reveal delay-2">
+                <!-- Rendered dynamically -->
+            </div>
+
+
+        </section>
+
+        <!-- ===== RSVP SECTION ===== -->
+        <section class="rsvp-section" id="rsvp">
+            <div class="section-header reveal">
+                <span class="editorial-label">KONFIRMASI</span>
+                <h2 class="section-editorial-title">RSVP</h2>
+                <p class="rsvp-deadline-text">Will you join us? Mohon konfirmasi sebelum <span id="rsvp-deadline">12
+                        September 2026</span></p>
+            </div>
+
+            <div class="rsvp-editorial-card reveal delay-1">
+                <form id="rsvp-form" novalidate>
+                    <div class="attendance-toggle-grid">
+                        <div class="attendance-choice">
+                            <input type="radio" name="attendance" id="hadir" value="Hadir" checked>
+                            <label for="hadir">HADIR</label>
+                        </div>
+                        <div class="attendance-choice">
+                            <input type="radio" name="attendance" id="tidak-hadir" value="Tidak Hadir">
+                            <label for="tidak-hadir">TIDAK HADIR</label>
+                        </div>
+                    </div>
+
+                    <div class="field-editorial">
+                        <label for="rsvp-name">NAMA LENGKAP</label>
+                        <input type="text" id="rsvp-name" placeholder="Masukkan nama lengkap Anda" required>
+                    </div>
+
+                    <div class="guests-stepper-editorial">
+                        <span class="stepper-label">JUMLAH TAMU</span>
+                        <div class="stepper-controls">
+                            <button type="button" class="stepper-btn" id="guests-minus">−</button>
+                            <span class="stepper-value" id="guests-val">1</span>
+                            <button type="button" class="stepper-btn" id="guests-plus">+</button>
+                        </div>
+                    </div>
+
+                    <div class="field-editorial">
+                        <label for="rsvp-msg">UCAPAN &amp; DOA</label>
+                        <textarea id="rsvp-msg" rows="4" placeholder="Tuliskan pesan & doa restu..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-submit-editorial">
+                        KIRIM KONFIRMASI
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- ===== WISHES SECTION ===== -->
+        <section class="wishes-section" id="wishes">
+            <div class="section-header reveal">
+                <span class="editorial-label">GUESTBOOK</span>
+                <h2 class="section-editorial-title">Wishes</h2>
+            </div>
+
+            <div id="wishes-container" class="wishes-editorial-list reveal delay-1">
+                <!-- Dynamically filled -->
+            </div>
+        </section>
+
+        <!-- ===== CLOSING SECTION ===== -->
+        <section class="closing-section" id="closing">
+            <div class="closing-wrapper reveal">
+                <div class="monogram-small" id="closing-monogram">J &amp; A</div>
+                <h2 class="closing-editorial-title" id="closing-script">Terima Kasih</h2>
+                <p class="closing-editorial-text" id="closing-text">
+                    Atas doa dan kehadiran Anda untuk kami.
+                </p>
+                <h3 class="closing-couple-names" id="closing-names">JULIAN &amp; ADELINE</h3>
+                <div class="editorial-divider-line"></div>
+            </div>
+        </section>
+
+        <!-- ===== FOOTER ===== -->
+        <footer class="editorial-footer reveal">
+            <p>Made with 🤍 by <strong>Nirka Studio</strong></p>
+            <p class="footer-sub">Wedding Invitation</p>
+        </footer>
+
+    </div><!-- end #app -->
+
+    <!-- Supabase JS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- Custom JS -->
+    <script src="script.js?v=3"></script>
+</body>
+
+</html>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 640" fill="none">
+  <defs>
+    <pattern id="threads" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 0V5" stroke="#f6efdf" stroke-opacity=".28" stroke-width="1"/></pattern>
+    <path id="a" d="M300 63C158 63 127 226 300 320S442 577 300 577 127 414 300 320 442 63 300 63Z"/>
+    <path id="b" d="M57 320C57 180 215 152 300 320S543 460 543 320 385 152 300 320 57 460 57 320Z"/>
+  </defs>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <use href="#a" stroke="#713527" stroke-width="48"/><use href="#a" stroke="#b15b40" stroke-width="42"/><use href="#a" stroke="url(#threads)" stroke-width="42"/>
+    <use href="#b" stroke="#713527" stroke-width="48"/><use href="#b" stroke="#c28b57" stroke-width="42"/><use href="#b" stroke="url(#threads)" stroke-width="42"/>
+    <path d="M243 284Q267 301 300 320T357 356" stroke="#713527" stroke-width="48"/><path d="M243 284Q267 301 300 320T357 356" stroke="#b15b40" stroke-width="42"/><path d="M243 284Q267 301 300 320T357 356" stroke="url(#threads)" stroke-width="42"/>
+    <path d="M184 179C162 225 204 268 243 284M357 356C398 388 437 435 416 481" stroke="#f3c6a1" stroke-width="1.5" stroke-opacity=".55"/><path d="M93 283C133 237 215 267 259 307M341 333C384 371 461 399 504 356" stroke="#f7d4a3" stroke-width="1.5" stroke-opacity=".8"/>
+  </g>
+</svg>

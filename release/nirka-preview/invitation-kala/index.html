@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f3ed">
+  <title>Kala · Nirka Studio</title>
+  <link rel="stylesheet" href="style.css">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+  <aside class="desktop-editorial" aria-label="Kala — Photo Editorial">
+    <a class="editorial-brand" href="../index.html">NIRKA<span>STUDIO</span></a>
+    <div class="editorial-feature"><div class="editorial-copy"><span class="eyebrow">THE KALA COLLECTION / PHOTO EDITORIAL</span><h2>Setiap detik,<br>sebuah cerita.<br><em>Selamanya kita.</em></h2><p>Waktu mempertemukan.<br>Cinta menjadikannya rumah.</p><span id="editorial-names" class="editorial-names"></span></div><figure class="editorial-frame"><div id="editorial-photo"></div><figcaption>A MOMENT, HELD FOREVER.</figcaption></figure></div>
+    <div class="editorial-footer"><span>KALA / A WEDDING JOURNAL</span><span>BY NIRKA STUDIO</span></div>
+  </aside>
+  <main class="invitation" id="invitation">
+    <div id="load-status" class="load-status" role="status"><p id="load-message">Menyiapkan cerita bahagia…</p><button id="retry-load" class="outline-button" type="button" hidden>Coba lagi</button></div>
+    <section class="cover" id="cover" aria-label="Sampul undangan" style="visibility:hidden">
+      <img id="cover-photo" class="cover-photo" alt="Foto prewedding pasangan"><div class="cover-shade"></div><span class="eyebrow">KALA / THE WEDDING EDITION</span>
+      <div class="cover-title"><p class="handwritten">The beginning of forever</p><h1 class="couple-names">Alya &amp; Raka</h1><p class="date" id="cover-date">20 . 12 . 2026</p></div>
+      <div class="recipient"><span>Dengan hangat mengundang</span><strong id="guest-name">Bapak/Ibu/Saudara/i</strong></div>
+      <button class="open-button" id="open-button" type="button" disabled><span>↗</span> Buka Undangan <span>↗</span></button>
+      <span class="cover-foot">AN INTIMATE CELEBRATION · NIRKA STUDIO</span>
+    </section>
+    <section class="story" id="story" hidden>
+      <header class="masthead"><a href="../index.html">NIRKA STUDIO</a><span>KALA — A WEDDING JOURNAL</span><a href="#events-section">THE DAY ↗</a></header>
+      <div class="story-hero"><span class="eyebrow">ISSUE 01 / A LOVE TO REMEMBER</span><h2 id="story-title" class="couple-names" tabindex="-1"></h2><p id="hero-date" class="date"></p></div>
+      <nav class="section-nav" aria-label="Bagian undangan"><a href="#couple-section">Pasangan</a><a href="#events-section">Acara</a><a href="#gallery-section">Galeri</a><a href="#rsvp-section">RSVP</a></nav>
+      <div id="mode-banner" class="mode-banner">PREVIEW DESAIN · DATA CONTOH</div>
+      <section class="welcome section-pad" id="welcome"><div id="welcome-photo" class="welcome-photo"></div><div class="welcome-copy"><span class="eyebrow">DEAR FAMILY & FRIENDS</span><h3>Hari bahagia kami,<br>lebih indah bersamamu.</h3><p>Dengan penuh sukacita, kami mengundangmu untuk menjadi bagian dari awal perjalanan kami bersama.</p></div></section>
+      <section class="quote-section section-pad" id="quote-section"><span class="quote-mark" aria-hidden="true">“</span><blockquote id="quote-text"></blockquote><p id="quote-source" class="eyebrow"></p></section>
+      <section class="section-pad couple-section" id="couple-section"><span class="eyebrow">TWO HEARTS, ONE STORY</span><h2 class="section-title">Dua nama, satu cerita.</h2><div id="profiles"></div></section>
+      <section class="section-pad love-story" id="love-story"><span class="eyebrow">THE LITTLE THINGS THAT LED TO US</span><h2 class="section-title">Tentang kita.</h2><div id="chapters"></div></section>
+      <section class="section-pad countdown-section" id="countdown-section"><span class="eyebrow">A DATE TO REMEMBER</span><h2 class="section-title">Menuju hari kita.</h2><div class="countdown-grid" aria-label="Hitung mundur acara"><div><strong id="days">00</strong><span>Hari</span></div><div><strong id="hours">00</strong><span>Jam</span></div><div><strong id="minutes">00</strong><span>Menit</span></div><div><strong id="seconds">00</strong><span>Detik</span></div></div><p id="countdown-note" class="section-subtitle"></p></section>
+      <section class="section-pad events-section" id="events-section"><span class="eyebrow">LET'S CELEBRATE</span><h2 class="section-title">Hari yang dinanti.</h2><p class="section-subtitle">Simpan tanggalnya.<br>Kami menantikan kehadiranmu.</p><div id="event-list"></div></section>
+      <section class="section-pad gallery-section" id="gallery-section"><span class="eyebrow">COLLECTING HAPPY LITTLE MOMENTS</span><h2 class="section-title">Dalam bingkai.</h2><div class="gallery-grid" id="gallery-grid"></div></section>
+      <section class="section-pad gift-section" id="gift-section"><span class="eyebrow">A LITTLE SOMETHING, A LOT OF LOVE</span><h2 class="section-title">Tanda kasih.</h2><p class="section-subtitle">Kehadiran dan doa baikmu adalah hadiah terindah. Jika ingin berbagi tanda kasih:</p><div id="gift-list"></div></section>
+      <section class="section-pad rsvp-section" id="rsvp-section"><span class="eyebrow">SAVE YOUR SEAT</span><h2 class="section-title">Sampai bertemu?</h2><p id="rsvp-note" class="section-subtitle"></p><form id="rsvp-form"><label for="rsvp-name">Nama kamu</label><input id="rsvp-name" name="name" autocomplete="name" maxlength="100" required placeholder="Nama lengkap"><label for="attendance">Konfirmasi kehadiran</label><select id="attendance" name="attendance"><option value="Hadir">Dengan senang hati, hadir</option><option value="Tidak Hadir">Maaf, belum bisa hadir</option></select><label for="guest-count">Jumlah tamu (termasuk kamu)</label><input id="guest-count" name="guests" type="number" min="1" max="10" value="1" required><label for="rsvp-message">Ucapan &amp; doa <span>(opsional)</span></label><textarea id="rsvp-message" name="message" rows="4" maxlength="1500" placeholder="Titipkan doa baikmu di sini…"></textarea><button id="rsvp-submit" type="submit" class="filled-button">Kirim konfirmasi ↗</button><p id="rsvp-status" role="status"></p></form></section>
+      <section class="section-pad wishes-section" id="wishes-section"><span class="eyebrow">WORDS WE'LL KEEP FOREVER</span><h2 class="section-title">Kata-kata baik.</h2><div id="wishes-list"></div><button id="wishes-retry" class="outline-button" type="button" hidden>Muat ulang ucapan</button></section>
+      <section class="closing"><div id="closing-photo" class="closing-photo"></div><div class="closing-copy"><span class="eyebrow">WITH LOVE, ALWAYS</span><h2 class="section-title">Terima kasih</h2><p>Untuk setiap doa, senyum, dan kehadiranmu<br>di hari istimewa kami.</p><h3 id="closing-names" class="handwritten"></h3><button id="replay-button" class="replay-button" type="button">↑ Kembali ke sampul</button><footer>NIRKA STUDIO <span>—</span> MADE WITH LOVE</footer></div></section>
+    </section>
+    <button class="music-button" id="music-button" type="button" aria-pressed="false" hidden>♫ Musik: mati</button>
+    <p id="announcement" class="sr-only" aria-live="polite"></p>
+    <noscript><p class="no-script">Aktifkan JavaScript untuk memuat undangan Kala.</p></noscript>
+  </main>
+  <dialog id="lightbox" class="lightbox"><button type="button" id="lightbox-close" aria-label="Tutup foto">×</button><img id="lightbox-image" alt=""></dialog>
+  <script src="script.js"></script>
+  <script type="module" src="content.mjs"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+{
+  "id": "DEMO-LARAS-PHOTOS",
+  "pria": "Bagas Pradipta",
+  "wanita": "Sekar Ayuning",
+  "priaFather": "Bapak Hadi Pradipta",
+  "priaMother": "Ibu Ratih",
+  "wanitaFather": "Bapak Budi Santosa",
+  "wanitaMother": "Ibu Ayuning",
+  "akadTgl": "2026-12-20",
+  "akadJam": "08.00 — 10.00 WIB",
+  "akadLokasi": "Taman Seruni, Bandung",
+  "resepsiTgl": "2026-12-20",
+  "resepsiJam": "11.00 — 14.00 WIB",
+  "resepsiLokasi": "Rumah Kaca Seruni, Bandung",
+  "quote": "Dalam setiap langkah, semoga kasih menjadi arah dan rumah menjadi tempat kita saling menjaga.",
+  "quoteRef": "Sekar & Bagas",
+  "stories": [
+    {
+      "title": "Pertemuan sederhana",
+      "desc": "Berawal dari obrolan kecil dan secangkir kopi, kami menemukan begitu banyak hal untuk diceritakan."
+    },
+    {
+      "title": "Tumbuh bersama",
+      "desc": "Hari demi hari, kami belajar mendengar, saling mendukung, dan merayakan hal-hal kecil bersama."
+    },
+    {
+      "title": "Memilih selamanya",
+      "desc": "Dengan restu keluarga, kami memilih melangkah bersama. Kini, cerita kami memasuki bab yang baru."
+    }
+  ],
+  "gallery": [
+    "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1800&q=85",
+    "https://images.unsplash.com/photo-1532712938310-34cb3982ef74?auto=format&fit=crop&w=1200&q=85",
+    "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1200&q=85",
+    "https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=1200&q=85"
+  ],
+  "giftBank": "",
+  "giftAcc": "",
+  "giftName": "",
+  "giftAddress": "",
+  "ucapan": [],
+  "cover": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1800&q=85",
+  "wanitaPhoto": "https://images.unsplash.com/photo-1532712938310-34cb3982ef74?auto=format&fit=crop&w=1200&q=85",
+  "priaPhoto": "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1200&q=85"
+}

@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jejak — Moodboard · Nirka Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f4ecdf;
+    --paper-2: #e9dcc6;
+    --navy: #1f2a44;
+    --muted: #5f6478;
+    --stamp: #c2452d;
+    --teal: #2f6f73;
+    --kraft: #b98a5a;
+    --line: #cdbfa6;
+    --gold: #c9a865;
+    --serif: "Fraunces", Georgia, serif;
+    --mono: "IBM Plex Mono", "Courier New", monospace;
+    --hand: "Caveat", cursive;
+    --sans: "DM Sans", Arial, sans-serif;
+    --noise: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .27  0 0 0 0 .18  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper) var(--noise);
+    color: var(--navy);
+    font: 16px/1.6 var(--sans);
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 56px 32px 96px; }
+  header { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: end; border-bottom: 1px dashed var(--line); padding-bottom: 28px; }
+  .eyebrow { font: 500 12px/1 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+  h1 { font: 600 clamp(48px, 8vw, 104px)/.95 var(--serif); margin: 12px 0 0; letter-spacing: -.02em; }
+  h1 em { font-weight: 400; color: var(--stamp); }
+  .lede { max-width: 560px; color: var(--muted); margin: 16px 0 0; }
+  .words { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; max-width: 360px; }
+  .words span { font: 500 12px/1 var(--mono); border: 1px solid var(--navy); border-radius: 999px; padding: 8px 12px; text-transform: uppercase; letter-spacing: .08em; }
+  h2 { font: 600 30px/1.1 var(--serif); margin: 72px 0 8px; display: flex; align-items: baseline; gap: 14px; }
+  h2 small { font: 500 12px/1 var(--mono); color: var(--stamp); letter-spacing: .14em; }
+  .note { color: var(--muted); margin: 0 0 24px; max-width: 680px; }
+
+  /* Palette */
+  .palette { display: grid; grid-template-columns: repeat(8, 1fr); gap: 12px; }
+  .sw { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: #fffaf2; }
+  .sw i { display: block; height: 110px; }
+  .sw b { display: block; font: 600 13px/1.3 var(--sans); padding: 10px 12px 0; }
+  .sw code { display: block; font: 12px var(--mono); color: var(--muted); padding: 2px 12px 12px; }
+
+  /* Type */
+  .type { display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px; }
+  .card { background: #fffaf2; border: 1px solid var(--line); border-radius: 18px; padding: 28px; }
+  .spec-label { font: 500 11px/1 var(--mono); color: var(--muted); letter-spacing: .14em; text-transform: uppercase; }
+  .t-serif { font: 600 64px/1 var(--serif); margin: 10px 0 4px; letter-spacing: -.02em; }
+  .t-serif-i { font: italic 400 28px/1.3 var(--serif); margin: 0 0 22px; color: var(--muted); }
+  .t-mono { font: 500 20px/1.4 var(--mono); letter-spacing: .08em; margin: 10px 0 22px; }
+  .t-hand { font: 700 34px/1 var(--hand); color: var(--stamp); margin: 10px 0 22px; transform: rotate(-2deg); display: inline-block; }
+  .t-sans { margin: 10px 0 0; }
+
+  /* Board */
+  .board { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; align-items: start; }
+  .tile { position: relative; border-radius: 18px; background: #fffaf2; border: 1px solid var(--line); padding: 28px; min-height: 300px; display: grid; place-items: center; overflow: hidden; }
+  .tile .cap { position: absolute; left: 16px; bottom: 12px; font: 500 11px/1 var(--mono); letter-spacing: .12em; color: var(--muted); text-transform: uppercase; }
+  .span-4 { grid-column: span 4; } .span-5 { grid-column: span 5; } .span-7 { grid-column: span 7; } .span-8 { grid-column: span 8; } .span-3 { grid-column: span 3; } .span-6 { grid-column: span 6; }
+  .desk { background: #d9c7a8 var(--noise); }
+
+  /* Passport */
+  .passport { width: 220px; aspect-ratio: 5 / 7; background: linear-gradient(135deg, #24304d, #1a2339); border-radius: 6px 14px 14px 6px; box-shadow: inset 8px 0 0 rgba(0,0,0,.18), 0 22px 40px -18px rgba(31,42,68,.7); color: var(--gold); display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 30px 18px 26px; text-align: center; transform: rotate(-4deg); transform-origin: left center; transition: transform .9s cubic-bezier(.2,.8,.2,1); }
+  .tile:hover .passport { transform: rotate(0) perspective(900px) rotateY(-28deg); }
+  .passport .t1 { font: 600 11px/1.4 var(--mono); letter-spacing: .3em; }
+  .passport .t2 { font: 600 22px/1.15 var(--serif); letter-spacing: .02em; }
+  .passport .t3 { font: 500 10px/1 var(--mono); letter-spacing: .24em; opacity: .85; }
+
+  /* Stamps */
+  .stamps { position: relative; width: 100%; height: 240px; }
+  .stamp { position: absolute; color: var(--stamp); filter: url(#ink); }
+  .stamp.teal { color: var(--teal); }
+  .stamp.navy { color: var(--navy); }
+  .stamp-rect { border: 3px double currentColor; padding: 10px 16px; font: 600 18px/1.1 var(--mono); letter-spacing: .14em; text-align: center; border-radius: 6px; }
+  .stamp-rect small { display: block; font-size: 10px; letter-spacing: .2em; margin-top: 4px; }
+  .press { animation: press 2.8s cubic-bezier(.3,1.6,.5,1) infinite; }
+  @keyframes press { 0%, 100% { transform: rotate(-12deg) scale(1); opacity: .9 } 8% { transform: rotate(-12deg) scale(1.5); opacity: 0 } 14% { transform: rotate(-12deg) scale(.96); opacity: 1 } 20% { transform: rotate(-12deg) scale(1) } }
+
+  /* Boarding pass */
+  .pass { --notch: radial-gradient(circle at 0 50%, transparent 11px, #fffdf8 12px); width: 100%; max-width: 560px; display: grid; grid-template-columns: 1fr 150px; filter: drop-shadow(0 14px 22px rgba(31,42,68,.18)); }
+  .pass > div { background: #fffdf8; padding: 22px 24px; }
+  .pass .main { border-radius: 14px 0 0 14px; border-right: 2px dashed var(--line); }
+  .pass .stub { border-radius: 0 14px 14px 0; background: var(--navy); color: var(--paper); display: flex; flex-direction: column; justify-content: space-between; }
+  .pass .row { display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+  .pass .code { font: 600 40px/1 var(--mono); letter-spacing: .04em; }
+  .pass .lbl { font: 500 10px/1 var(--mono); color: var(--muted); letter-spacing: .16em; text-transform: uppercase; }
+  .pass .val { font: 600 14px/1.3 var(--mono); margin-top: 6px; }
+  .pass .stub .lbl { color: rgba(244,236,223,.6); }
+  .pass .title { font: 600 13px/1 var(--mono); color: var(--stamp); letter-spacing: .2em; margin-bottom: 14px; }
+  .plane-ic { color: var(--teal); }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 18px; }
+  .barcode { height: 38px; background: repeating-linear-gradient(90deg, var(--paper) 0 2px, transparent 2px 4px, var(--paper) 4px 5px, transparent 5px 8px, var(--paper) 8px 11px, transparent 11px 12px); }
+
+  /* Split-flap */
+  .board-dep { background: #14192a; border-radius: 14px; padding: 22px; color: #f3e6c8; width: 100%; max-width: 520px; }
+  .board-dep .head { font: 600 12px/1 var(--mono); letter-spacing: .24em; color: #e8b04a; margin-bottom: 14px; display: flex; justify-content: space-between; }
+  .flaps { display: flex; gap: 14px; }
+  .unit { text-align: center; }
+  .unit .digits { display: flex; gap: 4px; }
+  .flap { position: relative; width: 40px; height: 56px; background: #232a40; border-radius: 6px; font: 600 34px/56px var(--mono); text-align: center; overflow: hidden; perspective: 200px; }
+  .flap::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: #0c0f1a; }
+  .flap.flip span { display: inline-block; animation: flip .42s ease-in; }
+  @keyframes flip { 0% { transform: rotateX(0) } 50% { transform: rotateX(90deg) } 100% { transform: rotateX(0) } }
+  .unit small { display: block; font: 500 10px/1 var(--mono); letter-spacing: .2em; margin-top: 8px; color: rgba(243,230,200,.6); }
+  .dest { font: 600 18px/1 var(--mono); letter-spacing: .14em; margin: 4px 0 18px; }
+
+  /* Route */
+  .route svg { width: 100%; height: 100%; max-height: 460px; }
+  .route .path-anim { stroke-dasharray: 6 8; }
+  .route .draw { stroke-dasharray: 900; stroke-dashoffset: 900; animation: draw 6s ease-in-out infinite; }
+  @keyframes draw { 0% { stroke-dashoffset: 900 } 70%, 100% { stroke-dashoffset: 0 } }
+  .pin-lbl { font: 600 12px var(--mono); fill: var(--navy); letter-spacing: .06em; }
+  .pin-sub { font: 700 16px var(--hand); fill: var(--stamp); }
+
+  /* Polaroid & postcard */
+  .pile { position: relative; width: 100%; height: 300px; }
+  .polaroid { position: absolute; width: 150px; background: #fff; padding: 10px 10px 38px; box-shadow: 0 12px 24px -10px rgba(31,42,68,.4); }
+  .polaroid i { display: block; aspect-ratio: 1; }
+  .polaroid b { position: absolute; left: 0; right: 0; bottom: 8px; text-align: center; font: 700 20px/1 var(--hand); color: var(--navy); }
+  .postcard { position: absolute; width: 250px; aspect-ratio: 3 / 2; background: #fbf4e6; border: 1px solid var(--line); box-shadow: 0 12px 24px -12px rgba(31,42,68,.4); padding: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .postcard .msg { font: 600 19px/1.15 var(--hand); color: var(--navy); border-right: 1px solid var(--line); padding-right: 10px; }
+  .postcard .addr { display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; }
+  .postcard .addr i { display: block; border-bottom: 1px solid var(--line); height: 14px; }
+  .pstamp { position: absolute; top: 12px; right: 12px; width: 46px; height: 56px; background: var(--teal); padding: 4px; border: 4px dotted #fbf4e6; outline: 1px solid var(--line); transform: rotate(4deg); }
+  .pstamp::after { content: "♥"; display: grid; place-items: center; height: 100%; border: 1px solid rgba(255,255,255,.6); color: #fbf4e6; font-size: 18px; }
+
+  /* Envelope */
+  .env { position: relative; width: 240px; height: 160px; background: var(--kraft); border-radius: 6px; box-shadow: 0 16px 26px -14px rgba(31,42,68,.5); }
+  .env::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to top right, transparent 49.5%, #a77a4c 50%) left / 50% 100% no-repeat, linear-gradient(to top left, transparent 49.5%, #a77a4c 50%) right / 50% 100% no-repeat; border-radius: 6px; }
+  .env .flap-top { position: absolute; left: 0; right: 0; top: 0; height: 90px; background: #c79a68; clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top; animation: open 4s ease-in-out infinite; }
+  .env .ticket { position: absolute; left: 22px; right: 22px; top: 18px; height: 110px; background: #fffdf8; border-radius: 6px; animation: rise 4s ease-in-out infinite; z-index: 0; font: 600 11px/1 var(--mono); letter-spacing: .18em; color: var(--stamp); padding: 14px; }
+  .env .front { position: absolute; inset: 0; background: linear-gradient(160deg, #c49566, var(--kraft)); clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%); border-radius: 6px; z-index: 1; }
+  .env .seal { position: absolute; left: 50%; top: 76px; translate: -50% 0; width: 34px; height: 34px; border-radius: 50%; background: var(--stamp); z-index: 3; display: grid; place-items: center; color: #fbe3d8; font: 700 13px var(--serif); animation: seal 4s ease-in-out infinite; }
+  @keyframes open { 0%, 15% { transform: rotateX(0); z-index: 2 } 35%, 80% { transform: rotateX(180deg); z-index: 0 } 100% { transform: rotateX(0); z-index: 2 } }
+  @keyframes rise { 0%, 30% { transform: translateY(0) } 50%, 80% { transform: translateY(-70px) } 100% { transform: translateY(0) } }
+  @keyframes seal { 0%, 12% { opacity: 1 } 18%, 90% { opacity: 0 } 100% { opacity: 1 } }
+
+  /* Clouds */
+  .sky { background: linear-gradient(#e7eef0, var(--paper)); }
+  .cloud { position: absolute; color: #fff; opacity: .9; animation: drift linear infinite; }
+  @keyframes drift { from { transform: translateX(-160px) } to { transform: translateX(560px) } }
+  .tiny-plane { position: absolute; color: var(--navy); animation: fly 7s ease-in-out infinite; }
+  @keyframes fly { 0% { transform: translate(-60px, 120px) rotate(-14deg) } 100% { transform: translate(520px, -30px) rotate(-14deg) } }
+
+  /* Do / dont & refs */
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .list { margin: 0; padding: 0; list-style: none; }
+  .list li { padding: 10px 0; border-bottom: 1px dashed var(--line); }
+  .list li::before { content: "→ "; font-family: var(--mono); color: var(--teal); }
+  .dont li::before { content: "× "; color: var(--stamp); }
+  .refs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .ref { background: #fffaf2; border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+  .ref b { font: 600 17px/1.2 var(--serif); display: block; margin-bottom: 6px; }
+  .ref p { margin: 0 0 10px; color: var(--muted); font-size: 14px; }
+  .ref code { font: 12px/1.6 var(--mono); color: var(--teal); }
+
+  table { width: 100%; border-collapse: collapse; background: #fffaf2; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; font-size: 14px; }
+  th, td { text-align: left; padding: 12px 16px; border-bottom: 1px dashed var(--line); vertical-align: top; }
+  th { font: 600 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); background: var(--paper-2); }
+  td code { font: 12px var(--mono); }
+  .tag { font: 600 10px/1 var(--mono); letter-spacing: .1em; padding: 4px 8px; border-radius: 999px; background: var(--paper-2); white-space: nowrap; }
+  .tag.css { background: #d8e7e6; color: var(--teal); }
+  .tag.svg { background: #f3d8cf; color: var(--stamp); }
+
+  footer { margin-top: 64px; font: 12px var(--mono); color: var(--muted); letter-spacing: .1em; }
+
+  @media (max-width: 900px) {
+    .palette { grid-template-columns: repeat(4, 1fr); }
+    .type, .two, .refs { grid-template-columns: 1fr; }
+    .board > * { grid-column: 1 / -1; }
+    header { grid-template-columns: 1fr; }
+    .words { justify-content: flex-start; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .route .draw { stroke-dashoffset: 0; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="ink"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" result="t"/><feColorMatrix in="t" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.3 1.45" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter>
+</svg>
+
+<div class="wrap">
+  <header>
+    <div>
+      <div class="eyebrow">Nirka Studio · Koleksi baru · Moodboard</div>
+      <h1>Jejak <em>— a travel journal</em></h1>
+      <p class="lede">Undangan dibaca seperti membuka paspor: halaman identitas, peta rute kisah, boarding pass acara, dan kartu pos ucapan. Hangat, bertekstur kertas, penuh gerak kecil yang terasa fisik.</p>
+    </div>
+    <div class="words" aria-label="Kata kunci suasana">
+      <span>Kertas</span><span>Tinta</span><span>Cap</span><span>Perforasi</span><span>Rute</span><span>Pulang</span><span>Hangat</span><span>Taktil</span>
+    </div>
+  </header>
+
+  <h2><small>01</small>Palet</h2>
+  <p class="note">Kertas dan tinta sebagai dasar. Merah stempel hanya untuk aksen dan CTA; teal khusus rute dan elemen perjalanan. Emas hanya untuk emboss sampul paspor.</p>
+  <div class="palette">
+    <div class="sw"><i style="background:#f4ecdf"></i><b>Kertas</b><code>#f4ecdf</code></div>
+    <div class="sw"><i style="background:#e9dcc6"></i><b>Kertas gelap</b><code>#e9dcc6</code></div>
+    <div class="sw"><i style="background:#1f2a44"></i><b>Tinta navy</b><code>#1f2a44</code></div>
+    <div class="sw"><i style="background:#5f6478"></i><b>Teks sekunder</b><code>#5f6478</code></div>
+    <div class="sw"><i style="background:#c2452d"></i><b>Merah stempel</b><code>#c2452d</code></div>
+    <div class="sw"><i style="background:#2f6f73"></i><b>Teal rute</b><code>#2f6f73</code></div>
+    <div class="sw"><i style="background:#b98a5a"></i><b>Kraft</b><code>#b98a5a</code></div>
+    <div class="sw"><i style="background:#c9a865"></i><b>Emas emboss</b><code>#c9a865</code></div>
+  </div>
+
+  <h2><small>02</small>Tipografi</h2>
+  <p class="note">Empat suara: serif untuk nama dan judul, mono untuk segala yang "tercetak" di tiket, tulisan tangan untuk catatan pribadi (hemat, satu baris per bagian), sans untuk bacaan dan formulir.</p>
+  <div class="type">
+    <div class="card">
+      <div class="spec-label">Fraunces 600 · nama &amp; judul</div>
+      <p class="t-serif">Nadia &amp; Raka</p>
+      <p class="t-serif-i">Sampai jumpa di tujuan.</p>
+      <div class="spec-label">IBM Plex Mono 500 · tiket, kode, jam</div>
+      <p class="t-mono">NK → RM · GATE 08 · 15 MEI 2027</p>
+    </div>
+    <div class="card">
+      <div class="spec-label">Caveat 700 · catatan tangan</div>
+      <p class="t-hand">see you there ♥</p>
+      <div class="spec-label">DM Sans 400 · isi &amp; formulir</div>
+      <p class="t-sans">Kami bertemu di gerbong kereta yang sama, berebut stopkontak terakhir, lalu berbagi cerita sampai stasiun tujuan.</p>
+    </div>
+  </div>
+
+  <h2><small>03</small>Motif &amp; gerak</h2>
+  <p class="note">Sketsa arah, bukan desain final. Beberapa sudah bergerak untuk memberi rasa animasinya. Arahkan kursor ke paspor untuk melihat arah bukaan sampul.</p>
+  <div class="board">
+    <div class="tile desk span-4">
+      <div class="passport">
+        <div class="t1">PASPOR CINTA</div>
+        <svg width="76" height="76" viewBox="0 0 76 76" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="38" cy="38" r="30"/><ellipse cx="38" cy="38" rx="13" ry="30"/><path d="M8 38h60M13 23h50M13 53h50"/><path d="M38 30c-4-6-12-3-10 4 2 5 10 10 10 10s8-5 10-10c2-7-6-10-10-4z" fill="currentColor" stroke="none"/></svg>
+        <div class="t2">Nadia<br>&amp; Raka</div>
+        <div class="t3">15 · 05 · 2027</div>
+      </div>
+      <span class="cap">Sampul paspor · buka 3D</span>
+    </div>
+
+    <div class="tile span-8">
+      <div class="pass">
+        <div class="main">
+          <div class="title">BOARDING PASS · RESEPSI</div>
+          <div class="row">
+            <div><div class="lbl">Dari</div><div class="code">NK</div></div>
+            <svg class="plane-ic" width="54" height="24" viewBox="0 0 54 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 4" aria-hidden="true"><path d="M2 12h38"/><path d="M42 6l10 6-10 6 2-6z" fill="currentColor" stroke="none"/></svg>
+            <div style="text-align:right"><div class="lbl">Ke</div><div class="code">RM</div></div>
+          </div>
+          <div class="grid3">
+            <div><div class="lbl">Tanggal</div><div class="val">SAB, 15 MEI 2027</div></div>
+            <div><div class="lbl">Boarding</div><div class="val">11.00 WIB</div></div>
+            <div><div class="lbl">Gate</div><div class="val">Taman Langit Pinus</div></div>
+          </div>
+        </div>
+        <div class="stub">
+          <div><div class="lbl">Penumpang</div><div class="val">Tamu Undangan</div></div>
+          <div><div class="lbl">Kursi</div><div class="val">Di hati kami</div></div>
+          <div class="barcode" aria-hidden="true"></div>
+        </div>
+      </div>
+      <span class="cap">Boarding pass acara · perforasi &amp; stub</span>
+    </div>
+
+    <div class="tile span-5">
+      <div class="stamps" aria-hidden="true">
+        <svg class="stamp press" style="left:4%;top:4%" width="150" height="150" viewBox="0 0 150 150"><defs><path id="c1" d="M75 75m-52 0a52 52 0 1 1 104 0a52 52 0 1 1 -104 0"/></defs><circle cx="75" cy="75" r="68" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="75" cy="75" r="40" fill="none" stroke="currentColor" stroke-width="2"/><text font-family="IBM Plex Mono" font-weight="600" font-size="13" letter-spacing="3" fill="currentColor"><textPath href="#c1">APPROVED · VISA KEBAHAGIAAN ·</textPath></text><text x="75" y="82" text-anchor="middle" font-family="Fraunces" font-weight="600" font-size="22" fill="currentColor">15.05</text></svg>
+        <div class="stamp teal stamp-rect" style="right:6%;top:8%;transform:rotate(8deg)">YOGYAKARTA<small>ARRIVED · 2019</small></div>
+        <div class="stamp navy stamp-rect" style="right:12%;bottom:10%;transform:rotate(-5deg)">CHECKED IN<small>SEE YOU THERE</small></div>
+      </div>
+      <span class="cap">Stempel · tinta tidak rata</span>
+    </div>
+
+    <div class="tile span-7">
+      <div class="board-dep" role="group" aria-label="Contoh papan keberangkatan">
+        <div class="head"><span>KEBERANGKATAN</span><span>ON TIME</span></div>
+        <div class="dest">DESTINATION: FOREVER</div>
+        <div class="flaps" id="flaps" aria-hidden="true"></div>
+      </div>
+      <span class="cap">Hitung mundur split-flap</span>
+    </div>
+
+    <div class="tile route span-4" style="min-height:480px">
+      <svg viewBox="0 0 260 460" aria-hidden="true">
+        <path d="M70 30 C 220 70, 220 140, 120 170 S 20 280, 150 320 S 230 410, 110 440" fill="none" stroke="#cdbfa6" stroke-width="2" stroke-dasharray="6 8"/>
+        <path id="route" class="draw" d="M70 30 C 220 70, 220 140, 120 170 S 20 280, 150 320 S 230 410, 110 440" fill="none" stroke="#2f6f73" stroke-width="3" stroke-linecap="round"/>
+        <g fill="#c2452d"><circle cx="70" cy="30" r="7"/><circle cx="120" cy="170" r="7"/><circle cx="150" cy="320" r="7"/><circle cx="110" cy="440" r="9"/></g>
+        <text class="pin-lbl" x="84" y="26">YOGYAKARTA</text><text class="pin-sub" x="84" y="44">2019</text>
+        <text class="pin-lbl" x="134" y="166">JAKARTA</text><text class="pin-sub" x="134" y="184">2021</text>
+        <text class="pin-lbl" x="20" y="316">LABUAN BAJO</text><text class="pin-sub" x="20" y="334">2024</text>
+        <text class="pin-lbl" x="128" y="444">BANDUNG</text><text class="pin-sub" x="128" y="458">rumah ♥</text>
+        <g fill="#1f2a44"><path d="M-9 -3 L9 0 L-9 3 L-5 0 Z M-2 -1 L-6 -9 L-3 -9 L4 -1 Z M-2 1 L-6 9 L-3 9 L4 1 Z"/><animateMotion dur="6s" repeatCount="indefinite" rotate="auto" keyPoints="0;1;1" keyTimes="0;.7;1" calcMode="linear"><mpath href="#route"/></animateMotion></g>
+      </svg>
+      <span class="cap">Peta kisah · rute digambar</span>
+    </div>
+
+    <div class="tile span-8" style="min-height:480px">
+      <div class="pile">
+        <div class="polaroid" style="left:4%;top:24px;transform:rotate(-8deg)"><i style="background:linear-gradient(160deg,#9bb7b5,#2f6f73)"></i><b>Labuan Bajo</b></div>
+        <div class="polaroid" style="left:24%;top:70px;transform:rotate(5deg)"><i style="background:linear-gradient(200deg,#e8c39b,#c2452d)"></i><b>senja pertama</b></div>
+        <div class="postcard" style="right:4%;top:150px;transform:rotate(-3deg)">
+          <div class="msg">Selamat menempuh perjalanan baru! Semoga selalu pulang ke satu sama lain.<br><span style="color:#c2452d">— Tante Rini</span></div>
+          <div class="addr"><i></i><i></i><i></i></div>
+          <div class="pstamp"></div>
+        </div>
+      </div>
+      <span class="cap">Galeri polaroid &amp; ucapan kartu pos</span>
+    </div>
+
+    <div class="tile desk span-6">
+      <div class="env" aria-hidden="true">
+        <div class="ticket">HADIAH · TERIMA KASIH</div>
+        <div class="front"></div>
+        <div class="flap-top"></div>
+        <div class="seal">N&amp;R</div>
+      </div>
+      <span class="cap">Amplop kraft · hadiah</span>
+    </div>
+
+    <div class="tile sky span-6">
+      <svg class="cloud" style="top:30px;animation-duration:26s" width="120" height="50" viewBox="0 0 120 50" aria-hidden="true"><path fill="currentColor" d="M20 45h80a18 18 0 0 0 0-36 26 26 0 0 0-48-4A20 20 0 0 0 20 45z"/></svg>
+      <svg class="cloud" style="top:150px;animation-duration:34s;animation-delay:-14s;opacity:.7" width="90" height="38" viewBox="0 0 120 50" aria-hidden="true"><path fill="currentColor" d="M20 45h80a18 18 0 0 0 0-36 26 26 0 0 0-48-4A20 20 0 0 0 20 45z"/></svg>
+      <svg class="tiny-plane" width="34" height="34" viewBox="-12 -12 24 24" aria-hidden="true"><path fill="currentColor" d="M-9 -3 L9 0 L-9 3 L-5 0 Z M-2 -1 L-6 -9 L-3 -9 L4 -1 Z M-2 1 L-6 9 L-3 9 L4 1 Z"/></svg>
+      <p style="font:italic 400 30px/1.2 var(--serif);text-align:center;margin:0;position:relative">Sampai jumpa<br>di tujuan.</p>
+      <span class="cap">Penutup · awan &amp; lepas landas</span>
+    </div>
+  </div>
+
+  <h2><small>04</small>Arah &amp; batasan</h2>
+  <div class="two">
+    <div class="card">
+      <div class="spec-label" style="margin-bottom:8px">Lakukan</div>
+      <ul class="list">
+        <li>Tekstur kertas halus, bayangan lembut seperti benda di atas meja</li>
+        <li>Stempel dengan tinta tidak rata dan sedikit miring</li>
+        <li>Teks tiket pendek dan berirama: kode, gate, tanggal</li>
+        <li>Gerak yang terasa fisik: dicap, disobek, membalik, menempel</li>
+        <li>Banyak ruang kosong di antara bagian</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="spec-label" style="margin-bottom:8px">Hindari</div>
+      <ul class="list dont">
+        <li>Logo, warna, atau kode maskapai dan bandara sungguhan</li>
+        <li>Peta geografis asli atau peta dunia yang ramai</li>
+        <li>Terlalu banyak tulisan tangan; maksimal satu baris per bagian</li>
+        <li>Animasi berulang terus-menerus saat orang sedang membaca</li>
+        <li>Ikon emoji dan clip-art perjalanan generik</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2><small>05</small>Referensi untuk dicari</h2>
+  <p class="note">Kata kunci untuk Pinterest, Dribbble, atau Behance. Simpan 2–3 yang paling cocok per kartu, lalu kirim link-nya; yang dipilih akan dipakai sebagai acuan di Figma.</p>
+  <div class="refs">
+    <div class="ref"><b>Sampul paspor</b><p>Emboss emas di atas kain navy, tipografi rata tengah.</p><code>passport wedding invitation · foil stamped passport cover</code></div>
+    <div class="ref"><b>Boarding pass</b><p>Tata letak tiket dengan stub, perforasi, dan teks mono.</p><code>boarding pass wedding invitation · ticket stationery design</code></div>
+    <div class="ref"><b>Papan split-flap</b><p>Papan keberangkatan klasik, karakter kuning di panel gelap.</p><code>split flap display · solari board typography</code></div>
+    <div class="ref"><b>Peta ilustrasi</b><p>Peta tangan sederhana dengan rute putus-putus.</p><code>illustrated route map · love story map wedding</code></div>
+    <div class="ref"><b>Stempel &amp; prangko</b><p>Cap tinta bertekstur, prangko bergerigi.</p><code>vintage passport stamps vector · postage stamp design</code></div>
+    <div class="ref"><b>Scrapbook perjalanan</b><p>Polaroid, kartu pos, selotip kertas di atas jurnal.</p><code>travel journal scrapbook layout · travel themed wedding stationery</code></div>
+  </div>
+
+  <h2><small>06</small>Daftar aset</h2>
+  <p class="note"><span class="tag css">CSS</span> dibuat langsung di kode. <span class="tag svg">SVG</span> digambar sebagai ilustrasi ringan. Target total aset grafis di bawah 150 KB, di luar foto pelanggan dan musik.</p>
+  <table>
+    <thead><tr><th>Aset</th><th>Dipakai di</th><th>Jenis</th><th>Catatan</th></tr></thead>
+    <tbody>
+      <tr><td>Tekstur kertas</td><td>Latar semua bagian</td><td><span class="tag css">CSS</span></td><td>Noise SVG inline, tileable, opacity rendah</td></tr>
+      <tr><td>Sampul paspor + emblem</td><td>Sampul, panel desktop</td><td><span class="tag svg">SVG</span></td><td>Emblem bola dunia dengan hati, warna emas; bisa dibalik 3D</td></tr>
+      <tr><td>Stempel ×5</td><td>Pembuka, kisah, RSVP, penutup</td><td><span class="tag svg">SVG</span></td><td>APPROVED, CHECKED IN, tanggal, kota (teks dinamis), hati; filter tinta</td></tr>
+      <tr><td>Peta rute vertikal</td><td>Kisah</td><td><span class="tag svg">SVG</span></td><td>Jalur dibuat otomatis untuk 2–6 titik; ornamen pulau/gunung tipis opsional</td></tr>
+      <tr><td>Pin &amp; pesawat</td><td>Kisah, penutup, ikon</td><td><span class="tag svg">SVG</span></td><td>Pesawat satu path agar bisa mengikuti rute</td></tr>
+      <tr><td>Awan ×3</td><td>Latar, penutup</td><td><span class="tag svg">SVG</span></td><td>Dimatikan di perangkat lemah</td></tr>
+      <tr><td>Boarding pass</td><td>Acara, RSVP</td><td><span class="tag css">CSS</span></td><td>Perforasi, notch, barcode dekoratif dari gradien</td></tr>
+      <tr><td>Papan split-flap</td><td>Hitung mundur</td><td><span class="tag css">CSS</span></td><td>Panel digit + animasi lipat</td></tr>
+      <tr><td>Polaroid &amp; kartu pos</td><td>Galeri, ucapan</td><td><span class="tag css">CSS</span></td><td>Prangko bergerigi lewat mask</td></tr>
+      <tr><td>Amplop kraft + segel lilin</td><td>Acara, hadiah</td><td><span class="tag css">CSS</span></td><td>Tutup amplop membuka; segel berisi inisial</td></tr>
+      <tr><td>Monogram inisial</td><td>Mempelai tanpa foto</td><td><span class="tag css">CSS</span></td><td>Inisial Fraunces dalam bingkai foto paspor</td></tr>
+      <tr><td>Ikon: koper, salin, peta, musik, kalender</td><td>Berbagai bagian</td><td><span class="tag svg">SVG</span></td><td>Garis 1,5px, gaya sama</td></tr>
+      <tr><td>Foto demo</td><td><code>?demo=photos</code></td><td>Ada</td><td>Pakai foto contoh yang sudah dipakai Kala</td></tr>
+    </tbody>
+  </table>
+
+  <footer>JEJAK · MOODBOARD v1 · 16.12.2026 · Brief: docs/jejak-design.md</footer>
+</div>
+
+<script>
+  (function () {
+    var target = new Date('2027-05-15T08:00:00+07:00').getTime();
+    var units = [['HARI', 3], ['JAM', 2], ['MENIT', 2], ['DETIK', 2]];
+    var root = document.getElementById('flaps');
+    var cells = units.map(function (u) {
+      var unit = document.createElement('div');
+      unit.className = 'unit';
+      var digits = document.createElement('div');
+      digits.className = 'digits';
+      var list = [];
+      for (var i = 0; i < u[1]; i++) {
+        var f = document.createElement('div');
+        f.className = 'flap';
+        f.innerHTML = '<span>0</span>';
+        digits.appendChild(f);
+        list.push(f);
+      }
+      unit.appendChild(digits);
+      unit.insertAdjacentHTML('beforeend', '<small>' + u[0] + '</small>');
+      root.appendChild(unit);
+      return list;
+    });
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function tick() {
+      var s = Math.max(0, Math.floor((target - Date.now()) / 1000));
+      var vals = [Math.floor(s / 86400), Math.floor(s / 3600) % 24, Math.floor(s / 60) % 60, s % 60];
+      vals.forEach(function (v, i) {
+        var str = String(v).padStart(units[i][1], '0').slice(-units[i][1]);
+        cells[i].forEach(function (f, j) {
+          var span = f.firstChild;
+          if (span.textContent !== str[j]) {
+            span.textContent = str[j];
+            if (!reduce) { f.classList.remove('flip'); void f.offsetWidth; f.classList.add('flip'); }
+          }
+        });
+      });
+    }
+    tick();
+    setInterval(tick, 1000);
+  })();
+</script>
+</body>
+</html>
