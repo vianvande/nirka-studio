@@ -1923,7 +1923,7 @@
           <div class="form-group">
             <label class="form-label">Template</label>
             <select class="form-select" id="f-template">
-              <option value="Special 03">Special 03 (Premium)</option>
+              <option value="Sekar">Sekar (Botanical Klasik)</option>
               <option value="Special 04 (Editorial Minimal)">Special 04 (Editorial Minimal)</option>
               <option value="Special 05 (Romantic Doodle)">Special 05 (Romantic Doodle)</option>
               <option value="Teduh">Teduh (Islami Modern)</option>
@@ -2067,6 +2067,7 @@
     // ===== DATA =====
     const PAKET_HARGA = { Starter: 149000, Premium: 249000, VIP: 399000 };
     const TMPL_CLASS = {
+      'Sekar': 'gold-t',
       'Special 03': 'gold-t',
       'Special 04 (No Photo)': 'minimal-t',
       'Special 04 (Editorial Minimal)': 'minimal-t',
@@ -2085,6 +2086,7 @@
 
     function getTemplateFolder(tmplName) {
       if (tmplName === 'Teduh') return 'invitation-teduh';
+      if (tmplName === 'Sekar') return 'invitation-sekar';
       if (tmplName === 'Rilisan') return 'invitation-rilisan';
       if (tmplName === 'Jejak') return 'invitation-jejak';
       if (tmplName === 'Laras') return 'invitation-laras';
@@ -2094,7 +2096,7 @@
       if (tmplName.includes('04') || tmplName.includes('Minimal') || tmplName.includes('No Photo')) {
         return 'invitation-special-04';
       }
-      return 'invitation-special-03';
+      return 'invitation-sekar';
     }
 
     let pesanan = JSON.parse(localStorage.getItem('ns_pesanan') || '[]');
@@ -2768,6 +2770,7 @@
     function renderTemplateStats() {
       const tmplData = [
         { name: 'Teduh · Islami Modern', key: 'Teduh', icon: '☾', color: 'blue' },
+        { name: 'Sekar · Botanical Klasik', key: 'Sekar', icon: '❀', color: 'gold' },
         { name: 'Rilisan · Vinyl Zine', key: 'Rilisan', icon: '◉', color: 'blue' },
         { name: 'Jejak · Travel Journal', key: 'Jejak', icon: '✈', color: 'blue' },
         { name: 'Laras · Modern Heritage', key: 'Laras', icon: '◇', color: 'orange' },
@@ -2908,7 +2911,7 @@
         document.getElementById('f-resepsi-link').value = p.resepsiLink || '';
       } else {
         ['f-pria', 'f-wanita', 'f-wa', 'f-tglnikah', 'f-catatan', 'f-akad-tgl', 'f-akad-jam', 'f-akad-lokasi', 'f-akad-link', 'f-resepsi-tgl', 'f-resepsi-jam', 'f-resepsi-lokasi', 'f-resepsi-link'].forEach(id => document.getElementById(id).value = '');
-        document.getElementById('f-template').value = 'Special 03';
+        document.getElementById('f-template').value = 'Sekar';
         document.getElementById('f-paket').value = 'Premium';
         document.getElementById('f-status').value = 'Baru';
         document.getElementById('f-bayar').value = 'Belum';

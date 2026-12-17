@@ -18,8 +18,9 @@
   // Explicit aliases follow the current getTemplateFolder() mapping. Unknown names
   // must not inherit a permissive rule from that function's fallback.
   const TEMPLATE_RULES = Object.freeze(Object.fromEntries([
-    ['Special 03','photo'], ['Special 03 (Premium)','photo'], ['Elegant Gold','photo'],
-    ['Nusantara Heritage','photo'], ['Floral Romance','photo'], ['Bold Contemporary','photo'],
+    // Sekar (dulu Special 03) dan alias lamanya: foto opsional, acara kosong disembunyikan.
+    ['Sekar','laras'], ['Special 03','laras'], ['Special 03 (Premium)','laras'], ['Elegant Gold','laras'],
+    ['Nusantara Heritage','laras'], ['Floral Romance','laras'], ['Bold Contemporary','laras'],
     ['Special 04 (No Photo)','editorial'], ['Special 04 (Editorial Minimal)','editorial'],
     ['Minimalist Modern','editorial'], ['Special 05 (Romantic Doodle)','doodle'], ['Kala','kala'], ['Laras','laras'], ['Jejak','laras'], ['Rilisan','laras'], ['Teduh','laras']
   ]));

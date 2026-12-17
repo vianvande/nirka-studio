@@ -7,8 +7,10 @@ const designs = {
   kala: { name: 'Kala', template: 'Kala' },
   editorial: { name: 'Editorial Minimal', template: 'Special 04' },
   romantic: { name: 'Romantic Doodle', template: 'Special 05' },
-  botanical: { name: 'Botanical Romance', template: 'Special 03' }
+  sekar: { name: 'Sekar', template: 'Sekar' }
 };
+// Old homepage links used ?design=botanical before the template became Sekar.
+const designAliases = { botanical: 'sekar' };
 const packages = {
   starter: { name: 'Starter', price: 149000 },
   premium: { name: 'Premium', price: 249000 },
@@ -117,7 +119,8 @@ whatsapp.addEventListener('click', event => {
 const params = new URLSearchParams(location.search);
 const invalid = [];
 for (const [parameter, registry, field] of [['design', designs, 'design'], ['package', packages, 'package']]) {
-  const id = params.get(parameter);
+  const raw = params.get(parameter);
+  const id = parameter === 'design' && Object.hasOwn(designAliases, raw || '') ? designAliases[raw] : raw;
   if (id && Object.hasOwn(registry, id)) form.querySelector(`input[name="${field}"][value="${id}"]`).checked = true;
   else if (id) invalid.push(parameter === 'design' ? 'desain' : 'paket');
 }

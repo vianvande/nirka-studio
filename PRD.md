@@ -49,7 +49,7 @@ Pesan “Untuk cerita kalian. Untuk hari yang berarti.” dan simbol dekoratif. 
 Reduced motion menampilkan section statis, teks membungkus, tanpa gelombang/ticker/reveal otomatis; isi HP dapat digulir manual. Tanpa JS, konten dasar tetap tersedia. Teks horizontal memiliki heading lengkap untuk pembaca layar dan duplikat visual aria-hidden. Animasi aktif berhenti ketika dokumen tersembunyi.
 
 ## 6. Sumber konten dan penawaran
-Harga dan nomor WhatsApp berasal dari homepage sebelumnya. Pemetaan katalog: Editorial Minimal → Special 04; Romantic Doodle → Special 05; Botanical Romance → Special 03. Harga kartu adalah harga mulai, bukan jaminan kebutuhan custom termasuk.
+Harga dan nomor WhatsApp berasal dari homepage sebelumnya. Pemetaan katalog: Editorial Minimal → Special 04; Romantic Doodle → Special 05; Sekar → Sekar (dulu Botanical Romance / Special 03; `?design=botanical` dan URL `invitation-special-03/` tetap diarahkan ke Sekar). Harga kartu adalah harga mulai, bukan jaminan kebutuhan custom termasuk.
 Starter: aktif 3 bulan, 2 kali revisi. Premium: aktif 6 bulan, 3 kali revisi. VIP: aktif 12 bulan, penyesuaian warna/font dan domain sesuai kesepakatan. Fitur bergantung desain/paket. Pemilik perlu memverifikasi harga, domain, ruang lingkup revisi, dan penawaran sebelum publikasi. Tidak menjanjikan QR check-in atau pengerjaan 6 jam.
 
 ## 7. Di luar lingkup

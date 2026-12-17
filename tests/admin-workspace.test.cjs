@@ -71,11 +71,13 @@ test('editorial keeps both events required without requiring photos', () => {
   assert.deepEqual(data.missing.map(item=>item.field),['resepsiTgl','resepsiJam','resepsiLokasi']);
   assert.equal(data.items.some(item => item.field === 'cover'),false);
 });
-test('photo template requires photos; legacy aliases use the renderer they map to', () => {
-  const data = core.checklist({...completeDoodle,template:'Special 03'});
-  assert.equal(data.total,11);
-  assert.equal(data.missing.some(item => item.field === 'cover'),true);
-  assert.equal(core.checklist({...completeDoodle,template:'Elegant Gold'}).total,11);
+test('Sekar and its legacy aliases treat photos as optional; aliases use the renderer they map to', () => {
+  const laras = core.checklist({...completeDoodle,template:'Laras'});
+  for (const template of ['Sekar','Special 03','Elegant Gold']) {
+    const data = core.checklist({...completeDoodle,template});
+    assert.equal(data.total,laras.total);
+    assert.equal(data.missing.some(item => item.field === 'cover'),false);
+  }
   assert.equal(core.checklist({...completeDoodle,template:'Minimalist Modern'}).total,8);
   assert.equal(core.validImage('assets/cover.jpg',true),true);
   assert.equal(core.validImage('javascript:alert(1)',true),false);

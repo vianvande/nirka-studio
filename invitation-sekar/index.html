@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#1A2B48">
+    <title>Pernikahan Arya &amp; Kinanti · Sekar</title>
+    <meta property="og:title" content="Pernikahan Arya &amp; Kinanti">
+    <meta property="og:description" content="Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir.">
+    <meta property="og:type" content="website">
+    <link rel="stylesheet" href="style.css?v=sekar-10">
+</head>
+
+<body class="is-closed">
+
+    <!-- Gambar garis yang dipakai berulang: kuncup dan burung -->
+    <svg width="0" height="0" class="defs" aria-hidden="true" focusable="false">
+        <symbol id="bud" viewBox="0 0 40 60">
+            <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path pathLength="1" d="M20 6C12 10 10 22 20 28C30 22 28 10 20 6Z" />
+                <path pathLength="1" d="M20 12C17 16 17 21 20 24" />
+                <path pathLength="1" d="M13 22C16 30 24 30 27 22" />
+                <path pathLength="1" d="M20 29C19 38 21 46 20 58" />
+                <path pathLength="1" d="M20 42C13 37 7 39 5 44C11 47 17 46 20 42Z" />
+            </g>
+        </symbol>
+        <symbol id="bird" viewBox="0 0 40 18">
+            <path fill="currentColor" d="M0 9Q9 0 20 8Q31 0 40 9Q31 6 21 12Q20 13 19 12Q9 6 0 9Z" />
+        </symbol>
+    </svg>
+
+    <!-- ===== SAMPUL DESKTOP (panel kiri) ===== -->
+    <aside class="desk" id="desk" aria-label="Sampul undangan">
+        <div class="desk-town" aria-hidden="true"></div>
+        <div class="sky" data-birds="8" aria-hidden="true"></div>
+        <img class="desk-rose draw" src="assets/rose-gold.png" alt="" aria-hidden="true">
+        <div class="desk-body">
+            <p class="desk-kicker">Sekar · undangan pernikahan</p>
+            <h2 class="desk-names"><span data-name="pria">Arya</span><span class="amp">&amp;</span><span data-name="wanita">Kinanti</span></h2>
+            <p class="desk-date" data-fill="date-long">Sabtu, 12 Juni 2027</p>
+            <p class="desk-guest">Untuk <span data-fill="guest">Bapak/Ibu/Saudara/i</span></p>
+            <nav class="desk-nav" aria-label="Bagian undangan">
+                <ol id="desk-nav"></ol>
+            </nav>
+        </div>
+        <div class="desk-foot">
+            <button class="desk-music" id="desk-music" type="button" aria-pressed="false" hidden>Putar musik</button>
+            <span>Dibuat oleh Nirka Studio</span>
+        </div>
+    </aside>
+
+    <div id="app-loading" role="status"><span class="app-spinner"></span><span class="sr-only">Memuat undangan</span></div>
+
+    <div class="app" id="app">
+
+        <p class="demo-note" id="demo-note" hidden></p>
+
+        <!-- ===== PEMBUKA: amplop bersegel ===== -->
+        <div class="opener" id="opener">
+            <div class="opener-town" aria-hidden="true"></div>
+            <div class="sky" data-birds="6" aria-hidden="true"></div>
+            <p class="op-kicker">Undangan pernikahan</p>
+            <div class="envelope" id="envelope">
+                <div class="env-back"></div>
+                <div class="env-card" aria-hidden="true">
+                    <svg class="env-card-rose"><use href="#bud" /></svg>
+                    <span class="env-card-names"><span data-name="pria">Arya</span> &amp; <span data-name="wanita">Kinanti</span></span>
+                    <span class="env-card-date" data-fill="date-dots">12 · 06 · 2027</span>
+                </div>
+                <div class="env-front">
+                    <p class="env-to">Kepada Bapak/Ibu/Saudara/i</p>
+                    <p class="env-guest" data-fill="guest">Tamu Undangan</p>
+                </div>
+                <div class="env-flap"></div>
+                <button class="seal" id="seal" type="button" aria-label="Buka segel undangan">
+                    <svg aria-hidden="true"><use href="#bud" /></svg>
+                </button>
+            </div>
+            <h1 class="op-names"><span data-name="pria">Arya</span><span class="amp">&amp;</span><span data-name="wanita">Kinanti</span></h1>
+            <p class="op-date" data-fill="date-long">Sabtu, 12 Juni 2027</p>
+            <button class="btn-gold" id="btn-open" type="button">Buka undangan</button>
+        </div>
+
+        <main class="invitation" id="invitation">
+
+            <!-- ===== PEMBUKA SETELAH AMPLOP ===== -->
+            <section class="hero" id="hero" data-nav="Pembuka">
+                <div class="paper-town" aria-hidden="true"></div>
+                <div class="sky" data-birds="7" aria-hidden="true"></div>
+                <div class="petals" aria-hidden="true"></div>
+                <div class="hero-visual">
+                    <figure class="hero-cameo" id="hero-cameo" hidden>
+                        <img id="hero-photo" alt="">
+                    </figure>
+                    <img class="hero-rose draw" src="assets/rose-navy.png" alt="" aria-hidden="true">
+                </div>
+                <p class="hero-pre">Pernikahan</p>
+                <h1 class="hero-names" id="hero-names">
+                    <span class="hn" data-name="pria">Arya</span>
+                    <span class="amp">&amp;</span>
+                    <span class="hn" data-name="wanita">Kinanti</span>
+                </h1>
+                <p class="hero-date"><span class="rule"></span><span data-fill="date-long">Sabtu, 12 Juni 2027</span><span class="rule"></span></p>
+                <a class="scroll-cue" href="#quote">Gulir ke bawah</a>
+            </section>
+
+            <!-- ===== AYAT DALAM KARANGAN BUNGA ===== -->
+            <section class="ayat" id="quote" data-nav="Ayat">
+                <div class="night-town" aria-hidden="true"></div>
+                <div class="wreath" id="wreath" aria-hidden="true">
+                    <div class="wreath-ring" id="wreath-ring"></div>
+                    <span class="mono" id="monogram">AK</span>
+                </div>
+                <blockquote class="ayat-text" id="quote-text">Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.</blockquote>
+                <p class="ayat-ref" id="quote-ref">QS. Ar-Rum: 21</p>
+            </section>
+
+            <!-- ===== SANG PENGANTIN: potret berbingkai dengan papan nama ===== -->
+            <section class="couple" id="couple" data-nav="Mempelai">
+                <div class="paper-town" aria-hidden="true"></div>
+                <h2 class="title">Sang Pengantin</h2>
+                <svg class="divider" aria-hidden="true"><use href="#bud" /></svg>
+                <p class="lead">Dengan memohon rahmat dan rida Allah Swt., kami bermaksud melangsungkan pernikahan.</p>
+
+                <article class="person" data-side="pria">
+                    <figure class="portrait">
+                        <img id="pria-photo" alt="" hidden>
+                        <span class="initial" id="pria-initial" aria-hidden="true">A</span>
+                        <figcaption class="portrait-tag">Mempelai pria</figcaption>
+                    </figure>
+                    <div class="person-text">
+                        <h3 id="pria-name">Arya Wiratama</h3>
+                        <p id="pria-parents">Putra dari Bpk. Hendra Wiratama dan Ibu Ratna Sari</p>
+                        <a class="ig" id="pria-ig" target="_blank" rel="noopener noreferrer" hidden></a>
+                    </div>
+                </article>
+
+                <p class="couple-amp" aria-hidden="true">&amp;</p>
+
+                <article class="person" data-side="wanita">
+                    <figure class="portrait">
+                        <img id="wanita-photo" alt="" hidden>
+                        <span class="initial" id="wanita-initial" aria-hidden="true">K</span>
+                        <figcaption class="portrait-tag">Mempelai wanita</figcaption>
+                    </figure>
+                    <div class="person-text">
+                        <h3 id="wanita-name">Kinanti Ayu</h3>
+                        <p id="wanita-parents">Putri dari Bpk. Bambang Sudarmo dan Ibu Dewi Lestari</p>
+                        <a class="ig" id="wanita-ig" target="_blank" rel="noopener noreferrer" hidden></a>
+                    </div>
+                </article>
+            </section>
+
+            <!-- ===== HARI PERNIKAHAN: tangkai acara ===== -->
+            <section class="acara" id="event" data-nav="Acara">
+                <div class="night-town" aria-hidden="true"></div>
+                <h2 class="title light">Hari Pernikahan</h2>
+                <div class="bigdate" id="bigdate">
+                    <span class="bd-day" id="bd-day">Sabtu</span>
+                    <span class="bd-num" id="bd-num">12</span>
+                    <span class="bd-month" id="bd-month">Juni 2027</span>
+                </div>
+                <p class="countdown" id="countdown" aria-live="off">
+                    <span class="cd"><b id="cd-d">0</b> hari</span>
+                    <span class="cd"><b id="cd-h">0</b> jam</span>
+                    <span class="cd"><b id="cd-m">0</b> menit</span>
+                    <span class="cd"><b id="cd-s">0</b> detik</span>
+                    <span class="cd-tail" id="cd-tail">lagi</span>
+                </p>
+                <ol class="stem" id="event-list"></ol>
+                <button class="btn-line" id="save-calendar" type="button">Simpan ke kalender</button>
+            </section>
+
+            <!-- ===== CERITA: lembar herbarium ===== -->
+            <section class="cerita" id="love-story-section" data-nav="Cerita">
+                <div class="paper-town" aria-hidden="true"></div>
+                <h2 class="title">Cerita Kami</h2>
+                <svg class="divider" aria-hidden="true"><use href="#bud" /></svg>
+                <div class="herbarium" id="love-story-container"></div>
+            </section>
+
+            <!-- ===== GALERI (hanya bila ada foto) ===== -->
+            <section class="galeri" id="gallery" data-nav="Galeri" hidden>
+                <h2 class="title">Galeri</h2>
+                <svg class="divider" aria-hidden="true"><use href="#bud" /></svg>
+                <div class="gallery-grid" id="gallery-container"></div>
+            </section>
+
+            <!-- ===== TANDA KASIH ===== -->
+            <section class="hadiah" id="gift" data-nav="Tanda kasih">
+                <div class="night-town" aria-hidden="true"></div>
+                <h2 class="title light">Tanda Kasih</h2>
+                <p class="lead light">Doa restu Anda sudah lebih dari cukup. Bila ingin memberi tanda kasih, Anda dapat mengirimkannya ke:</p>
+                <div class="gift-list" id="gift-accounts-container"></div>
+                <article class="gift-address" id="gift-card-address-container" hidden>
+                    <svg class="ga-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 12 20 22 4 22 4 12"></polyline>
+                        <rect x="2" y="7" width="20" height="5"></rect>
+                        <line x1="12" y1="22" x2="12" y2="7"></line>
+                        <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path>
+                        <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path>
+                    </svg>
+                    <div class="ga-body">
+                        <h3>Kirim kado</h3>
+                        <p class="ga-text" id="gift-address-text"></p>
+                        <p class="ga-name" id="gift-address-name"></p>
+                    </div>
+                    <button class="copy" type="button" id="copy-address-btn">Salin alamat</button>
+                </article>
+            </section>
+
+            <!-- ===== KEHADIRAN: kartu balasan ===== -->
+            <section class="balasan" id="rsvp" data-nav="Kehadiran">
+                <div class="night-town" aria-hidden="true"></div>
+                <h2 class="title light">Kehadiran</h2>
+                <p class="lead light">Mohon kabari kami sebelum hari bahagia, agar kami bisa menyambut Anda dengan baik.</p>
+
+                <div class="reply" id="reply">
+                    <div class="reply-inner">
+                        <form class="reply-face reply-front" id="rsvp-form" novalidate>
+                            <p class="reply-title">Mohon balasan</p>
+                            <p class="reply-sub">untuk pernikahan <span data-name="pria">Arya</span> &amp; <span data-name="wanita">Kinanti</span></p>
+
+                            <label class="line-field">
+                                <span>Nama</span>
+                                <input type="text" id="rsvp-name" autocomplete="name" required>
+                            </label>
+                            <p class="field-error" id="name-error" hidden>Tulis nama Anda dulu, ya.</p>
+
+                            <fieldset class="checks">
+                                <legend class="sr-only">Kehadiran</legend>
+                                <label class="check">
+                                    <input type="radio" name="attendance" value="Hadir" checked>
+                                    <span class="box" aria-hidden="true"><svg viewBox="0 0 20 20"><path pathLength="1" d="M4 10.5l4 4 8-9" /></svg></span>
+                                    <span>Dengan senang hati akan hadir</span>
+                                </label>
+                                <label class="check">
+                                    <input type="radio" name="attendance" value="Tidak Hadir">
+                                    <span class="box" aria-hidden="true"><svg viewBox="0 0 20 20"><path pathLength="1" d="M4 10.5l4 4 8-9" /></svg></span>
+                                    <span>Mohon maaf, belum bisa hadir</span>
+                                </label>
+                            </fieldset>
+
+                            <fieldset class="guests" id="guests-field">
+                                <legend>Jumlah tamu</legend>
+                                <div class="guest-dots">
+                                    <label><input type="radio" name="guests" value="1" checked><span>1</span></label>
+                                    <label><input type="radio" name="guests" value="2"><span>2</span></label>
+                                    <label><input type="radio" name="guests" value="3"><span>3</span></label>
+                                    <label><input type="radio" name="guests" value="4"><span>4</span></label>
+                                    <label><input type="radio" name="guests" value="5"><span>5</span></label>
+                                </div>
+                            </fieldset>
+
+                            <label class="lined">
+                                <span>Doa untuk kami <em>(opsional)</em></span>
+                                <textarea id="rsvp-msg" rows="3"></textarea>
+                            </label>
+
+                            <button class="seal-btn" type="submit">
+                                <span class="wax" aria-hidden="true"><svg><use href="#bud" /></svg></span>
+                                <span>Kirim balasan</span>
+                            </button>
+                        </form>
+
+                        <div class="reply-face reply-back" id="reply-back" aria-live="polite">
+                            <img class="stamp draw" src="assets/rose-navy.png" alt="" aria-hidden="true">
+                            <p class="rb-title">Terima kasih, <span id="rb-name"></span></p>
+                            <p class="rb-text" id="rb-text"></p>
+                            <button class="link-btn" id="rsvp-again" type="button">Ubah balasan</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== DOA & UCAPAN ===== -->
+            <section class="ucapan" id="wishes" data-nav="Ucapan">
+                <div class="paper-town" aria-hidden="true"></div>
+                <h2 class="title">Doa &amp; Ucapan</h2>
+                <svg class="divider" aria-hidden="true"><use href="#bud" /></svg>
+                <div class="wish-list" id="wishes-container"></div>
+                <button class="btn-line dark" id="wishes-more" type="button" hidden></button>
+            </section>
+
+            <!-- ===== PENUTUP: kartu terima kasih bersegel, menutup cerita amplop di awal ===== -->
+            <section class="penutup" id="closing" data-nav="Penutup">
+                <div class="night-town" aria-hidden="true"></div>
+                <div class="sky" data-birds="6" aria-hidden="true"></div>
+                <div class="petals" aria-hidden="true"></div>
+                <article class="thanks-card" id="thanks-card">
+                    <figure class="closing-photo" id="closing-figure" hidden>
+                        <img id="closing-photo" alt="">
+                    </figure>
+                    <img class="closing-rose draw" id="closing-rose" src="assets/rose-navy.png" alt="" aria-hidden="true">
+                    <h2 class="closing-script">Terima kasih</h2>
+                    <p class="closing-text">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
+                    <p class="closing-sign">Kami yang berbahagia,</p>
+                    <p class="closing-names"><span data-name="pria">Arya</span> <span class="amp">&amp;</span> <span data-name="wanita">Kinanti</span></p>
+                    <p class="closing-family" id="closing-family"></p>
+                    <span class="thanks-seal" aria-hidden="true"><svg><use href="#bud" /></svg></span>
+                </article>
+                <p class="closing-date" data-fill="date-long">Sabtu, 12 Juni 2027</p>
+            </section>
+
+            <footer class="foot">
+                <a class="made-by" id="made-by" href="studio.html">Undangan ini dirangkai oleh <b>Nirka Studio</b> <span aria-hidden="true">&rarr;</span></a>
+            </footer>
+        </main>
+
+        <button class="fab-music" id="fab-music" type="button" aria-label="Putar musik" aria-pressed="false" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3v10.55A4 4 0 1014 17V7h4V3h-6z" /></svg>
+        </button>
+    </div>
+
+    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Foto galeri" hidden>
+        <button class="close-lightbox" type="button" aria-label="Tutup foto">&times;</button>
+        <img class="lightbox-content" id="lightbox-img" alt="">
+    </div>
+
+    <p class="toast" id="toast" role="status" aria-live="polite"></p>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js?v=sekar-10"></script>
+</body>
+
+</html>
