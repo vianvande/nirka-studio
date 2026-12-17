@@ -982,12 +982,15 @@
 
         <label class="field-label">Template</label>
         <select class="field-select" id="f-template" onchange="autoGenerate()">
-          <option>Special 03 (Premium)</option>
-          <option>Elegant Gold</option>
-          <option>Nusantara Heritage</option>
-          <option>Floral Romance</option>
-          <option>Minimalist Modern</option>
-          <option>Bold Contemporary</option>
+          <!-- Nilai = nama template di admin (agar terisi dari pesanan); teks = nama katalog untuk pelanggan. -->
+          <option value="Special 04 (Editorial Minimal)">N° 01 · Editorial Minimal</option>
+          <option value="Special 05 (Romantic Doodle)">N° 02 · Romantic Doodle</option>
+          <option value="Sekar">N° 03 · Sekar</option>
+          <option value="Kala">N° 04 · Kala</option>
+          <option value="Laras">N° 05 · Laras</option>
+          <option value="Jejak">N° 06 · Jejak</option>
+          <option value="Rilisan">N° 07 · Rilisan</option>
+          <option value="Teduh">N° 08 · Teduh</option>
         </select>
 
         <!-- Extra biaya -->
@@ -1214,6 +1217,25 @@
     };
 
     // ===== LOAD PESANAN =====
+    // Nama template lama di pesanan → template katalog yang merendernya sekarang.
+    const TEMPLATE_ALIASES = {
+      'Special 03': 'Sekar', 'Special 03 (Premium)': 'Sekar', 'Elegant Gold': 'Sekar',
+      'Nusantara Heritage': 'Sekar', 'Floral Romance': 'Sekar', 'Bold Contemporary': 'Sekar',
+      'Special 04 (No Photo)': 'Special 04 (Editorial Minimal)', 'Minimalist Modern': 'Special 04 (Editorial Minimal)'
+    };
+    function setTemplate(value) {
+      const select = document.getElementById('f-template');
+      const wanted = Object.hasOwn(TEMPLATE_ALIASES, value || '') ? TEMPLATE_ALIASES[value] : value;
+      if (!wanted) return;
+      if (![...select.options].some(o => o.value === wanted)) select.add(new Option(wanted, wanted));
+      select.value = wanted;
+    }
+    // Nama yang dilihat pelanggan di invoice dan pesan WhatsApp: nama katalog, tanpa nomor.
+    function templateLabel() {
+      const option = document.getElementById('f-template').selectedOptions[0];
+      return option ? option.textContent.replace(/^N° \d+ · /, '') : '';
+    }
+
     function loadPesananList() {
       const pesanan = JSON.parse(localStorage.getItem('ns_pesanan') || '[]');
       const sel = document.getElementById('load-select');
@@ -1237,14 +1259,14 @@
       document.getElementById('f-wanita').value = p.wanita;
       document.getElementById('f-wa').value = p.wa;
       document.getElementById('f-tglnikah').value = p.tglnikah;
-      document.getElementById('f-template').value = p.template;
+      setTemplate(p.template);
       document.getElementById('f-catatan').value = p.catatan;
 
       // Store additional data for autoGenerate
       window.currentLoadedData = p;
 
       // Set template
-      if (p.template) document.getElementById('f-template').value = p.template;
+      if (p.template) setTemplate(p.template);
 
       // Set paket
       document.querySelectorAll('.paket-pill').forEach(el => el.classList.remove('active'));
@@ -1302,7 +1324,7 @@
       const wa = document.getElementById('f-wa').value.trim() || '—';
       const tglinv = document.getElementById('f-tglinv').value;
       const tglnikah = document.getElementById('f-tglnikah').value;
-      const template = document.getElementById('f-template').value;
+      const template = templateLabel();
       const catatan = document.getElementById('f-catatan').value.trim();
       const invno = document.getElementById('f-invno').value.trim() || 'INV/2025/001';
       const extraName = document.getElementById('f-extra-name').value.trim();
@@ -1464,7 +1486,7 @@ Berikut detail invoice undangan digital dari *Nirka Studio*:
 
 📋 *${invno}*
 📦 Paket: *${paketVal}* (${fmtRp(total)})
-🎨 Template: *${document.getElementById('f-template').value}*
+🎨 Template: *${templateLabel()}*
 💳 Status: *${statusTxt}*
 
 Pembayaran dapat ditransfer ke:

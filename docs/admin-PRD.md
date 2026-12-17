@@ -71,7 +71,7 @@ Aturan yang diterapkan setelah audit renderer:
 
 | Template/renderer | Field wajib |
 | --- | --- |
-| Special 03 dan alias lama yang dipetakan ke Special 03 | Dua nama, tanggal/waktu/lokasi akad dan resepsi, foto utama serta foto masing-masing pasangan. Kedua kartu acara dan slot foto tetap tampil pada renderer ini. |
+| Sekar (dulu Special 03) dan alias lamanya | Dua nama serta tanggal/waktu/lokasi setiap acara yang mulai diisi, minimal satu acara. Acara kosong disembunyikan. Foto opsional: tanpa foto, Sekar memakai mawar dan huruf awal. Waktu memerlukan WIB/WITA/WIT. |
 | Special 04 (Editorial Minimal), Special 04 (No Photo), Minimalist Modern | Dua nama serta tanggal/waktu/lokasi kedua acara; tidak mewajibkan foto. |
 | Special 05 (Romantic Doodle) | Dua nama serta tanggal/waktu/lokasi setiap acara yang mulai diisi, minimal satu acara. Acara kosong disembunyikan. Foto opsional karena renderer menyediakan placeholder. Waktu memerlukan WIB/WITA/WIT agar countdown tidak menebak zona. |
 
