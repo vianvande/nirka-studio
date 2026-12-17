@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#1f2640">
+  <title>Teduh · Nirka Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Figtree:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=10">
+</head>
+<body class="is-closed">
+
+  <!-- Desktop (≥1024px): panel kiri tetap, kolom undangan kanan (pola Laras) -->
+  <aside class="desk-panel night" id="desk-panel" aria-label="Ringkasan undangan">
+    <div class="dp-top">
+      <p class="kicker">Teduh · Walimatul 'Ursy</p>
+      <p class="dp-names" id="desk-names"></p>
+      <p class="dp-date" id="desk-date"></p>
+    </div>
+    <div class="dp-arc" aria-hidden="true"><svg class="arc-svg" id="desk-arc" viewBox="0 0 300 118"></svg></div>
+    <nav class="dp-nav" aria-label="Waktu dalam undangan">
+      <ol class="time-list" id="desk-list"></ol>
+    </nav>
+    <div class="dp-foot">
+      <button class="chip" id="desk-music" type="button" aria-pressed="false" hidden>▶ Putar musik</button>
+      <span class="dp-clock" id="desk-clock">Subuh · 04.38</span>
+    </div>
+  </aside>
+
+  <div id="load-status" class="load-status" role="status"><p id="load-message">Menunggu fajar…</p><button id="retry-load" class="btn" type="button" hidden>Coba lagi</button></div>
+
+  <main class="invitation" id="invitation" hidden>
+
+    <!-- SUBUH · pembuka -->
+    <section class="waktu night w-subuh" id="subuh" data-waktu="subuh" data-label="Subuh · Pembuka" data-clock="Subuh · 04.38" aria-label="Pembuka">
+      <div class="stars-bg" aria-hidden="true"></div>
+      <p class="time-chip">Subuh · 04.38</p>
+      <p class="bism" lang="ar" dir="rtl">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+      <p class="kicker">Walimatul 'Ursy</p>
+      <h1 class="cover-names" id="cover-names"></h1>
+      <p class="cover-date" id="cover-date"></p>
+      <div class="horizon" aria-hidden="true"><span class="sun"></span><span class="line"></span></div>
+      <div class="guest" id="guest">
+        <p class="kicker">Kepada Yth.</p>
+        <p class="guest-name" id="guest-name">Bapak/Ibu/Saudara/i</p>
+        <p class="guest-sub">Tanpa mengurangi rasa hormat, kami mengundang Anda.</p>
+      </div>
+      <button class="btn big" id="open-button" type="button" disabled>Buka undangan</button>
+      <button class="link-btn" id="skip-button" type="button">Lewati animasi</button>
+    </section>
+
+    <!-- DUHA · salam, ayat, mempelai -->
+    <section class="waktu day w-duha" id="duha" data-waktu="duha" data-label="Duha · Salam & mempelai" data-clock="Duha · 07.15" aria-labelledby="duha-title">
+      <header class="w-head rv"><h2 id="duha-title">Duha</h2><span>Pagi · 07.15</span></header>
+      <p class="salam-big rv"><span>Assalamu'alaikum</span><span>Warahmatullahi Wabarakatuh</span></p>
+      <p class="lead rv">Dengan memohon rahmat dan rida Allah Swt., kami bermaksud menyelenggarakan pernikahan putra-putri kami. Merupakan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
+      <figure class="ayah" aria-label="QS. Ar-Rum ayat 21">
+        <span class="corner tl" aria-hidden="true"></span><span class="corner tr" aria-hidden="true"></span><span class="corner bl" aria-hidden="true"></span><span class="corner br" aria-hidden="true"></span>
+        <figcaption>QS. Ar-Rum · 21</figcaption>
+        <p class="ayah-ar" lang="ar" dir="rtl"><span>وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم</span> <span>مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا</span> <span>وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً <span class="ayah-mark" aria-label="ayat 21"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.3"><rect x="9" y="9" width="22" height="22"/><rect x="9" y="9" width="22" height="22" transform="rotate(45 20 20)"/><circle cx="20" cy="20" r="8.5"/></g></svg><i>٢١</i></span></span></p>
+        <hr>
+        <blockquote class="ayah-tr">“Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan pasangan untukmu dari jenismu sendiri, agar kamu merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.”</blockquote>
+      </figure>
+      <figure class="quote rv" id="quote" hidden><span class="q-star" aria-hidden="true">✦</span><blockquote id="quote-text"></blockquote><figcaption id="quote-ref"></figcaption></figure>
+
+      <div class="couple" id="couple">
+        <p class="kicker rv">Dua insan</p>
+        <article class="person first rv" id="person-1"></article>
+        <p class="with rv" aria-hidden="true"><span></span><i>&amp;</i><span></span></p>
+        <article class="person second rv" id="person-2"></article>
+      </div>
+    </section>
+
+    <!-- ZUHUR · acara -->
+    <section class="waktu day w-zuhur" id="zuhur" data-waktu="zuhur" data-label="Zuhur · Akad & resepsi" data-clock="Zuhur · 12.02" aria-labelledby="zuhur-title">
+      <header class="w-head rv"><h2 id="zuhur-title">Zuhur</h2><span>Siang · 12.02</span></header>
+      <div class="bigdate rv" id="bigdate"></div>
+      <div class="events" id="events"></div>
+    </section>
+
+    <!-- ASAR · kisah + galeri -->
+    <section class="waktu day w-asar" id="asar" data-waktu="asar" data-label="Asar · Kisah & galeri" data-clock="Asar · 15.20" aria-labelledby="asar-title">
+      <header class="w-head rv"><h2 id="asar-title">Asar</h2><span>Sore · 15.20</span></header>
+      <div class="kisah" id="kisah">
+        <p class="kicker rv">Bayangan yang memanjang</p>
+        <ol class="babak" id="babak"></ol>
+      </div>
+      <div class="galeri" id="galeri">
+        <p class="kicker rv">Potret sore</p>
+        <div class="gal-grid" id="gal-grid"></div>
+        <p class="hint rv">Ketuk foto untuk memperbesar</p>
+      </div>
+    </section>
+
+    <!-- MAGRIB · hitung mundur + RSVP -->
+    <section class="waktu night w-magrib" id="magrib" data-waktu="magrib" data-label="Magrib · Hitung mundur & RSVP" data-clock="Magrib · 17.48" aria-labelledby="magrib-title">
+      <header class="w-head rv"><h2 id="magrib-title">Magrib</h2><span>Senja · 17.48</span></header>
+      <div class="sunset" id="sunset">
+        <span class="sun" id="sunset-sun" aria-hidden="true"></span>
+        <span class="sea" aria-hidden="true"></span>
+        <div class="countdown" id="countdown" role="timer" aria-live="off">
+          <div><b id="cd-d">0</b><span>hari</span></div><div><b id="cd-h">00</b><span>jam</span></div><div><b id="cd-m">00</b><span>menit</span></div><div><b id="cd-s">00</b><span>detik</span></div>
+        </div>
+      </div>
+      <p class="cd-caption rv" id="cd-caption">Menuju hari bahagia, seperti menanti azan Magrib.</p>
+
+      <form class="rsvp rv" id="rsvp-form" novalidate>
+        <p class="kicker">Konfirmasi kehadiran</p>
+        <p class="rsvp-note" id="rsvp-note"></p>
+        <label class="field"><span>Nama</span><input id="rsvp-name" name="name" maxlength="100" autocomplete="name" placeholder="Nama lengkap"></label>
+        <fieldset class="seg">
+          <legend class="sr-only">Kehadiran</legend>
+          <label><input type="radio" name="attendance" value="Hadir" checked><span>Insyaallah hadir</span></label>
+          <label><input type="radio" name="attendance" value="Tidak Hadir"><span>Belum bisa hadir</span></label>
+        </fieldset>
+        <div class="stepper" id="guest-field">
+          <span>Jumlah tamu</span>
+          <div><button type="button" id="g-minus" aria-label="Kurangi tamu">−</button><output id="g-count" aria-live="polite">1</output><button type="button" id="g-plus" aria-label="Tambah tamu">+</button></div>
+        </div>
+        <label class="field"><span>Doa untuk kami <small>(opsional, akan menjadi bintang di langit Isya)</small></span><textarea id="rsvp-message" name="message" rows="3" maxlength="500" placeholder="Tulis doa dan ucapan…"></textarea></label>
+        <button class="btn" id="rsvp-submit" type="submit">Kirim konfirmasi</button>
+        <p class="status" id="rsvp-status" role="status"></p>
+      </form>
+      <div class="thanks" id="thanks" hidden tabindex="-1">
+        <p class="kicker" id="thanks-kicker"></p>
+        <p class="thanks-title" id="thanks-title"></p>
+        <p id="thanks-body"></p>
+        <div class="row"><button class="btn ghost small" id="thanks-edit" type="button">Kirim konfirmasi lain</button><a class="btn ghost small" id="thanks-star" href="#isya" hidden>Lihat bintangmu ↓</a></div>
+      </div>
+    </section>
+
+    <!-- ISYA · ucapan + hadiah -->
+    <section class="waktu night w-isya" id="isya" data-waktu="isya" data-label="Isya · Ucapan & tanda kasih" data-clock="Isya · 19.02" aria-labelledby="isya-title">
+      <header class="w-head rv"><h2 id="isya-title">Isya</h2><span>Malam · 19.02</span></header>
+      <p class="kicker rv" id="wish-count">Doa dari kalian</p>
+      <div class="starfield" id="starfield">
+        <div class="bubble" id="bubble" hidden><b id="bubble-name"></b><span id="bubble-text"></span></div>
+        <p class="star-empty" id="star-empty" hidden>Langit masih sepi. Jadilah yang pertama mengirim doa lewat konfirmasi kehadiran di waktu Magrib.</p>
+      </div>
+      <p class="hint rv" id="star-hint">Ketuk bintang untuk membaca doa</p>
+      <ol class="wishes" id="wishes"></ol>
+      <div class="row center"><button class="btn ghost small" id="wish-more" type="button" hidden></button><button class="btn ghost small" id="wish-retry" type="button" hidden>Muat ulang ucapan</button></div>
+
+      <div class="gift" id="gift">
+        <p class="kicker rv">Tanda kasih</p>
+        <p class="lead rv">Doa restu Anda adalah hadiah terbaik bagi kami. Bila ingin memberi tanda kasih, dapat melalui:</p>
+        <div class="gift-list" id="gift-list"></div>
+      </div>
+    </section>
+
+    <!-- MALAM · penutup -->
+    <section class="waktu night w-malam" id="malam" data-waktu="malam" data-label="Malam · Penutup" data-clock="Sepertiga malam · 03.10" aria-labelledby="malam-title">
+      <span class="moon rv" aria-hidden="true"></span>
+      <p class="kicker rv">Sepertiga malam</p>
+      <h2 class="sr-only" id="malam-title">Penutup</h2>
+      <p class="doa-ar rv" lang="ar" dir="rtl">بَارَكَ اللهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</p>
+      <p class="doa-tr rv">“Semoga Allah memberkahimu dan menetapkan berkah atasmu, serta mengumpulkan kalian berdua dalam kebaikan.” <small>HR. Abu Dawud</small></p>
+      <p class="lead rv">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu. Atas kehadiran dan doanya, kami ucapkan terima kasih.</p>
+      <p class="salam rv">Wassalamu'alaikum Warahmatullahi Wabarakatuh</p>
+      <p class="end-names rv" id="end-names"></p>
+      <p class="end-sub rv">beserta keluarga besar</p>
+      <button class="btn ghost rv" id="to-top" type="button">Kembali ke Subuh ↑</button>
+      <a class="made-by rv" id="made-by" href="studio.html">Undangan ini dibuat oleh <b>Nirka Studio</b> <span aria-hidden="true">→</span></a>
+    </section>
+  </main>
+
+  <!-- Navigasi mobile: kapsul busur -->
+  <div class="dock" id="dock" hidden>
+    <button class="pill" id="pill" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="sheet">
+      <svg class="pill-arc" viewBox="0 0 40 22" aria-hidden="true"><path d="M3 19 A17 15 0 0 1 37 19" fill="none"/><line x1="0" y1="19" x2="40" y2="19"/><circle id="pill-sun" cx="20" cy="4" r="3.6"/></svg>
+      <span id="pill-label">Subuh · Pembuka</span>
+    </button>
+    <button class="pill-music" id="music-button" type="button" aria-pressed="false" aria-label="Putar musik" hidden>♪</button>
+  </div>
+
+  <dialog class="sheet" id="sheet" aria-labelledby="sheet-title">
+    <div class="sheet-in">
+      <div class="sheet-head"><p class="kicker" id="sheet-title">Lompat ke waktu</p><button class="link-btn" id="sheet-close" type="button">Tutup ✕</button></div>
+      <svg class="arc-svg" id="sheet-arc" viewBox="0 0 300 118" aria-hidden="true"></svg>
+      <ol class="time-list" id="sheet-list"></ol>
+    </div>
+  </dialog>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Foto galeri">
+    <img id="lb-img" alt="">
+    <div class="lb-bar"><button class="link-btn" id="lb-prev" type="button">← Sebelumnya</button><span id="lb-count"></span><button class="link-btn" id="lb-next" type="button">Berikutnya →</button></div>
+    <button class="btn small lb-close" id="lb-close" type="button">Tutup</button>
+  </dialog>
+
+  <p class="demo-note" id="demo-note" hidden></p>
+
+  <script type="module" src="teduh.mjs?v=7"></script>
+</body>
+</html>

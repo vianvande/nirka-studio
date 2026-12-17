@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teduh — Wireframe · Nirka Studio</title>
+<style>
+  :root { --ink: #222; --mid: #777; --soft: #bbb; --bg: #f6f6f4; --hi: #5e7a6c; --mono: ui-monospace, "Cascadia Mono", Consolas, monospace; --sans: system-ui, "Segoe UI", Arial, sans-serif; --serif: Georgia, "Times New Roman", serif; }
+  * { box-sizing: border-box; }
+  html, body { overflow-x: hidden; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 var(--sans); }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 48px 28px 96px; }
+  .eyebrow { font: 600 11px/1 var(--mono); letter-spacing: .16em; color: var(--mid); text-transform: uppercase; }
+  h1 { font-size: 40px; margin: 10px 0 8px; letter-spacing: -.02em; }
+  .lede { max-width: 760px; color: #555; margin: 0; }
+  .legend { display: flex; flex-wrap: wrap; gap: 18px; margin: 22px 0 0; font-size: 13px; color: #555; }
+  .legend span { display: inline-flex; align-items: center; gap: 8px; }
+  .k { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--hi); color: #fff; font: 700 11px/1 var(--mono); flex: none; }
+  .k.m { position: absolute; box-shadow: 0 0 0 3px #fff; z-index: 9; }
+  .k.sq { border-radius: 4px; background: #fff; border: 1.5px dashed var(--mid); color: var(--mid); }
+
+  /* Ringkasan alur: satu langit */
+  .sky { margin: 30px 0 6px; border-radius: 14px; overflow: hidden; display: grid; grid-template-columns: repeat(7, 1fr); border: 1.5px solid var(--ink); }
+  .sky a { padding: 12px 10px 14px; text-decoration: none; color: inherit; font: 600 12px/1.35 var(--mono); min-height: 86px; display: flex; flex-direction: column; justify-content: space-between; }
+  .sky a small { font: 400 11px/1.35 var(--sans); opacity: .8; }
+  .sky .s1 { background: #3b4260; color: #eee; } .sky .s2 { background: #e3e6e0; } .sky .s3 { background: #f3efe5; } .sky .s4 { background: #e6d6bc; }
+  .sky .s5 { background: #a8735f; color: #f3ede2; } .sky .s6 { background: #232a42; color: #eee; } .sky .s7 { background: #121729; color: #eee; }
+  .skynote { font-size: 13px; color: #555; margin: 8px 0 0; }
+
+  section.frame { display: grid; grid-template-columns: 340px 1fr; gap: 36px; padding: 44px 0; border-top: 1px solid #ddd; align-items: start; }
+  .phone { width: 340px; max-width: 100%; background: #fff; border: 2px solid var(--ink); border-radius: 30px; padding: 22px 18px 26px; position: relative; box-shadow: 6px 6px 0 #ddd; }
+  .phone::before { content: ""; display: block; width: 84px; height: 6px; border-radius: 6px; background: var(--ink); margin: -8px auto 16px; opacity: .85; }
+  /* warna latar phone = waktu (hanya penanda, bukan warna final) */
+  .t-subuh { background: linear-gradient(180deg, #3b4260, #6f6880 70%, #d7b2aa); color: #f2f2f2; }
+  .t-duha { background: #eef0eb; } .t-zuhur { background: #faf7f0; } .t-asar { background: #efe3cf; }
+  .t-magrib { background: linear-gradient(180deg, #8a6577, #c99077 27%, #3a3550 27.2%, #2a2f48); color: #f3ede2; }
+  .t-isya { background: #232a42; color: #eee; } .t-malam { background: #121729; color: #eee; }
+  .t-subuh .ph, .t-isya .ph, .t-malam .ph, .t-magrib .ph { border-color: #999; color: #bbb; background: repeating-linear-gradient(45deg, transparent 0 8px, rgba(255,255,255,.05) 8px 16px); }
+  .t-subuh .bar, .t-isya .bar, .t-malam .bar, .t-magrib .bar { background: rgba(255,255,255,.25); }
+  .t-subuh .lbl, .t-isya .lbl, .t-malam .lbl, .t-magrib .lbl { color: #c9c9c9; }
+  .t-subuh .btn, .t-isya .btn, .t-malam .btn, .t-magrib .btn { background: #f2f2f2; color: #222; border-color: #f2f2f2; }
+  .t-subuh .btn.ghost, .t-isya .btn.ghost, .t-malam .btn.ghost, .t-magrib .btn.ghost { background: transparent; color: #f2f2f2; }
+  .t-isya .card, .t-malam .card, .t-magrib .card { border-color: rgba(255,255,255,.4); }
+
+  .num { font: 700 12px/1 var(--mono); color: var(--hi); letter-spacing: .14em; }
+  h2 { margin: 6px 0 10px; font-size: 26px; letter-spacing: -.01em; }
+  .meta { font: 12px/1.6 var(--mono); color: var(--mid); margin-bottom: 16px; }
+  .notes { list-style: none; margin: 0; padding: 0; }
+  .notes li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; padding: 9px 0; border-bottom: 1px dashed #d6d6d6; }
+  .notes b { font-weight: 650; }
+  code { font: 12.5px var(--mono); background: #ebebe7; padding: 1px 5px; border-radius: 4px; }
+  .edge { margin-top: 18px; background: #fff; border: 1.5px dashed var(--soft); border-radius: 12px; padding: 14px 16px; font-size: 14px; }
+  .edge h3 { margin: 0 0 6px; font: 700 11px/1 var(--mono); letter-spacing: .14em; color: var(--mid); text-transform: uppercase; }
+  .edge ul { margin: 0; padding-left: 18px; }
+
+  /* Low-fi primitives */
+  .ph { border: 1.5px dashed var(--mid); border-radius: 8px; display: grid; place-items: center; text-align: center; font: 600 11px/1.3 var(--mono); color: var(--mid); background: repeating-linear-gradient(45deg, transparent 0 8px, rgba(0,0,0,.03) 8px 16px); }
+  .arch { border-radius: 999px 999px 8px 8px; }
+  .bar { height: 8px; background: #ddd; border-radius: 4px; margin: 7px 0; }
+  .w90 { width: 90%; } .w75 { width: 75%; } .w60 { width: 60%; } .w40 { width: 40%; } .center { margin-left: auto; margin-right: auto; }
+  .lbl { font: 600 10px/1.2 var(--mono); letter-spacing: .14em; color: var(--mid); text-transform: uppercase; }
+  .ttl { font: 400 24px/1.1 var(--serif); }
+  .ttl-lg { font: 400 40px/1 var(--serif); }
+  .it { font: italic 15px/1.35 var(--serif); }
+  .ar { font: 22px/1.7 var(--serif); direction: rtl; text-align: center; letter-spacing: .02em; }
+  .btn { display: block; text-align: center; border: 2px solid var(--ink); background: var(--ink); color: #fff; border-radius: 999px; font: 700 13px/1 var(--sans); padding: 14px; margin-top: 12px; }
+  .btn.ghost { background: transparent; color: inherit; }
+  .btn.sm { padding: 9px 12px; font-size: 12px; margin-top: 0; }
+  .row { display: flex; gap: 10px; align-items: center; }
+  .between { justify-content: space-between; }
+  .tc { text-align: center; }
+  .card { border: 1.5px solid var(--ink); border-radius: 14px; padding: 12px; }
+  .hz { border: 0; border-top: 1.5px solid currentColor; opacity: .45; margin: 14px 0; }
+  .head { display: flex; align-items: baseline; gap: 8px; }
+  .head .ttl { font-size: 26px; }
+  .head .lbl { margin-left: auto; }
+  .sunmark { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid currentColor; display: inline-block; }
+  .pill { position: absolute; left: 50%; bottom: -16px; transform: translateX(-50%); background: #2b3448; color: #eee; border-radius: 999px; padding: 8px 14px 8px 10px; font: 600 11px/1 var(--mono); white-space: nowrap; display: flex; gap: 8px; align-items: center; z-index: 5; border: 2px solid #fff; }
+  .pill i { width: 26px; height: 13px; border: 1.5px solid #aaa; border-bottom: 0; border-radius: 26px 26px 0 0; position: relative; }
+  .pill i::after { content: ""; position: absolute; width: 7px; height: 7px; border-radius: 50%; background: #fff; top: -4px; left: 9px; }
+  .field { border: 1.5px solid currentColor; border-radius: 10px; padding: 10px 12px; font-size: 12px; opacity: .8; margin-top: 8px; }
+  .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+  .seg span { border: 1.5px solid currentColor; border-radius: 999px; padding: 8px; text-align: center; font-size: 12px; }
+  .seg span.on { background: currentColor; }
+  .seg span.on b { color: #2a2f48; }
+  .dial { width: 112px; height: 112px; border-radius: 50%; border: 1.5px solid var(--ink); position: relative; flex: none; }
+  .dial::after { content: ""; position: absolute; left: 50%; top: 50%; width: 46px; height: 2px; background: var(--ink); transform-origin: 0 50%; transform: rotate(205deg); }
+  .star { width: 7px; height: 7px; border-radius: 50%; background: #fff; position: absolute; box-shadow: 0 0 8px 2px rgba(255,255,255,.4); }
+
+  /* Busur navigasi */
+  .sheet { border: 2px solid var(--ink); border-radius: 22px 22px 0 0; padding: 16px; background: #fff; }
+  .arcbox svg { width: 100%; display: block; }
+  .tl { display: grid; gap: 4px; font-size: 13px; margin-top: 10px; }
+  .tl div { display: flex; gap: 8px; align-items: center; padding: 6px 8px; border-radius: 8px; }
+  .tl div.on { background: #eef2ef; font-weight: 650; }
+  .tl i { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--ink); }
+  .tl .on i { background: var(--hi); border-color: var(--hi); }
+
+  /* Desktop */
+  .desk { display: grid; grid-template-columns: 1fr 430px; border: 2px solid var(--ink); border-radius: 18px; overflow: hidden; background: #fff; min-height: 520px; box-shadow: 6px 6px 0 #ddd; }
+  .desk .panel { grid-column: 1 / 2; padding: 26px; border-right: 1.5px dashed var(--soft); background: #faf7f0; display: flex; flex-direction: column; gap: 16px; }
+  .desk .col { padding: 22px; background: #eef0eb; }
+  .desk .air { background: repeating-linear-gradient(-45deg, transparent 0 10px, rgba(0,0,0,.03) 10px 20px); display: grid; place-items: center; font: 600 11px/1.4 var(--mono); color: var(--mid); text-align: center; padding: 20px; }
+
+  .rules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 18px; }
+  .rules div { background: #fff; border: 1.5px solid #ddd; border-radius: 12px; padding: 14px 16px; font-size: 14px; }
+  .rules b { display: block; margin-bottom: 4px; }
+
+  @media (max-width: 900px) {
+    section.frame { grid-template-columns: 1fr; }
+    .phone { margin: 0 auto; }
+    .sky { grid-template-columns: repeat(4, 1fr); }
+    .desk { grid-template-columns: 1fr; } .desk .air { display: none; }
+    .desk .panel { border-right: 0; border-bottom: 1.5px dashed var(--soft); }
+    .rules { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 420px) {
+    .wrap { padding: 32px 16px 80px; }
+    h1 { font-size: 32px; }
+    .phone { padding: 22px 14px 26px; }
+    .sky { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="eyebrow">Nirka Studio · N° 08 · Wireframe v1 · 17 Desember 2026</div>
+  <h1>Teduh — wireframe</h1>
+  <p class="lede">Satu langit yang menyambung dari Subuh sampai sepertiga malam. Tamu hanya menggulir ke bawah; tidak ada perpindahan halaman dan tidak ada geser horizontal. Warna latar di setiap ponsel di bawah hanya penanda waktu, bukan warna final (lihat moodboard). Mobile 375px adalah acuan utama; desktop di bagian akhir.</p>
+  <div class="legend">
+    <span><span class="k">1</span> Anotasi di layar</span>
+    <span><span class="k sq">*</span> Bagian opsional, hilang bila datanya kosong</span>
+    <span><span class="sunmark"></span> Posisi matahari/bulan di busur</span>
+  </div>
+
+  <div class="sky">
+    <a href="#subuh" class="s1">Subuh<small>Pembuka</small></a>
+    <a href="#duha" class="s2">Duha<small>Salam · ayat · mempelai</small></a>
+    <a href="#zuhur" class="s3">Zuhur<small>Akad · resepsi</small></a>
+    <a href="#asar" class="s4">Asar<small>Kisah* · galeri*</small></a>
+    <a href="#magrib" class="s5">Magrib<small>Hitung mundur · RSVP</small></a>
+    <a href="#isya" class="s6">Isya<small>Ucapan · hadiah*</small></a>
+    <a href="#malam" class="s7">Malam<small>Penutup · Nirka</small></a>
+  </div>
+  <p class="skynote">Langit diinterpolasi di antara titik tengah setiap waktu, jadi warnanya berubah pelan selama digulir. Peralihan terang ↔ gelap (Subuh→Duha dan Asar→Magrib) dibuat singkat agar teks tidak pernah berada di warna tengah yang kontrasnya lemah.</p>
+
+  <!-- 00 Subuh -->
+  <section class="frame" id="subuh">
+    <div class="phone t-subuh" style="min-height:640px">
+      <div class="lbl tc">Subuh · 04.38</div>
+      <div class="ar" style="margin-top:28px">بسم الله الرحمن الرحيم</div>
+      <div class="lbl tc" style="margin-top:22px">Walimatul 'Ursy</div>
+      <div class="ttl-lg tc" style="margin-top:12px">Nadia</div>
+      <div class="it tc" style="margin:4px 0">&amp;</div>
+      <div class="ttl-lg tc">Raka</div>
+      <div class="tc" style="margin-top:14px;font-size:13px">Sabtu · 15 Mei 2027</div>
+      <div style="position:relative;height:96px;margin-top:22px">
+        <div style="position:absolute;left:50%;top:34px;width:58px;height:58px;margin-left:-29px;border-radius:50%;border:1.5px solid #eee"></div>
+        <div style="position:absolute;left:0;right:0;top:66px;border-top:1.5px solid #eee"></div>
+        <div style="position:absolute;left:0;right:0;top:67px;bottom:0;background:#6f6880"></div>
+      </div>
+      <div class="card tc" style="margin-top:4px;border-color:rgba(255,255,255,.4)">
+        <div class="lbl">Kepada Yth.</div>
+        <div class="ttl" style="font-size:20px;margin-top:6px">Bapak Andi &amp; Keluarga</div>
+      </div>
+      <span class="btn">Buka undangan</span>
+      <div class="tc lbl" style="margin-top:10px">Lewati animasi</div>
+      <span class="k m" style="left:6px;top:66px">1</span>
+      <span class="k m" style="right:10px;top:168px">2</span>
+      <span class="k m" style="right:10px;top:350px">3</span>
+      <span class="k m" style="left:6px;top:470px">4</span>
+      <span class="k m" style="right:10px;top:556px">5</span>
+    </div>
+    <div>
+      <div class="num">00 · SUBUH</div><h2>Fajar pembuka</h2>
+      <div class="meta">Data: pria, wanita, akadTgl/resepsiTgl, to · Satu-satunya bagian setinggi layar · gulir terkunci sampai dibuka</div>
+      <ol class="notes">
+        <li><span class="k">1</span><span><b>Basmalah</b> (Amiri, besar) tergambar dari kanan ke kiri, 1,6 detik. Di atasnya label waktu kecil "Subuh · 04.38" (jam tetap, hiasan).</span></li>
+        <li><span class="k">2</span><span><b>Nama panggilan</b> (kata pertama <code>wanita</code> lalu <code>pria</code>) di Instrument Serif besar, bertumpuk dengan "&amp;" italik. Nama muncul huruf demi huruf setelah matahari naik. Urutan wanita–pria mengikuti kebiasaan undangan; bisa ditukar oleh admin nanti bila diminta.</span></li>
+        <li><span class="k">3</span><span><b>Cakrawala</b>: garis tipis yang menyala, matahari setengah tenggelam di bawahnya. Saat dibuka, matahari naik dan langit mulai terang (masuk Duha).</span></li>
+        <li><span class="k">4</span><span><b>Nama tamu</b> dari <code>?to=</code>. Tanpa parameter → kartu disembunyikan, diganti "Bapak/Ibu/Saudara/i".</span></li>
+        <li><span class="k">5</span><span><b>Buka undangan</b> (≥52px): matahari naik, gulir terbuka, musik mulai bila ada, kapsul busur muncul di bawah. "Lewati animasi" langsung ke Duha.</span></li>
+      </ol>
+      <div class="edge"><h3>Kasus tepi</h3><ul><li>Nama panjang (&gt;12 huruf) mengecil bertahap; tidak pernah memotong.</li><li>Tanggal akad dan resepsi beda hari → tampil tanggal akad.</li><li>Reduced motion: basmalah dan nama langsung tampil, matahari sudah di cakrawala.</li><li>Layar pendek (&lt;640px tinggi): kartu tamu dirapatkan, tombol tetap terlihat tanpa gulir.</li></ul></div>
+    </div>
+  </section>
+
+  <!-- 01 Duha -->
+  <section class="frame" id="duha">
+    <div class="phone t-duha" style="min-height:560px">
+      <div class="head"><span class="ttl">Duha</span><span class="lbl">Pagi · 07.15</span></div>
+      <hr class="hz">
+      <div class="lbl">Assalamu'alaikum Wr. Wb.</div>
+      <div class="bar w90"></div><div class="bar w75"></div><div class="bar w90"></div>
+      <div class="ar" style="margin-top:18px;font-size:19px">ومن آياته أن خلق لكم</div>
+      <div class="ar" style="font-size:19px">من أنفسكم أزواجا</div>
+      <div class="ar" style="font-size:19px">لتسكنوا إليها</div>
+      <div class="it tc" style="margin-top:8px">"…agar kamu merasa tenteram kepadanya, dan dijadikan-Nya di antaramu rasa kasih dan sayang."</div>
+      <div class="lbl tc" style="margin-top:8px">QS. Ar-Rum : 21</div>
+      <div class="card" style="margin-top:18px;background:#fff">
+        <div class="it">"Dari semua perjalanan, pulang kepadamu yang paling kami syukuri."</div>
+        <div class="lbl" style="margin-top:6px">— Nadia &amp; Raka</div>
+      </div>
+      <div class="pill"><i></i>Duha · Salam</div>
+      <span class="k m" style="left:6px;top:46px">1</span>
+      <span class="k m" style="right:10px;top:92px">2</span>
+      <span class="k m" style="right:10px;top:196px">3</span>
+      <span class="k m" style="right:10px;top:430px">4</span>
+      <span class="k m" style="left:6px;top:540px">5</span>
+    </div>
+    <div>
+      <div class="num">01 · DUHA</div><h2>Salam dan ayat</h2>
+      <div class="meta">Data: quote, quoteRef · Salam dan ayat teks tetap</div>
+      <ol class="notes">
+        <li><span class="k">1</span><span><b>Pembuka waktu</b>: nama waktu besar di kiri, jam kecil di kanan, lalu garis cakrawala. Ini pengganti judul bagian; isinya selalu nama waktu, bukan "Mempelai"/"Acara". Garis cakrawala menyala sekali saat masuk layar.</span></li>
+        <li><span class="k">2</span><span><b>Salam pembuka</b> + paragraf "Dengan memohon rahmat dan rida Allah Swt…" (teks tetap).</span></li>
+        <li><span class="k">3</span><span><b>Ar-Rum 21</b> tanpa bingkai: tiga baris Arab muncul bergantian (jeda 0,6 detik), terjemahan menyusul. Banyak ruang di kiri-kanan tapi rapat ke atas-bawah agar tidak ada ruang kosong besar.</span></li>
+        <li><span class="k">4</span><span><b>Kutipan pasangan</b> (<code>quote</code>/<code>quoteRef</code>) di kartu tipis. Kosong → kartu disembunyikan.</span></li>
+        <li><span class="k">5</span><span><b>Kapsul busur</b> muncul setelah undangan dibuka, melayang 16px dari bawah. Label berganti saat waktu berganti (fade 400ms). Detail di bagian Navigasi.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 02 Duha mempelai -->
+  <section class="frame">
+    <div class="phone t-duha" style="min-height:620px">
+      <div class="lbl">Dua insan</div>
+      <div class="ph arch" style="width:78%;height:250px;margin:12px auto 0">JENDELA LENGKUNG<br>wanitaPhoto<br>+ berkas cahaya</div>
+      <div class="ttl tc" style="margin-top:12px">Nadia Kirana</div>
+      <div class="tc" style="font-size:12px;color:#666">Putri dari Bapak Arif Wicaksono &amp; Ibu Kirana Dewi</div>
+      <div class="it tc" style="margin:12px 0">dengan</div>
+      <div class="row" style="align-items:flex-end">
+        <div class="ph arch" style="width:42%;height:150px;flex:none">priaPhoto</div>
+        <div>
+          <div class="ttl" style="font-size:22px">Raka Mahendra</div>
+          <div style="font-size:12px;color:#666">Putra dari Bapak Surya Mahendra &amp; Ibu Lestari</div>
+        </div>
+      </div>
+      <span class="k m" style="left:6px;top:96px">1</span>
+      <span class="k m" style="right:10px;top:330px">2</span>
+      <span class="k m" style="left:6px;top:470px">3</span>
+    </div>
+    <div>
+      <div class="num">02 · DUHA</div><h2>Mempelai dalam jendela</h2>
+      <div class="meta">Data: wanita, pria, wanitaFather/Mother, priaFather/Mother, wanitaPhoto, priaPhoto</div>
+      <ol class="notes">
+        <li><span class="k">1</span><span><b>Jendela lengkung besar</b> (78% lebar kolom, rasio ±3:4) untuk mempelai pertama. Berkas cahaya diagonal melintas pelan saat masuk layar; pantulan cahaya lengkung di "lantai" bawah jendela.</span></li>
+        <li><span class="k">2</span><span><b>Nama lengkap + orang tua</b> rata tengah. Ayah/ibu kosong → baris yang ada saja.</span></li>
+        <li><span class="k">3</span><span><b>Mempelai kedua asimetris</b>: jendela lebih kecil (42%) di kiri, nama di kanan. Sengaja tidak simetris agar tidak terasa seperti dua kartu profil yang sama (pola template lain).</span></li>
+      </ol>
+      <div class="edge"><h3>Kasus tepi</h3><ul><li>Tanpa foto → jendela berisi langit pagi + inisial besar Instrument Serif; ukuran jendela tetap agar ritme halaman tidak runtuh.</li><li>Hanya satu foto → keduanya memakai versi inisial agar seimbang.</li></ul></div>
+    </div>
+  </section>
+
+  <!-- 03 Zuhur -->
+  <section class="frame" id="zuhur">
+    <div class="phone t-zuhur" style="min-height:640px">
+      <div class="head"><span class="ttl">Zuhur</span><span class="lbl">Siang · 12.02</span></div>
+      <hr class="hz">
+      <div class="lbl">Sabtu</div>
+      <div class="row" style="align-items:baseline;gap:8px"><span class="ttl-lg" style="font-size:58px">15</span><span class="ttl">Mei 2027</span></div>
+      <div class="card" style="margin-top:14px;background:#fff;box-shadow:0 8px 0 -2px #e8e2d4">
+        <div class="row between"><span class="ttl" style="font-size:22px">Akad nikah</span><span class="lbl">08.00–10.00</span></div>
+        <div style="font-size:13px;margin-top:4px">Masjid Agung Al-Furqon, Bandung</div>
+        <div class="row" style="margin-top:10px"><span class="btn ghost sm">Buka peta</span></div>
+      </div>
+      <div class="card" style="margin-top:12px;background:#fff;box-shadow:0 8px 0 -2px #e8e2d4">
+        <div class="row between"><span class="ttl" style="font-size:22px">Resepsi</span><span class="lbl">11.00–14.00</span></div>
+        <div style="font-size:13px;margin-top:4px">Taman Langit Pinus, Lembang</div>
+        <div class="row" style="margin-top:10px"><span class="btn ghost sm">Buka peta</span></div>
+      </div>
+      <span class="btn">Simpan ke kalender</span>
+      <div class="lbl tc" style="margin-top:12px">Dress code tidak ditampilkan (bukan bagian kontrak data)</div>
+      <span class="k m" style="left:6px;top:96px">1</span>
+      <span class="k m" style="right:10px;top:200px">2</span>
+      <span class="k m" style="left:6px;top:300px">3</span>
+      <span class="k m" style="right:10px;top:520px">4</span>
+    </div>
+    <div>
+      <div class="num">03 · ZUHUR</div><h2>Acara di siang paling terang</h2>
+      <div class="meta">Data: akadTgl, akadJam, akadLokasi, resepsiTgl, resepsiJam, resepsiLokasi · eventTimestamp untuk kalender</div>
+      <ol class="notes">
+        <li><span class="k">1</span><span><b>Tanggal besar</b>: hari kecil di atas, angka tanggal besar + bulan tahun. Muncul dari bawah garis cakrawala.</span></li>
+        <li><span class="k">2</span><span><b>Kartu acara</b> putih bersih dengan <b>bayangan pendek tepat di bawahnya</b> (matahari di atas kepala). Bayangan ini satu-satunya "dekorasi" Zuhur. Jam di kanan atas kartu.</span></li>
+        <li><span class="k">3</span><span><b>Buka peta</b> per acara → Google Maps pencarian lokasi (tab baru).</span></li>
+        <li><span class="k">4</span><span><b>Simpan ke kalender</b> → file .ics (akad sebagai acara utama, resepsi sebagai acara kedua bila beda waktu).</span></li>
+      </ol>
+      <div class="edge"><h3>Kasus tepi</h3><ul><li>Akad dan resepsi beda tanggal → tanggal besar diganti dua baris tanggal kecil di dalam masing-masing kartu.</li><li>Tanpa resepsi → hanya kartu akad (kartu lebih tinggi, lokasi diberi dua baris).</li><li>Lokasi sangat panjang → turun baris, kartu memanjang; tombol tetap di bawah.</li></ul></div>
+    </div>
+  </section>
+
+  <!-- 04 Asar kisah -->
+  <section class="frame" id="asar">
+    <div class="phone t-asar" style="min-height:620px">
+      <div class="head"><span class="ttl">Asar</span><span class="lbl">Sore · 15.20</span></div>
+      <hr class="hz">
+      <div class="lbl">Bayangan yang memanjang</div>
+      <div class="row" style="margin-top:14px;align-items:flex-start;gap:14px">
+        <div class="dial"></div>
+        <div style="padding-top:8px">
+          <div class="lbl">Babak 2 dari 4</div>
+          <div class="ttl" style="font-size:20px;margin-top:4px">Jakarta · 2021</div>
+          <div class="bar w90"></div><div class="bar w75"></div><div class="bar w90"></div>
+        </div>
+      </div>
+      <div style="margin-top:16px;border-left:1.5px solid #222;padding-left:12px;opacity:.45">
+        <div class="lbl">Babak 1 · Yogyakarta · 2019</div>
+        <div class="bar w75"></div>
+      </div>
+      <div style="margin-top:10px;border-left:1.5px solid #222;padding-left:12px">
+        <div class="lbl" style="color:#222">Babak 2 · Jakarta · 2021</div>
+        <div class="ph" style="height:120px;margin-top:6px;border-radius:999px 999px 8px 8px">foto babak (opsional)</div>
+      </div>
+      <div style="margin-top:10px;border-left:1.5px dashed #999;padding-left:12px;opacity:.45">
+        <div class="lbl">Babak 3 · Labuan Bajo · 2024</div>
+      </div>
+      <div style="margin-top:10px;border-left:1.5px dashed #999;padding-left:12px;opacity:.45">
+        <div class="lbl">Babak 4 · Bandung · 2027</div>
+      </div>
+      <span class="k m" style="left:6px;top:130px">1</span>
+      <span class="k m" style="right:10px;top:140px">2</span>
+      <span class="k m" style="left:6px;top:300px">3</span>
+    </div>
+    <div>
+      <div class="num">04 · ASAR *</div><h2>Kisah di jam istiwa'</h2>
+      <div class="meta">Data: stories[] (title, desc, image opsional) · Seluruh bagian hilang bila kosong</div>
+      <ol class="notes">
+        <li><span class="k">1</span><span><b>Jam istiwa'</b> menempel (sticky) di atas selama tamu membaca kisah. Bayangan tongkat berputar ke posisi babak aktif (700ms). Jumlah posisi = jumlah babak, tersebar dari arah pagi ke sore.</span></li>
+        <li><span class="k">2</span><span><b>Ringkasan babak aktif</b> di samping jam: "Babak 2 dari 4", judul (<code>title</code>), kalimat pertama.</span></li>
+        <li><span class="k">3</span><span><b>Daftar babak</b> di bawah, garis vertikal tipis di kiri (bukan kartu). Babak aktif tegas + foto lengkung bila ada; yang lain redup. Teks lengkap (<code>desc</code>) tampil di babak aktif.</span></li>
+      </ol>
+      <div class="edge"><h3>Kasus tepi</h3><ul><li>1 babak → jam istiwa' tetap tampil, bayangan diam di tengah.</li><li>&gt;6 babak → posisi bayangan dirapatkan; daftar tetap bisa digulir biasa.</li><li>Reduced motion: bayangan berpindah tanpa putaran.</li></ul></div>
+    </div>
+  </section>
+
+  <!-- 05 Asar galeri -->
+  <section class="frame">
+    <div class="phone t-asar" style="min-height:540px">
+      <div class="lbl">Potret sore</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px">
+        <div class="ph arch" style="height:190px">1</div>
+        <div class="ph arch" style="height:150px;margin-top:40px">2</div>
+        <div class="ph" style="height:120px;grid-column:1/3">3 · lebar (landscape)</div>
+        <div class="ph arch" style="height:150px">4</div>
+        <div class="ph arch" style="height:190px;margin-top:-40px">5</div>
+      </div>
+      <div class="tc lbl" style="margin-top:12px">Ketuk foto untuk memperbesar</div>
+      <span class="k m" style="left:6px;top:96px">1</span>
+      <span class="k m" style="right:10px;top:330px">2</span>
+      <span class="k m" style="right:10px;top:494px">3</span>
+    </div>
+    <div>
+      <div class="num">05 · ASAR *</div><h2>Galeri jendela</h2>
+      <div class="meta">Data: gallery[] · ?demo=photos · Hilang bila kosong</div>
+      <ol class="notes">
+        <li><span class="k">1</span><span><b>Dua kolom berselang</b>: jendela lengkung tinggi/pendek bergantian, kolom kanan turun 40px, seperti deretan jendela masjid yang terkena cahaya sore.</span></li>
+        <li><span class="k">2</span><span><b>Setiap foto ke-3</b> melebar satu baris penuh (sudut lurus) agar ritme tidak monoton.</span></li>
+        <li><span class="k">3</span><span><b>Lightbox</b> sederhana: latar gelap, foto utuh, tombol "Tutup" + panah; di layar sentuh bisa digeser kiri-kanan <i>di dalam lightbox saja</i>.</span></li>
+      </ol>
+      <div class="edge"><h3>Kasus tepi</h3><ul><li>1 foto → satu jendela besar 78% lebar. 2 foto → berdampingan tanpa selang.</li><li>Foto masuk dengan berkas cahaya tipis, berurutan 120ms.</li></ul></div>
+    </div>
+  </section>
+
+  <!-- 06 Magrib -->
+  <section class="frame" id="magrib">
+    <div class="phone t-magrib" style="min-height:700px">
+      <div class="head"><span class="ttl">Magrib</span><span class="lbl">Senja · 17.48</span></div>
+      <div style="position:relative;height:200px;margin-top:6px">
+        <div style="position:absolute;left:50%;top:70px;width:70px;height:70px;margin-left:-35px;border-radius:50%;border:1.5px solid #f3ede2"></div>
+        <div style="position:absolute;left:-18px;right:-18px;top:120px;bottom:0;background:#3a3550"></div>
+        <div style="position:absolute;left:0;right:0;top:120px;border-top:1.5px solid #f3ede2"></div>
+        <div class="row" style="position:absolute;left:0;right:0;top:136px;justify-content:center;gap:18px;text-align:center">
+          <div><div class="ttl">148</div><div class="lbl">hari</div></div><div><div class="ttl">06</div><div class="lbl">jam</div></div><div><div class="ttl">24</div><div class="lbl">menit</div></div><div><div class="ttl">10</div><div class="lbl">detik</div></div>
+        </div>
+      </div>
+      <div class="it tc" style="margin-top:12px">Menuju hari bahagia, seperti menanti azan Magrib.</div>
+      <hr class="hz">
+      <div class="lbl">Konfirmasi kehadiran</div>
+      <div class="field">Nama · terisi dari ?to=</div>
+      <div class="seg"><span class="on"><b>Insyaallah hadir</b></span><span>Belum bisa hadir</span></div>
+      <div class="row" style="margin-top:8px;justify-content:space-between;font-size:12px"><span>Jumlah tamu</span><span class="row" style="gap:6px"><span class="btn ghost sm">−</span>1<span class="btn ghost sm">+</span></span></div>
+      <span class="btn">Kirim konfirmasi</span>
+      <span class="k m" style="left:6px;top:98px">1</span>
+      <span class="k m" style="right:10px;top:190px">2</span>
+      <span class="k m" style="left:6px;top:420px">3</span>
+      <span class="k m" style="right:10px;top:640px">4</span>
+    </div>
+    <div>
+      <div class="num">06 · MAGRIB</div><h2>Hitung mundur dan RSVP</h2>
+      <div class="meta">Data: eventTimestamp(akadTgl, akadJam) · RSVP → Supabase (request) · tanpa rsvpDeadline</div>
+      <ol class="notes">
+        <li><span class="k">1</span><span><b>Matahari terbenam</b>: posisi matahari terikat pada gulir di bagian ini, turun dari atas ke garis horizon. Langit ikut berubah dari jingga ke ungu.</span></li>
+        <li><span class="k">2</span><span><b>Angka hitung mundur di bawah horizon</b> (di "air" gelap), jadi tidak tertutup matahari. Instrument Serif besar. Lewat tanggal → "Alhamdulillah, hari bahagia telah tiba." / "telah berlalu".</span></li>
+        <li><span class="k">3</span><span><b>Form RSVP</b> langsung di bawah, tanpa pemisah kartu besar: nama (terisi dari <code>?to=</code>), pilihan "Insyaallah hadir" / "Belum bisa hadir", jumlah tamu (1–5, hilang bila tidak hadir).</span></li>
+        <li><span class="k">4</span><span><b>Kirim konfirmasi</b>: tombol berubah "Mengirim…" lalu pesan "Jazakumullah khairan, konfirmasimu tercatat." Gagal → pesan jelas + tombol "Coba kirim lagi".</span></li>
+      </ol>
+      <div class="edge"><h3>Kasus tepi</h3><ul><li>Pratinjau admin / demo: kirim disimulasikan, tidak menulis ke Supabase (sama seperti Rilisan).</li><li>Peralihan Asar → Magrib singkat (±120px gulir) agar teks tidak berada di warna tengah.</li></ul></div>
+    </div>
+  </section>
+
+  <!-- 07 Isya ucapan -->
+  <section class="frame" id="isya">
+    <div class="phone t-isya" style="min-height:700px">
+      <div class="head"><span class="ttl">Isya</span><span class="lbl">Malam · 19.02</span></div>
+      <hr class="hz">
+      <div class="lbl">Doa dari kalian · 12 ucapan</div>
+      <div style="position:relative;height:170px;margin-top:8px">
+        <span class="star" style="left:12%;top:20%"></span><span class="star" style="left:34%;top:8%"></span><span class="star" style="left:58%;top:28%"></span><span class="star" style="left:82%;top:12%;width:11px;height:11px"></span><span class="star" style="left:22%;top:56%"></span><span class="star" style="left:70%;top:62%"></span><span class="star" style="left:46%;top:76%"></span>
+        <div class="card" style="position:absolute;left:30%;right:0;top:38%;font-size:12px;background:#2c3450">
+          <div class="it" style="font-size:14px">Dimas &amp; Ayu</div>
+          Barakallahu lakuma…
+        </div>
+      </div>
+      <div class="card" style="margin-top:12px;font-size:12px"><div class="row between"><b>Tante Rina</b><span class="lbl">Hadir</span></div>Semoga sakinah, mawaddah, wa rahmah…</div>
+      <div class="card" style="margin-top:8px;font-size:12px"><div class="row between"><b>Sekar</b><span class="lbl">Hadir</span></div>Ikut bahagia! Semoga selalu…</div>
+      <div class="lbl tc" style="margin-top:10px">Tampilkan semua ucapan (12)</div>
+      <hr class="hz">
+      <div class="lbl">Kirim doa</div>
+      <div class="field">Nama</div>
+      <div class="field" style="height:64px">Tulis doa dan ucapan…</div>
+      <span class="btn">Kirim ucapan</span>
+      <span class="k m" style="left:6px;top:120px">1</span>
+      <span class="k m" style="right:10px;top:218px">2</span>
+      <span class="k m" style="left:6px;top:330px">3</span>
+      <span class="k m" style="right:10px;top:620px">4</span>
+    </div>
+    <div>
+      <div class="num">07 · ISYA</div><h2>Ucapan menjadi bintang</h2>
+      <div class="meta">Data: ucapan[] (name, attendance, guests, message, created_at) · kirim → Supabase</div>
+      <ol class="notes">
+        <li><span class="k">1</span><span><b>Langit bintang</b> (±170px): satu bintang per ucapan (maks. 40 tampil), posisi acak tetap (dari hash nama). Bintang muncul satu per satu saat masuk Isya. Ucapan terbaru = bintang paling terang.</span></li>
+        <li><span class="k">2</span><span><b>Ketuk bintang</b> → gelembung ucapan muncul di dekatnya. Bintang adalah tombol berlabel ("Baca ucapan Dimas &amp; Ayu").</span></li>
+        <li><span class="k">3</span><span><b>Daftar ucapan</b> tetap ada untuk dibaca dengan mudah: 3 terbaru, lalu "Tampilkan semua ucapan (n)" membuka daftar penuh di tempat.</span></li>
+        <li><span class="k">4</span><span><b>Kirim ucapan</b>: setelah terkirim, bintang baru terbang dari tombol ke langit di atas, lalu ucapan masuk paling atas daftar.</span></li>
+      </ol>
+      <div class="edge"><h3>Kasus tepi</h3><ul><li>Belum ada ucapan → langit dengan satu bulan sabit + "Jadilah yang pertama mengirim doa."</li><li>Ucapan panjang → di gelembung dipotong 3 baris, utuh di daftar.</li></ul></div>
+    </div>
+  </section>
+
+  <!-- 08 Isya hadiah -->
+  <section class="frame">
+    <div class="phone t-isya" style="min-height:540px">
+      <div class="lbl">Tanda kasih</div>
+      <div style="font-size:12px;margin-top:6px;opacity:.8">Doa restu kalian adalah hadiah terbaik. Bila ingin memberi tanda kasih, dapat melalui:</div>
+      <div class="card" style="margin-top:12px">
+        <div class="lbl">Bank Contoh</div>
+        <div class="ttl" style="margin-top:6px">0000 1234 5678</div>
+        <div style="font-size:12px;opacity:.8">a.n. Nadia Kirana</div>
+        <span class="btn" style="padding:11px">Salin nomor rekening</span>
+      </div>
+      <div class="card" style="margin-top:10px">
+        <div class="lbl">Dompet Contoh</div>
+        <div class="ttl" style="margin-top:6px">0812 0000 0000</div>
+        <div style="font-size:12px;opacity:.8">a.n. Raka Mahendra</div>
+        <span class="btn" style="padding:11px">Salin nomor</span>
+      </div>
+      <div class="card" style="margin-top:10px">
+        <div class="lbl">Kirim kado</div>
+        <div style="font-size:12px;margin-top:6px">Jl. Contoh Pinus No. 7, Lembang…</div>
+        <span class="btn ghost" style="padding:11px">Salin alamat</span>
+      </div>
+      <span class="k m" style="right:10px;top:150px">1</span>
+      <span class="k m" style="left:6px;top:250px">2</span>
+      <span class="k m" style="right:10px;top:470px">3</span>
+    </div>
+    <div>
+      <div class="num">08 · ISYA *</div><h2>Tanda kasih</h2>
+      <div class="meta">Data: accountsFor(data) → giftAcc[] / giftBank+giftName, giftAddress · Hilang bila semua kosong</div>
+      <ol class="notes">
+        <li><span class="k">1</span><span><b>Kartu rekening</b>: garis tipis di langit malam, nomor besar Instrument Serif (mudah dibaca/disalin manual).</span></li>
+        <li><span class="k">2</span><span><b>Salin nomor rekening</b> (untuk bank) / <b>Salin nomor</b> (dompet digital). Setelah diketuk: "Nomor tersalin ✓" 2 detik. Yang disalin angka tanpa spasi.</span></li>
+        <li><span class="k">3</span><span><b>Alamat kado</b> dengan tombol "Salin alamat".</span></li>
+      </ol>
+      <div class="edge"><h3>Kasus tepi</h3><ul><li>Clipboard ditolak browser → nomor diseleksi otomatis + pesan "Tekan lama untuk menyalin".</li><li>Lebih dari 3 rekening → kartu tetap bertumpuk, tidak ada slider.</li></ul></div>
+    </div>
+  </section>
+
+  <!-- 09 Malam -->
+  <section class="frame" id="malam">
+    <div class="phone t-malam" style="min-height:560px">
+      <div class="tc" style="margin-top:6px"><span style="display:inline-block;width:34px;height:34px;border-radius:50%;box-shadow:inset -9px -3px 0 0 #eee"></span></div>
+      <div class="lbl tc" style="margin-top:10px">Sepertiga malam</div>
+      <div class="ar" style="margin-top:12px;font-size:18px">بارك الله لكما وبارك عليكما وجمع بينكما في خير</div>
+      <div class="it tc" style="margin-top:6px;font-size:13px">"Semoga Allah memberkahimu dan menetapkan berkah atasmu, serta mengumpulkan kalian dalam kebaikan."</div>
+      <hr class="hz">
+      <div class="bar w90 center"></div><div class="bar w75 center"></div>
+      <div class="lbl tc" style="margin-top:12px">Wassalamu'alaikum Wr. Wb.</div>
+      <div class="ttl tc" style="margin-top:12px">Nadia &amp; Raka</div>
+      <div class="tc" style="font-size:12px;opacity:.75">beserta keluarga besar</div>
+      <span class="btn ghost">Kembali ke Subuh ↑</span>
+      <span class="k m" style="left:6px;top:46px">1</span>
+      <span class="k m" style="right:10px;top:120px">2</span>
+      <span class="k m" style="left:6px;top:330px">3</span>
+      <span class="k m" style="right:10px;top:476px">4</span>
+    </div>
+    <div>
+      <div class="num">09 · MALAM</div><h2>Penutup</h2>
+      <div class="meta">Data: pria, wanita · Doa dan salam teks tetap</div>
+      <ol class="notes">
+        <li><span class="k">1</span><span><b>Bulan sabit</b> naik pelan; bintang dari Isya tetap di latar, makin redup.</span></li>
+        <li><span class="k">2</span><span><b>Doa untuk pengantin</b> (Arab + terjemahan), muncul seperti ayat di Duha agar halaman terasa utuh.</span></li>
+        <li><span class="k">3</span><span><b>Terima kasih + salam penutup + nama.</b></span></li>
+        <li><span class="k">4</span><span><b>Kembali ke Subuh</b>: gulir halus ke atas, langit diputar balik dari malam ke fajar.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 10 Nirka -->
+  <section class="frame">
+    <div class="phone t-malam" style="min-height:440px">
+      <div class="lbl tc" style="margin-top:20px">Undangan ini dibuat oleh</div>
+      <div class="ttl-lg tc" style="margin-top:10px;font-size:34px">Nirka Studio</div>
+      <div class="tc" style="font-size:12px;opacity:.75;margin-top:8px">Desain Teduh · N° 08</div>
+      <div class="bar w75 center" style="margin-top:18px"></div><div class="bar w60 center"></div>
+      <span class="btn">Buat undanganmu</span>
+      <span class="btn ghost">Lihat desain lain</span>
+      <div class="lbl tc" style="margin-top:14px">© 2027 Nirka Studio</div>
+      <span class="k m" style="left:6px;top:80px">1</span>
+      <span class="k m" style="right:10px;top:250px">2</span>
+    </div>
+    <div>
+      <div class="num">10 · NIRKA</div><h2>Halaman Nirka Studio</h2>
+      <div class="meta">Halaman terakhir, khusus Nirka · Tidak masuk busur waktu</div>
+      <ol class="notes">
+        <li><span class="k">1</span><span><b>Kredit Nirka</b> di malam paling gelap, tenang, tanpa bintang tambahan. Logo teks Nirka Studio.</span></li>
+        <li><span class="k">2</span><span><b>Buat undanganmu</b> → <code>order.html?design=teduh</code>; "Lihat desain lain" → koleksi di beranda. Kapsul busur disembunyikan di halaman ini.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Navigasi -->
+  <section class="frame" id="nav">
+    <div>
+      <div class="phone t-zuhur" style="min-height:520px;padding-bottom:0;overflow:hidden">
+        <div class="bar w90"></div><div class="bar w75"></div><div class="bar w90"></div>
+        <div style="position:absolute;inset:40px 0 0;background:rgba(0,0,0,.35)"></div>
+        <div class="sheet" style="position:absolute;left:0;right:0;bottom:0">
+          <div class="row between"><span class="lbl">Lompat ke waktu</span><span class="lbl">Tutup ✕</span></div>
+          <div class="arcbox" style="margin-top:8px">
+            <svg viewBox="0 0 300 110" aria-hidden="true"><path d="M10 100 A140 90 0 0 1 290 100" fill="none" stroke="#999" stroke-dasharray="3 5"/><line x1="0" y1="100" x2="300" y2="100" stroke="#999"/><g fill="#fff" stroke="#222"><circle cx="10" cy="100" r="5"/><circle cx="41" cy="54" r="5"/><circle cx="96" cy="21" r="5"/><circle cx="204" cy="21" r="5"/><circle cx="259" cy="54" r="5"/><circle cx="290" cy="100" r="5"/></g><circle cx="150" cy="10" r="10" fill="#5e7a6c"/></svg>
+          </div>
+          <div class="tl">
+            <div><i></i>Subuh · Pembuka</div><div><i></i>Duha · Salam &amp; mempelai</div><div class="on"><i></i>Zuhur · Akad &amp; resepsi</div><div><i></i>Asar · Kisah &amp; galeri</div><div><i></i>Magrib · Hitung mundur &amp; RSVP</div><div><i></i>Isya · Ucapan &amp; tanda kasih</div><div><i></i>Malam · Penutup</div>
+          </div>
+        </div>
+        <span class="k m" style="left:6px;top:150px">2</span>
+        <span class="k m" style="right:10px;top:290px">3</span>
+      </div>
+      <div style="position:relative;width:340px;max-width:100%;margin:40px auto 0;height:60px">
+        <div class="pill" style="bottom:10px"><i></i>Zuhur · Acara <span style="opacity:.6">♪</span></div>
+        <span class="k m" style="left:30px;top:14px">1</span>
+      </div>
+    </div>
+    <div>
+      <div class="num">NAVIGASI</div><h2>Busur langit</h2>
+      <div class="meta">Satu-satunya navigasi · tidak ada menu hamburger, tidak ada geser horizontal</div>
+      <ol class="notes">
+        <li><span class="k">1</span><span><b>Kapsul</b> (tinggi 44px) melayang di tengah bawah: busur mini dengan matahari/bulan yang bergerak sesuai gulir + label waktu aktif + ikon musik kecil (bila ada musik; ketuk ikon = jeda/putar). Kapsul memudar saat tamu menggulir cepat ke bawah, muncul lagi saat berhenti/naik.</span></li>
+        <li><span class="k">2</span><span><b>Lembar bawah</b> saat kapsul diketuk: busur besar dengan 7 titik + daftar waktu berlabel isi. Titik/daftar diketuk → lembar menutup, gulir halus ke waktu itu, langit berubah mengikuti. Opsional bila datanya kosong (kisah/galeri/hadiah) → label disesuaikan, waktu tetap ada.</span></li>
+        <li><span class="k">3</span><span><b>Waktu aktif</b> ditandai matahari di busur + baris berlatar hijau teduh. Tutup dengan ✕, ketuk latar, geser lembar ke bawah, atau Esc.</span></li>
+      </ol>
+      <div class="edge"><h3>Aksesibilitas</h3><ul><li>Kapsul adalah <code>button</code> dengan <code>aria-expanded</code>; lembar adalah dialog dengan fokus terkunci.</li><li>Pembaruan label waktu tidak diumumkan berulang (tanpa aria-live yang cerewet).</li></ul></div>
+    </div>
+  </section>
+
+  <!-- Desktop -->
+  <section style="padding:44px 0;border-top:1px solid #ddd" id="desktop">
+    <div class="num">DESKTOP ≥1024px</div><h2>Panel kiri tetap + kolom kanan</h2>
+    <div class="meta">Pola Laras persis: panel kiri tetap mengisi sisa layar, kolom undangan menempel di kanan dengan lebar clamp(420px, 34vw, 520px) dan digulir sendiri · langit panel sinkron dengan kolom</div>
+    <div class="desk">
+      <div class="panel">
+        <div class="lbl">Teduh · Walimatul 'Ursy</div>
+        <div class="ttl-lg">Nadia <span class="it" style="font-size:24px">&amp;</span> Raka</div>
+        <div style="font-size:13px">Sabtu, 15 Mei 2027 · Bandung</div>
+        <svg viewBox="0 0 300 110" aria-hidden="true" style="width:100%;max-width:340px"><path d="M10 100 A140 90 0 0 1 290 100" fill="none" stroke="#999" stroke-dasharray="3 5"/><line x1="0" y1="100" x2="300" y2="100" stroke="#999"/><g fill="#fff" stroke="#222"><circle cx="10" cy="100" r="5"/><circle cx="41" cy="54" r="5"/><circle cx="96" cy="21" r="5"/><circle cx="204" cy="21" r="5"/><circle cx="259" cy="54" r="5"/><circle cx="290" cy="100" r="5"/></g><circle cx="150" cy="10" r="11" fill="#5e7a6c"/></svg>
+        <div class="tl" style="margin-top:0">
+          <div><i></i>Subuh · Pembuka</div><div><i></i>Duha · Salam &amp; mempelai</div><div class="on"><i></i>Zuhur · Akad &amp; resepsi</div><div><i></i>Asar · Kisah &amp; galeri</div><div><i></i>Magrib · Hitung mundur &amp; RSVP</div><div><i></i>Isya · Ucapan &amp; tanda kasih</div><div><i></i>Malam · Penutup</div>
+        </div>
+        <div class="row" style="margin-top:auto"><span class="btn ghost sm">♪ Jeda musik</span><span class="lbl" style="margin-left:auto">Zuhur · 12.02</span></div>
+      </div>
+      <div class="col">
+        <div class="head"><span class="ttl">Zuhur</span><span class="lbl">Siang · 12.02</span></div>
+        <hr class="hz">
+        <div class="ttl-lg" style="font-size:52px">15 <span class="ttl">Mei 2027</span></div>
+        <div class="card" style="margin-top:12px;background:#fff">Akad nikah · 08.00 · Masjid Agung Al-Furqon</div>
+        <div class="card" style="margin-top:10px;background:#fff">Resepsi · 11.00 · Taman Langit Pinus</div>
+        <span class="btn">Simpan ke kalender</span>
+        <div class="ph arch" style="height:150px;width:60%;margin:18px auto 0">Asar berikutnya…</div>
+      </div>
+    </div>
+    <div class="rules">
+      <div><b>Panel kiri</b>Nama, tanggal, busur besar (matahari bergerak saat kolom digulir), daftar 7 waktu yang bisa diklik, tombol musik. Tidak ada kapsul di desktop.</div>
+      <div><b>Langit sinkron</b>Satu set variabel CSS untuk seluruh halaman: panel kiri dan kolom kanan berubah bersama. Teks panel ikut berganti tinta siang/malam.</div>
+      <div><b>Subuh di desktop</b>Pembuka tampil di kolom kanan; panel kiri sudah menampilkan nama + busur dalam keadaan fajar. Gulir terkunci sampai "Buka undangan".</div>
+    </div>
+  </section>
+
+  <!-- Aturan umum -->
+  <section style="padding:44px 0;border-top:1px solid #ddd">
+    <div class="num">ATURAN UMUM</div><h2>Ritme, gerak, dan batas</h2>
+    <div class="rules">
+      <div><b>Tanpa ruang kosong besar</b>Hanya Subuh yang setinggi layar. Bagian lain setinggi isinya, jarak antar-waktu 56px + garis cakrawala.</div>
+      <div><b>Ukuran foto</b>Jendela mempelai 78% lebar kolom (±290px di 375px); galeri 2 kolom ±160px. Tidak lebih kecil dari 140px, tidak penuh layar.</div>
+      <div><b>Gerak pelan</b>700–1400ms, easing lembut, masuk layar sekali (IntersectionObserver). Reduced motion: warna langit tetap berubah, gerakan mati.</div>
+      <div><b>Tanpa overflow</b>Tidak ada elemen yang melebar keluar kolom; <code>overflow-x: clip</code> di root, semua dekorasi di dalam kolom.</div>
+      <div><b>Musik</b>Opsional, mulai saat "Buka undangan"; dijeda pada <code>pagehide</code> dan <code>nirka-preview-pause</code>.</div>
+      <div><b>Data</b>Kontrak sama dengan Rilisan/Jejak: <code>data-service.mjs</code> disalin ke <code>invitation-teduh/</code>, <code>data.json</code> + <code>data-photos.json</code>, bank "Contoh".</div>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

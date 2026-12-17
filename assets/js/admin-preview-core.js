@@ -6,7 +6,7 @@
     ...['Special 03','Special 03 (Premium)','Elegant Gold','Nusantara Heritage','Floral Romance','Bold Contemporary'].map(key => [key,'invitation-special-03']),
     ...['Special 04 (No Photo)','Special 04 (Editorial Minimal)','Minimalist Modern'].map(key => [key,'invitation-special-04']),
     ['Special 05 (Romantic Doodle)','invitation-special-05'],
-    ['Kala','invitation-kala'], ['Laras','invitation-laras'], ['Jejak','invitation-jejak'], ['Rilisan','invitation-rilisan']
+    ['Kala','invitation-kala'], ['Laras','invitation-laras'], ['Jejak','invitation-jejak'], ['Rilisan','invitation-rilisan'], ['Teduh','invitation-teduh']
   ]));
   const folderFor = template => Object.hasOwn(TEMPLATES,template) ? TEMPLATES[template] : null;
   function draft(order) {

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0a0e1d">
+  <title>Nirka Studio · Teduh N° 08</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=10">
+</head>
+<body class="studio-page">
+  <!-- Halaman Nirka Studio, terpisah dari undangan. Dibuka dari tautan "Undangan ini dibuat oleh Nirka Studio" di akhir undangan. -->
+  <main class="waktu night w-nirka" id="nirka" aria-labelledby="nirka-title">
+    <a class="studio-back" id="studio-back" href="index.html">← Kembali ke undangan</a>
+    <p class="kicker rv">Undangan ini dibuat oleh</p>
+    <h1 class="nk-mark rv" id="nirka-title" aria-label="Nirka Studio"><span aria-hidden="true">nirka<svg class="nk-star" viewBox="0 0 32 32"><path d="M16 2v28M2 16h28M6.1 6.1l19.8 19.8M25.9 6.1 6.1 25.9"/></svg></span><small aria-hidden="true">Studio</small></h1>
+    <p class="lead rv">Teduh adalah desain N° 08 dari Nirka Studio: undangan pernikahan digital yang tenang, dari fajar sampai malam.</p>
+    <ol class="nk-catalog rv">
+      <li>Editorial Minimal</li><li>Romantic Doodle</li><li>Botanical Romance</li><li>Kala</li><li>Laras</li><li>Jejak</li><li>Rilisan</li><li class="on">Teduh <small>N° 08 · sedang dibuka</small></li>
+    </ol>
+    <div class="nk-actions rv">
+      <a class="btn" href="../order.html?design=teduh">Buat undanganmu</a>
+      <a class="btn ghost" href="../index.html#desain">Lihat desain lain</a>
+    </div>
+    <p class="nk-foot">© 2027 Nirka Studio · Dibuat dengan tenang untuk hari yang sekali seumur hidup.</p>
+  </main>
+  <script>
+    // Kembali ke undangan yang sama (query ?id= / ?to= / ?demo= ikut dibawa).
+    document.getElementById('studio-back').href = 'index.html' + location.search;
+    // Muncul bertahap, sama seperti di undangan.
+    document.querySelectorAll('.rv').forEach((el, i) => { el.style.setProperty('--d', (i * 0.15) + 's'); });
+    requestAnimationFrame(() => requestAnimationFrame(() => document.querySelectorAll('.rv').forEach(el => el.classList.add('in'))));
+  </script>
+</body>
+</html>

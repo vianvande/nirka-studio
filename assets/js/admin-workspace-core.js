@@ -21,7 +21,7 @@
     ['Special 03','photo'], ['Special 03 (Premium)','photo'], ['Elegant Gold','photo'],
     ['Nusantara Heritage','photo'], ['Floral Romance','photo'], ['Bold Contemporary','photo'],
     ['Special 04 (No Photo)','editorial'], ['Special 04 (Editorial Minimal)','editorial'],
-    ['Minimalist Modern','editorial'], ['Special 05 (Romantic Doodle)','doodle'], ['Kala','kala'], ['Laras','laras'], ['Jejak','laras'], ['Rilisan','laras']
+    ['Minimalist Modern','editorial'], ['Special 05 (Romantic Doodle)','doodle'], ['Kala','kala'], ['Laras','laras'], ['Jejak','laras'], ['Rilisan','laras'], ['Teduh','laras']
   ]));
   const text = value => typeof value === 'string' ? value.trim() : '';
   const isActive = order => ACTIVE_STATUSES.includes(order.status);

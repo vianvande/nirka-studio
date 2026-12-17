@@ -1,0 +1,105 @@
+{
+  "id": "DEMO-TEDUH",
+  "pria": "Raka Mahendra",
+  "wanita": "Nadia Kirana",
+  "priaFather": "Bapak Surya Mahendra",
+  "priaMother": "Ibu Lestari",
+  "wanitaFather": "Bapak Arif Wicaksono",
+  "wanitaMother": "Ibu Kirana Dewi",
+  "akadTgl": "2027-05-15",
+  "akadJam": "08.00 — 10.00 WIB",
+  "akadLokasi": "Masjid Agung Al-Furqon, Bandung",
+  "resepsiTgl": "2027-05-15",
+  "resepsiJam": "11.00 — 14.00 WIB",
+  "resepsiLokasi": "Taman Langit Pinus, Lembang",
+  "quote": "Semoga Allah menjadikan rumah kami tempat yang teduh: tempat pulang, tempat beristirahat, dan tempat saling menguatkan.",
+  "quoteRef": "Nadia & Raka",
+  "stories": [
+    {
+      "title": "Yogyakarta · 2019",
+      "desc": "Kami bertemu di gerbong kereta yang sama, berebut stopkontak terakhir, lalu berbagi cerita sampai stasiun tujuan."
+    },
+    {
+      "title": "Jakarta · 2021",
+      "desc": "Kota yang sibuk mengajarkan kami meluangkan waktu: makan malam sederhana setiap Jumat, apa pun yang terjadi."
+    },
+    {
+      "title": "Labuan Bajo · 2024",
+      "desc": "Selepas salat Magrib di tepi pantai, Raka memberanikan diri bertanya, dan Nadia menjawab dengan bismillah."
+    },
+    {
+      "title": "Bandung · 2027",
+      "desc": "Kini kami melangkah ke babak yang paling kami nanti. Kami ingin kamu ikut mendoakan dari dekat."
+    }
+  ],
+  "gallery": [],
+  "giftBank": "",
+  "giftAcc": [
+    {
+      "bank": "Bank Contoh",
+      "acc": "0000 1234 5678",
+      "name": "Nadia Kirana"
+    },
+    {
+      "bank": "Dompet Contoh",
+      "acc": "0812 0000 0000",
+      "name": "Raka Mahendra"
+    }
+  ],
+  "giftName": "",
+  "giftAddress": "Jl. Contoh Pinus No. 7, Lembang, Bandung Barat (alamat contoh)",
+  "ucapan": [
+    {
+      "name": "Dimas & Ayu",
+      "attendance": "Hadir",
+      "guests": 2,
+      "message": "Barakallahu lakuma wa baraka 'alaikuma wa jama'a bainakuma fi khair. Sampai jumpa di Bandung!",
+      "created_at": "2026-12-10T09:00:00Z"
+    },
+    {
+      "name": "Tante Rina",
+      "attendance": "Hadir",
+      "guests": 1,
+      "message": "Selamat ya Nadia dan Raka. Semoga menjadi keluarga yang sakinah, mawaddah, wa rahmah. Aamiin.",
+      "created_at": "2026-12-09T09:00:00Z"
+    },
+    {
+      "name": "Bima",
+      "attendance": "Tidak Hadir",
+      "guests": 0,
+      "message": "Maaf belum bisa hadir, sedang di luar kota. Doa terbaik dari jauh, semoga lancar sampai hari H.",
+      "created_at": "2026-12-08T09:00:00Z"
+    },
+    {
+      "name": "Sekar",
+      "attendance": "Hadir",
+      "guests": 1,
+      "message": "Ikut bahagia! Semoga selalu saling meneduhkan, sampai jannah.",
+      "created_at": "2026-12-07T09:00:00Z"
+    },
+    {
+      "name": "Pak Hadi & keluarga",
+      "attendance": "Hadir",
+      "guests": 3,
+      "message": "Semoga pernikahannya diberkahi Allah, dimudahkan segala urusan, dan segera diberi keturunan yang saleh dan salehah.",
+      "created_at": "2026-12-06T09:00:00Z"
+    },
+    {
+      "name": "Laras",
+      "attendance": "Hadir",
+      "guests": 1,
+      "message": "Masyaallah, akhirnya! Sampai ketemu di Lembang ya.",
+      "created_at": "2026-12-05T09:00:00Z"
+    },
+    {
+      "name": "Om Yusuf",
+      "attendance": "Tidak Hadir",
+      "guests": 0,
+      "message": "Selamat menempuh hidup baru. Semoga Allah menyatukan kalian dalam kebaikan.",
+      "created_at": "2026-12-04T09:00:00Z"
+    }
+  ],
+  "cover": "",
+  "wanitaPhoto": "",
+  "priaPhoto": ""
+}
