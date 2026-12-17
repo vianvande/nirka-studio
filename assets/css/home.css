@@ -309,3 +309,18 @@ html.compact-motion .stationery-romantic{transform:rotate(12deg)}
 .rilisan-paper{position:relative;z-index:1;background:#f1e9d6!important;color:#24211c!important;border:2px solid #24211c;box-shadow:6px 6px 0 #2e4a63!important;transform:translateX(-26px) rotate(-3deg);width:56%!important}.rilisan-paper .serif{font-family:'UnifrakturMaguntia','Old English Text MT',Georgia,serif;font-weight:700;font-size:40px;line-height:.95;letter-spacing:0}.rilisan-paper .serif i{font-style:normal}.rls-strip{display:block;background:#24211c;color:#f1e9d6;font-size:9px;letter-spacing:.2em;padding:5px 8px;transform:rotate(2deg)}
 .design-visual:hover .rilisan-paper{transform:translateX(-26px) translateY(-7px) rotate(-5deg)}
 @media(prefers-reduced-motion:reduce){.rls-disc{animation:none}}
+
+/* Teduh card */
+.teduh{background:linear-gradient(180deg,#2a3354 0%,#c9b8c9 34%,#f4dcc0 56%,#dfe7e6 78%,#d5e2e6 100%)!important;color:#25314a!important}
+.tdh-sun{position:absolute;z-index:0;left:50%;top:58%;width:120px;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,#fff6e2 0 30%,#fff6e266 46%,transparent 70%);animation:tdhRise 7s ease-in-out infinite alternate}
+@keyframes tdhRise{from{top:66%;opacity:.7}to{top:44%;opacity:1}}
+.teduh-paper{position:relative;z-index:1;background:#f8f5ee!important;color:#25314a!important;box-shadow:0 0 0 1px #25314a33,0 0 0 5px #f8f5ee,0 0 0 6px #25314a33,0 18px 28px -14px #25314a66!important;width:58%!important}
+.teduh-paper .micro{letter-spacing:.24em}
+.teduh-paper .serif{font-family:'Instrument Serif',Georgia,serif;font-size:38px;line-height:1;letter-spacing:0}
+.teduh-paper .serif i{color:#5e7a6c}
+.tdh-arch{position:relative;display:block;width:54px;height:66px;border-radius:999px 999px 4px 4px;overflow:hidden;background:linear-gradient(180deg,#f4dcc0,#d5e2e6);box-shadow:0 0 0 1px #25314a40,0 0 0 4px #f8f5ee,0 0 0 5px #25314a26}
+.tdh-arch i{position:absolute;left:50%;bottom:10px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#fff6e2;box-shadow:0 0 12px 4px #fff6e2}
+.tdh-arch::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 0 70%,#5e7a6c33 70%)}
+.teduh .card-number,.teduh .demo-tag{color:#25314a}.teduh .card-number{color:#efe8da}
+.design-visual:hover .teduh-paper{transform:translateY(-7px) rotate(-1.5deg)}
+@media(prefers-reduced-motion:reduce){.tdh-sun{animation:none}}

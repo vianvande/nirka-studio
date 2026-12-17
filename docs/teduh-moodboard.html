@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teduh — Moodboard · Nirka Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Figtree:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --subuh: #28304a; --fajar: #d9a9a0; --duha: #e6e9e2; --zuhur: #f5f0e4; --zuhur-sky: #cfdde2;
+    --asar: #e7d3b3; --magrib: #cf8a68; --magrib-ungu: #7d566b; --isya: #1b2238; --malam: #10152a;
+    --ink-day: #25314a; --ink-night: #efe8da; --teduh: #5e7a6c; --cahaya: #fff6e2;
+    --serif: "Instrument Serif", Georgia, serif;
+    --sans: "Figtree", system-ui, sans-serif;
+    --arab: "Amiri", "Traditional Arabic", serif;
+    /* diisi oleh skrip: langit ikut berubah saat moodboard digulir */
+    --sky-top: var(--subuh); --sky-bottom: #4a4f6b; --ink: var(--ink-night);
+    --line: color-mix(in srgb, var(--ink) 22%, transparent);
+    --soft: color-mix(in srgb, var(--ink) 68%, transparent);
+    --panel: color-mix(in srgb, var(--cahaya) 9%, transparent);
+  }
+  * { box-sizing: border-box; }
+  html { overflow-x: hidden; }
+  body {
+    margin: 0; color: var(--ink); font: 16px/1.65 var(--sans);
+    background: linear-gradient(180deg, var(--sky-top), var(--sky-bottom)) fixed;
+    transition: color .9s ease;
+    overflow-x: hidden;
+  }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 28px 110px; }
+
+  /* ---------- Hero ---------- */
+  .hero { min-height: 92vh; display: grid; place-items: center; text-align: center; position: relative; padding: 60px 0 40px; }
+  .hero .bism { font: 400 clamp(30px, 5vw, 46px)/1.4 var(--arab); direction: rtl; opacity: .92; clip-path: inset(0 0 0 100%); animation: bism 2.2s .4s cubic-bezier(.3,.6,.2,1) forwards; }
+  @keyframes bism { to { clip-path: inset(0 0 0 0); } }
+  .eyebrow { font: 600 12px/1 var(--sans); letter-spacing: .28em; text-transform: uppercase; color: var(--soft); }
+  .hero h1 { font: 400 clamp(84px, 16vw, 188px)/.88 var(--serif); margin: 18px 0 8px; letter-spacing: -.01em; }
+  .hero h1 em { font-style: italic; }
+  .hero .lede { max-width: 600px; margin: 0 auto; color: var(--soft); font-size: 17px; }
+  .horizon { position: relative; width: min(680px, 100%); height: 150px; margin: 34px auto 0; overflow: hidden; }
+  .horizon::after { content: ""; position: absolute; left: 0; right: 0; bottom: 30px; height: 1px; background: linear-gradient(90deg, transparent, var(--fajar), transparent); box-shadow: 0 0 22px 4px color-mix(in srgb, var(--fajar) 55%, transparent); animation: glow 3s ease-in-out infinite alternate; }
+  @keyframes glow { from { opacity: .55; } to { opacity: 1; } }
+  .sunrise { position: absolute; left: 50%; bottom: -60px; width: 82px; height: 82px; margin-left: -41px; border-radius: 50%; background: radial-gradient(circle, var(--cahaya) 0 45%, color-mix(in srgb, var(--fajar) 70%, transparent) 70%, transparent 72%); filter: blur(.3px); animation: rise 3.4s 1s cubic-bezier(.25,.7,.2,1) forwards; }
+  @keyframes rise { to { bottom: 44px; } }
+  .words { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 26px; }
+  .words span { font: 500 13px/1 var(--sans); border: 1px solid var(--line); padding: 8px 13px; border-radius: 99px; background: var(--panel); }
+  .scrollhint { margin-top: 30px; font-size: 13px; color: var(--soft); animation: bob 2.4s ease-in-out infinite; }
+  @keyframes bob { 50% { transform: translateY(6px); } }
+
+  /* ---------- Section heads ---------- */
+  .sec { padding-top: 84px; }
+  .time { display: flex; align-items: baseline; gap: 14px; border-top: 1px solid var(--line); padding-top: 22px; }
+  .time h2 { font: 400 clamp(40px, 6vw, 60px)/1 var(--serif); margin: 0; }
+  .time small { font: 600 12px/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--soft); }
+  .note { max-width: 700px; color: var(--soft); margin: 14px 0 30px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 26px; backdrop-filter: blur(6px); }
+
+  /* ---------- Sky strip ---------- */
+  .strip { display: grid; grid-template-columns: repeat(7, 1fr); border-radius: 22px; overflow: hidden; border: 1px solid var(--line); }
+  .band { min-height: 260px; padding: 16px 14px; display: flex; flex-direction: column; justify-content: space-between; position: relative; }
+  .band b { font: 400 clamp(20px, 2.4vw, 28px)/1 var(--serif); }
+  .band span { font: 500 12px/1.4 var(--sans); opacity: .78; }
+  .band .orb { position: absolute; left: 50%; width: 26px; height: 26px; margin-left: -13px; border-radius: 50%; background: var(--cahaya); box-shadow: 0 0 24px 6px color-mix(in srgb, var(--cahaya) 60%, transparent); }
+  .b1 { background: linear-gradient(180deg, #28304a, #6a5f78 70%, #d9a9a0); color: var(--ink-night); }
+  .b1 .orb { top: 58%; background: #f3d6c6; }
+  .b2 { background: linear-gradient(180deg, #c9d3d6, #e6e9e2); color: var(--ink-day); } .b2 .orb { top: 52%; }
+  .b3 { background: linear-gradient(180deg, #cfdde2, #f5f0e4); color: var(--ink-day); } .b3 .orb { top: 18%; }
+  .b4 { background: linear-gradient(180deg, #e9dcc4, #e7d3b3); color: var(--ink-day); } .b4 .orb { top: 40%; }
+  .b5 { background: linear-gradient(180deg, #7d566b, #cf8a68); color: var(--ink-night); } .b5 .orb { top: 50%; background: #ffd9b3; }
+  .b6 { background: linear-gradient(180deg, #141a2e, #1b2238); color: var(--ink-night); }
+  .b6 .orb, .b7 .orb { width: 20px; height: 20px; margin-left: -10px; top: 22%; background: transparent; box-shadow: inset -6px -2px 0 0 #f4ecd8; }
+  .b7 { background: linear-gradient(180deg, #0b0f1f, #10152a); color: var(--ink-night); } .b7 .orb { top: 14%; }
+  .b6::before, .b7::before { content: ""; position: absolute; inset: 0; background: radial-gradient(1px 1px at 20% 30%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 70% 18%, #fff 50%, transparent 51%), radial-gradient(1.4px 1.4px at 46% 52%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 82% 64%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 30% 72%, #fff 50%, transparent 51%); opacity: .7; }
+  .band > * { position: relative; }
+  .gradbar { height: 16px; border-radius: 99px; margin-top: 16px; background: linear-gradient(90deg, #28304a, #d9a9a0 12%, #e6e9e2 26%, #f5f0e4 40%, #e7d3b3 55%, #cf8a68 68%, #7d566b 76%, #1b2238 88%, #10152a); border: 1px solid var(--line); }
+
+  /* ---------- Palette ---------- */
+  .palette { display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px; }
+  .sw { border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: var(--panel); }
+  .sw i { display: block; height: 86px; }
+  .sw b { display: block; font: 600 13px/1.3 var(--sans); padding: 10px 12px 0; }
+  .sw code { display: block; font: 12px ui-monospace, monospace; padding: 2px 12px 12px; color: var(--soft); }
+  .avoid { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; font-size: 14px; color: var(--soft); }
+  .avoid s { border: 1px dashed var(--line); border-radius: 99px; padding: 6px 12px; }
+
+  /* ---------- Type ---------- */
+  .type { display: grid; grid-template-columns: 1.3fr 1fr; gap: 18px; }
+  .spec { font: 600 11px/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--soft); }
+  .names { font: 400 clamp(52px, 7vw, 80px)/.95 var(--serif); margin: 14px 0 6px; }
+  .names em { font-style: italic; font-size: .6em; color: var(--soft); padding: 0 .12em; }
+  .ayah { font: 400 30px/1.9 var(--arab); direction: rtl; text-align: right; margin: 12px 0 8px; }
+  .body-s { font-size: 15px; color: var(--soft); margin: 0; }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  .btn { font: 600 14px/1 var(--sans); border-radius: 99px; padding: 13px 20px; border: 1px solid transparent; cursor: pointer; background: var(--teduh); color: #f4f1e8; transition: transform .4s ease, background .4s ease; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+
+  /* ---------- Components ---------- */
+  .comp { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .comp .card { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .comp h3 { font: 400 28px/1.05 var(--serif); margin: 0; }
+  .comp p { margin: 0; font-size: 14px; color: var(--soft); }
+  .stage { border-radius: 16px; min-height: 230px; position: relative; overflow: hidden; display: grid; place-items: center; }
+
+  /* Arch window */
+  .st-arch { background: linear-gradient(180deg, #cfdde2, #f5f0e4); }
+  .arch { width: 150px; height: 200px; border-radius: 75px 75px 6px 6px; position: relative; overflow: hidden; outline: 1px solid rgba(37,49,74,.35); outline-offset: 6px;
+    background: linear-gradient(160deg, #b9a58c, #8d7a66 60%, #5c4f45); }
+  .arch .face { position: absolute; inset: 0; background: radial-gradient(ellipse 40% 34% at 50% 40%, #d9bfa3, transparent 70%), radial-gradient(ellipse 60% 40% at 50% 100%, #4f5d68, transparent 72%); }
+  .arch .beam { position: absolute; top: -20%; left: -60%; width: 60%; height: 140%; background: linear-gradient(90deg, transparent, rgba(255,246,226,.55), transparent); transform: rotate(18deg); animation: beam 6s ease-in-out infinite alternate; }
+  @keyframes beam { to { left: 100%; } }
+  .floorlight { position: absolute; bottom: 14px; width: 120px; height: 26px; border-radius: 60px 60px 4px 4px; background: rgba(255,246,226,.75); filter: blur(6px); transform: skewX(-24deg); animation: floor 6s ease-in-out infinite alternate; }
+  @keyframes floor { from { transform: translateX(-30px) skewX(-24deg); } to { transform: translateX(30px) skewX(24deg); } }
+
+  /* Sky arc nav */
+  .st-arc { background: linear-gradient(180deg, #f5f0e4, #e7d3b3); color: var(--ink-day); }
+  .arcwrap { width: 86%; }
+  .arcwrap svg { width: 100%; display: block; overflow: visible; }
+  .arcwrap .lbls { display: flex; justify-content: space-between; gap: 4px; font: 600 9px/1 var(--sans); letter-spacing: .04em; text-transform: uppercase; margin-top: 6px; opacity: .7; }
+  .pill { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; background: rgba(37,49,74,.9); color: #efe8da; border-radius: 99px; padding: 8px 16px 8px 10px; font: 500 13px/1 var(--sans); white-space: nowrap; box-shadow: 0 10px 30px rgba(37,49,74,.25); }
+  .pill svg { width: 38px; height: 20px; }
+
+  /* Istiwa sundial */
+  .st-dial { background: linear-gradient(180deg, #e9dcc4, #e7d3b3); color: var(--ink-day); }
+  .dial { width: 170px; height: 170px; border-radius: 50%; border: 1px solid rgba(37,49,74,.35); position: relative; }
+  .dial::before { content: ""; position: absolute; inset: 14px; border-radius: 50%; border: 1px dashed rgba(37,49,74,.25); }
+  .dial i { position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px; border-radius: 50%; background: var(--ink-day); }
+  .dial .shadow { position: absolute; left: 50%; top: 50%; width: 72px; height: 3px; margin-top: -1.5px; transform-origin: 0 50%; background: linear-gradient(90deg, rgba(37,49,74,.55), transparent); border-radius: 3px; animation: dial 9s cubic-bezier(.6,0,.3,1) infinite; }
+  @keyframes dial { 0%,18% { transform: rotate(200deg); } 30%,48% { transform: rotate(250deg); } 60%,78% { transform: rotate(300deg); } 90%,100% { transform: rotate(340deg); } }
+  .dial .tick { position: absolute; left: 50%; top: 50%; font: 600 10px/1 var(--sans); }
+  .dialcap { position: absolute; bottom: 12px; left: 0; right: 0; text-align: center; font: italic 400 18px/1 var(--serif); }
+
+  /* Sunset countdown */
+  .st-sun { background: linear-gradient(180deg, #7d566b, #cf8a68 78%, #e3a47d); color: var(--ink-night); }
+  .st-sun .sun { position: absolute; left: 50%; width: 70px; height: 70px; margin-left: -35px; border-radius: 50%; background: radial-gradient(circle, #ffe9c9 0 50%, rgba(255,217,179,.5) 70%, transparent 72%); animation: set 7s ease-in-out infinite; }
+  @keyframes set { from { top: 4%; } to { top: 34%; } }
+  .st-sun .line { position: absolute; left: 0; right: 0; top: 46%; height: 1px; background: rgba(239,232,218,.75); }
+  .st-sun .below { position: absolute; left: 0; right: 0; top: 46%; bottom: 0; z-index: 1; background: linear-gradient(180deg, rgba(27,34,56,.55), rgba(27,34,56,.85)); }
+  .cd { position: absolute; top: 54%; left: 0; right: 0; display: flex; justify-content: center; gap: 16px; text-align: center; z-index: 2; }
+  .cd b { display: block; font: 400 40px/1 var(--serif); }
+  .cd span { font: 600 10px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; opacity: .8; }
+  .st-sun .cap { position: absolute; bottom: 14px; left: 0; right: 0; text-align: center; font-size: 13px; z-index: 2; }
+
+  /* Star wishes */
+  .st-star { background: radial-gradient(ellipse at 50% 120%, #2a3352, #1b2238 55%, #10152a); color: var(--ink-night); place-items: stretch; }
+  .star { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: #fff6e2; box-shadow: 0 0 10px 3px rgba(255,246,226,.55); animation: tw 3.2s ease-in-out infinite; cursor: pointer; }
+  .star:nth-child(2n) { animation-delay: -1.1s; } .star:nth-child(3n) { animation-delay: -2.1s; width: 4px; height: 4px; }
+  @keyframes tw { 50% { opacity: .35; transform: scale(.7); } }
+  .wish { position: absolute; left: 14px; right: 14px; bottom: 14px; background: rgba(239,232,218,.1); border: 1px solid rgba(239,232,218,.2); border-radius: 14px; padding: 12px 14px; font-size: 13px; line-height: 1.5; transition: opacity .6s ease; }
+  .wish b { display: block; font: italic 400 18px/1.2 var(--serif); margin-bottom: 2px; }
+
+  /* Gift */
+  .st-gift { background: linear-gradient(180deg, #1b2238, #10152a); color: var(--ink-night); }
+  .gift { width: 86%; border: 1px solid rgba(239,232,218,.28); border-radius: 18px; padding: 18px; background: rgba(239,232,218,.06); }
+  .gift small { font: 600 10px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; opacity: .7; }
+  .gift .num { font: 400 30px/1.1 var(--serif); margin: 8px 0 2px; letter-spacing: .02em; }
+  .gift .who { font-size: 13px; opacity: .75; }
+  .gift .btn { margin-top: 14px; width: 100%; background: #efe8da; color: #1b2238; }
+
+  /* Opening mock */
+  .st-open { background: linear-gradient(180deg, #28304a, #4b4c68 60%, #d9a9a0); color: var(--ink-night); text-align: center; place-items: center; }
+  .st-open .in { padding: 20px; }
+  .st-open .ar { font: 400 22px/1.5 var(--arab); direction: rtl; opacity: .9; }
+  .st-open .nm { font: 400 38px/1 var(--serif); margin: 10px 0 4px; }
+  .st-open .nm em { font-size: .6em; opacity: .7; }
+  .st-open .to { font-size: 12px; opacity: .75; margin-bottom: 12px; }
+  .st-open .btn { padding: 11px 18px; font-size: 13px; background: #efe8da; color: #28304a; }
+
+  /* Ayat reveal */
+  .st-ayah { background: linear-gradient(180deg, #c9d3d6, #e6e9e2); color: var(--ink-day); padding: 18px; text-align: center; }
+  .st-ayah .ln { font: 400 21px/1.9 var(--arab); direction: rtl; opacity: 0; transform: translateY(8px); animation: ln 9s ease infinite; }
+  .st-ayah .ln:nth-child(2) { animation-delay: .9s; } .st-ayah .ln:nth-child(3) { animation-delay: 1.8s; }
+  .st-ayah .tr { font: italic 400 16px/1.4 var(--serif); opacity: 0; animation: ln 9s 2.7s ease infinite; margin-top: 6px; }
+  @keyframes ln { 8%, 80% { opacity: 1; transform: none; } 92%, 100% { opacity: 0; } }
+
+  /* ---------- Desktop / mobile layout sketch ---------- */
+  .layout { display: grid; grid-template-columns: 1.6fr 1fr; gap: 18px; align-items: stretch; }
+  .desk { display: grid; grid-template-columns: 1fr 1.15fr; gap: 0; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); min-height: 320px; }
+  .desk .left { background: linear-gradient(180deg, #cfdde2, #f5f0e4); color: var(--ink-day); padding: 22px; display: flex; flex-direction: column; justify-content: space-between; }
+  .desk .left .nm { font: 400 34px/1 var(--serif); }
+  .desk .left ol { list-style: none; padding: 0; margin: 0; font-size: 12px; display: grid; gap: 5px; }
+  .desk .left li { display: flex; gap: 8px; align-items: center; opacity: .55; }
+  .desk .left li.on { opacity: 1; font-weight: 600; }
+  .desk .left li i { width: 7px; height: 7px; border-radius: 50%; border: 1px solid currentColor; }
+  .desk .left li.on i { background: var(--teduh); border-color: var(--teduh); }
+  .desk .right { background: linear-gradient(180deg, #e6e9e2, #f5f0e4 40%, #e7d3b3 80%, #cf8a68); color: var(--ink-day); padding: 18px; display: grid; gap: 10px; align-content: start; }
+  .blk { border-radius: 10px; background: rgba(255,255,255,.4); border: 1px solid rgba(37,49,74,.15); padding: 10px; font-size: 12px; }
+  .blk.a { height: 90px; border-radius: 45px 45px 8px 8px; width: 60%; justify-self: center; background: rgba(37,49,74,.18); }
+  .phone { border-radius: 30px; border: 1px solid var(--line); padding: 10px; background: var(--panel); }
+  .phone .scr { border-radius: 22px; overflow: hidden; height: 100%; min-height: 300px; background: linear-gradient(180deg, #28304a, #d9a9a0 14%, #e6e9e2 26%, #f5f0e4 42%, #e7d3b3 56%, #cf8a68 68%, #7d566b 76%, #1b2238 88%, #10152a); position: relative; }
+  .phone .scr span { position: absolute; left: 14px; font: italic 400 15px/1 var(--serif); color: #25314a; }
+  .phone .pill { bottom: 12px; font-size: 11px; padding: 6px 12px 6px 8px; }
+
+  /* ---------- Motion list ---------- */
+  .motion { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .motion div { border-left: 1px solid var(--line); padding: 4px 0 4px 16px; font-size: 14px; color: var(--soft); }
+  .motion b { display: block; color: var(--ink); font: 400 22px/1.15 var(--serif); margin-bottom: 4px; }
+
+  footer { margin-top: 90px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; font-size: 13px; color: var(--soft); }
+
+  .rv { opacity: 0; transform: translateY(18px); transition: opacity 1.1s ease, transform 1.1s cubic-bezier(.2,.7,.2,1); }
+  .rv.on { opacity: 1; transform: none; }
+
+  @media (max-width: 960px) {
+    .comp { grid-template-columns: 1fr 1fr; }
+    .palette { grid-template-columns: repeat(4, 1fr); }
+    .type, .layout { grid-template-columns: 1fr; }
+    .motion { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 640px) {
+    .wrap { padding: 0 18px 80px; }
+    .comp, .motion { grid-template-columns: 1fr; }
+    .palette { grid-template-columns: repeat(2, 1fr); }
+    .strip { grid-template-columns: 1fr; }
+    .band { min-height: 92px; flex-direction: row; align-items: center; }
+    .band .orb { left: auto; right: 22px; top: 50% !important; margin-top: -13px; }
+    .desk { grid-template-columns: 1fr; }
+    .ayah { font-size: 24px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    .hero .bism { clip-path: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section class="hero">
+    <div>
+      <div class="bism" lang="ar">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
+      <p class="eyebrow" style="margin-top:22px">Nirka Studio · N° 08 · Moodboard</p>
+      <h1>Te<em>duh</em></h1>
+      <p class="lede">Undangan Islami modern yang berjalan seperti satu hari: dari fajar Subuh sampai sepertiga malam. Setiap bagian adalah satu waktu, dan langit berubah pelan-pelan selama tamu menggulir. Coba gulir halaman ini, langitnya ikut berganti.</p>
+      <div class="horizon" aria-hidden="true"><div class="sunrise"></div></div>
+      <div class="words"><span>Tenang</span><span>Cahaya</span><span>Waktu salat</span><span>Jendela mihrab</span><span>Tanpa emas</span><span>Bernapas</span></div>
+      <div class="scrollhint">Gulir ke bawah ↓</div>
+    </div>
+  </section>
+
+  <section class="sec rv">
+    <div class="time"><h2>Langit sehari</h2><small>Kerangka · 7 waktu</small></div>
+    <p class="note">Undangan tidak berpindah halaman. Satu langit yang menyambung, dibagi menjadi tujuh waktu. Matahari bergerak di busur, lalu berganti bulan. Tinta teks ikut berubah: gelap saat siang, terang saat malam.</p>
+    <div class="strip">
+      <div class="band b1"><b>Subuh</b><span>Pembuka · nama · Buka undangan</span><i class="orb"></i></div>
+      <div class="band b2"><b>Duha</b><span>Ayat · mempelai</span><i class="orb"></i></div>
+      <div class="band b3"><b>Zuhur</b><span>Akad & resepsi</span><i class="orb"></i></div>
+      <div class="band b4"><b>Asar</b><span>Kisah · galeri</span><i class="orb"></i></div>
+      <div class="band b5"><b>Magrib</b><span>Hitung mundur · RSVP</span><i class="orb"></i></div>
+      <div class="band b6"><b>Isya</b><span>Ucapan · hadiah</span><i class="orb"></i></div>
+      <div class="band b7"><b>Malam</b><span>Penutup · Nirka</span><i class="orb"></i></div>
+    </div>
+    <div class="gradbar" aria-hidden="true"></div>
+  </section>
+
+  <section class="sec rv">
+    <div class="time"><h2>Palet</h2><small>Cahaya, bukan foil</small></div>
+    <p class="note">Warna diambil dari langit, bukan dari ornamen. Satu aksen hijau zaitun yang teduh untuk tombol dan titik aktif. Kilau hanya datang dari cahaya.</p>
+    <div class="palette">
+      <div class="sw"><i style="background:#28304a"></i><b>Subuh</b><code>#28304A</code></div>
+      <div class="sw"><i style="background:#d9a9a0"></i><b>Fajar</b><code>#D9A9A0</code></div>
+      <div class="sw"><i style="background:#f5f0e4"></i><b>Zuhur</b><code>#F5F0E4</code></div>
+      <div class="sw"><i style="background:#e7d3b3"></i><b>Asar</b><code>#E7D3B3</code></div>
+      <div class="sw"><i style="background:#cf8a68"></i><b>Magrib</b><code>#CF8A68</code></div>
+      <div class="sw"><i style="background:#1b2238"></i><b>Isya</b><code>#1B2238</code></div>
+      <div class="sw"><i style="background:#5e7a6c"></i><b>Teduh · aksen</b><code>#5E7A6C</code></div>
+    </div>
+    <div class="avoid"><span>Bukan ini:</span><s>Emas & foil</s><s>Siluet kubah</s><s>Bingkai arabesk tebal</s><s>Hijau terang</s><s>Lentera klise</s></div>
+  </section>
+
+  <section class="sec rv">
+    <div class="time"><h2>Huruf</h2><small>Tiga suara</small></div>
+    <p class="note">Serif tipis untuk nama dan nama waktu, sans yang ramah untuk isi, dan Amiri hanya untuk ayat dan doa. Tidak ada huruf yang sudah dipakai template Nirka lain.</p>
+    <div class="type">
+      <div class="card">
+        <div class="spec">Instrument Serif · nama & waktu</div>
+        <div class="names">Nadia <em>&amp;</em> Raka</div>
+        <p class="body-s">Sabtu, 15 Mei 2027 · <i style="font-family:var(--serif);font-size:20px">Zuhur, 12.02</i></p>
+        <div class="spec" style="margin-top:24px">Figtree · isi & tombol</div>
+        <p class="body-s" style="margin-top:10px">Dengan memohon rahmat dan rida Allah Swt., kami bermaksud menyelenggarakan pernikahan putra-putri kami.</p>
+        <div class="btns"><button class="btn" type="button">Buka undangan</button><button class="btn ghost" type="button">Simpan ke kalender</button><button class="btn ghost" type="button">Buka peta</button></div>
+      </div>
+      <div class="card">
+        <div class="spec">Amiri · ayat & doa</div>
+        <div class="ayah" lang="ar">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا</div>
+        <p class="body-s"><i style="font-family:var(--serif);font-size:19px">"Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan pasangan untukmu dari jenismu sendiri, agar kamu merasa tenteram kepadanya."</i></p>
+        <p class="spec" style="margin-top:12px">QS. Ar-Rum : 21</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec rv">
+    <div class="time"><h2>Komponen</h2><small>Milik Teduh sendiri</small></div>
+    <p class="note">Tidak ada judul bagian seragam dan tidak ada kartu yang sama berulang. Setiap waktu punya bentuknya sendiri.</p>
+    <div class="comp">
+      <div class="card">
+        <div class="stage st-open"><div class="in">
+          <div class="ar" lang="ar">بِسْمِ ٱللَّٰهِ</div>
+          <div class="nm">Nadia <em>&amp;</em> Raka</div>
+          <div class="to">Kepada Bapak/Ibu/Saudara/i · Tamu Undangan</div>
+          <button class="btn" type="button">Buka undangan</button>
+        </div></div>
+        <h3>Subuh: fajar pembuka</h3>
+        <p>Langit gelap, cakrawala menyala, matahari naik pelan, nama muncul huruf demi huruf. Hanya bagian ini yang setinggi layar.</p>
+      </div>
+      <div class="card">
+        <div class="stage st-ayah"><div>
+          <div class="ln" lang="ar">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم</div>
+          <div class="ln" lang="ar">مِّنْ أَنفُسِكُمْ أَزْوَاجًا</div>
+          <div class="ln" lang="ar">لِّتَسْكُنُوا إِلَيْهَا</div>
+          <div class="tr">"…agar kamu merasa tenteram kepadanya."</div>
+        </div></div>
+        <h3>Duha: ayat bernapas</h3>
+        <p>Ayat muncul baris demi baris di kabut pagi, terjemahan menyusul. Banyak ruang, tanpa bingkai.</p>
+      </div>
+      <div class="card">
+        <div class="stage st-arch"><div class="arch"><div class="face"></div><div class="beam"></div></div><div class="floorlight"></div></div>
+        <h3>Jendela lengkung</h3>
+        <p>Foto mempelai dan galeri dibingkai lengkung mihrab yang ramping. Berkas cahaya bergeser dari kiri (pagi) ke kanan (sore).</p>
+      </div>
+      <div class="card">
+        <div class="stage st-arc">
+          <div class="arcwrap">
+            <svg viewBox="0 0 300 120" aria-hidden="true">
+              <path d="M10 112 A140 100 0 0 1 290 112" fill="none" stroke="rgba(37,49,74,.35)" stroke-dasharray="3 5"/>
+              <line x1="0" y1="112" x2="300" y2="112" stroke="rgba(37,49,74,.4)"/>
+              <g fill="#f5f0e4" stroke="#25314a" stroke-width="1">
+                <circle cx="10" cy="112" r="4"/><circle cx="41" cy="60" r="4"/><circle cx="96" cy="23" r="4"/><circle cx="150" cy="12" r="4"/><circle cx="204" cy="23" r="4"/><circle cx="259" cy="60" r="4"/><circle cx="290" cy="112" r="4"/>
+              </g>
+              <circle id="arcSun" cx="150" cy="12" r="10" fill="#fff6e2" stroke="#cf8a68" stroke-width="1.5"/>
+            </svg>
+            <div class="lbls"><span>Subuh</span><span>Duha</span><span>Zuhur</span><span>Asar</span><span>Magrib</span><span>Isya</span></div>
+          </div>
+          <div class="pill"><svg viewBox="0 0 38 20" aria-hidden="true"><path d="M2 18 A17 15 0 0 1 36 18" fill="none" stroke="rgba(239,232,218,.5)"/><circle id="pillSun" cx="19" cy="4" r="3.5" fill="#fff6e2"/></svg><span id="pillLbl">Zuhur · Acara</span></div>
+        </div>
+        <h3>Busur langit</h3>
+        <p>Navigasi utama. Mobile: kapsul kecil di bawah layar, ketuk untuk membuka busur besar dan melompat ke waktu mana pun. Desktop: busur besar di panel kiri.</p>
+      </div>
+      <div class="card">
+        <div class="stage st-dial"><div class="dial"><div class="shadow"></div><i></i></div><div class="dialcap">2019 → 2027</div></div>
+        <h3>Asar: jam istiwa'</h3>
+        <p>Kisah dibaca lewat bayangan tongkat yang berputar ke babak berikutnya saat tamu menggulir. Bukan kartu linimasa bertumpuk.</p>
+      </div>
+      <div class="card">
+        <div class="stage st-sun"><div class="sun"></div><div class="below"></div><div class="line"></div>
+          <div class="cd"><div><b id="cdD">148</b><span>hari</span></div><div><b id="cdH">06</b><span>jam</span></div><div><b id="cdM">24</b><span>menit</span></div><div><b id="cdS">10</b><span>detik</span></div></div>
+          <div class="cap">Menuju hari bahagia, seperti menanti Magrib.</div>
+        </div>
+        <h3>Magrib: matahari turun</h3>
+        <p>Hitung mundur di atas garis horizon. Matahari turun perlahan selama tamu berada di bagian ini, lalu RSVP menyusul.</p>
+      </div>
+      <div class="card">
+        <div class="stage st-star" id="stars">
+          <div class="wish" id="wish"><b>Dimas & Ayu</b>Barakallahu lakuma wa baraka 'alaikuma. Sampai jumpa di Bandung.</div>
+        </div>
+        <h3>Isya: ucapan jadi bintang</h3>
+        <p>Setiap ucapan tamu adalah satu bintang. Ketuk bintang untuk membaca, daftar lengkap tetap tersedia. Ucapan baru langsung muncul sebagai bintang baru.</p>
+      </div>
+      <div class="card">
+        <div class="stage st-gift"><div class="gift">
+          <small>Bank Contoh</small>
+          <div class="num" id="accNum">0000 1234 5678</div>
+          <div class="who">a.n. Nadia Kirana</div>
+          <button class="btn" type="button" id="copyBtn">Salin nomor rekening</button>
+        </div></div>
+        <h3>Hadiah yang tenang</h3>
+        <p>Kartu bergaris tipis di langit malam. Tombol menyebut aksinya dengan jelas dan memberi konfirmasi "Nomor tersalin".</p>
+      </div>
+      <div class="card">
+        <div class="stage" style="background:linear-gradient(180deg,#0b0f1f,#10152a);color:#efe8da;text-align:center">
+          <div style="padding:18px">
+            <div style="width:34px;height:34px;margin:0 auto 14px;border-radius:50%;box-shadow:inset -9px -3px 0 0 #f4ecd8"></div>
+            <div style="font:italic 400 26px/1.1 var(--serif)">Terima kasih telah menemani hari kami.</div>
+            <div style="font:600 10px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;opacity:.6;margin-top:16px">Dibuat dengan Nirka Studio</div>
+          </div>
+        </div>
+        <h3>Malam: penutup & Nirka</h3>
+        <p>Sepertiga malam, bulan sabit, doa penutup. Lalu halaman terakhir khusus Nirka Studio.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec rv">
+    <div class="time"><h2>Tata letak</h2><small>Desktop & mobile</small></div>
+    <p class="note">Desktop tetap pola Laras: panel kiri tetap, undangan di kolom kanan. Langit di panel ikut berubah sinkron. Di mobile, satu kolom dengan kapsul busur di bawah. Tanpa ruang kosong besar: setiap waktu tingginya mengikuti isi.</p>
+    <div class="layout">
+      <div class="desk">
+        <div class="left">
+          <div><div class="spec" style="color:inherit;opacity:.6">Teduh · 15.05.2027</div><div class="nm" style="margin-top:10px">Nadia &amp; Raka</div></div>
+          <svg viewBox="0 0 300 120" aria-hidden="true" style="width:100%"><path d="M10 112 A140 100 0 0 1 290 112" fill="none" stroke="rgba(37,49,74,.35)" stroke-dasharray="3 5"/><line x1="0" y1="112" x2="300" y2="112" stroke="rgba(37,49,74,.4)"/><circle cx="150" cy="12" r="10" fill="#fff6e2" stroke="#cf8a68" stroke-width="1.5"/></svg>
+          <ol><li><i></i>Subuh · Pembuka</li><li><i></i>Duha · Mempelai</li><li class="on"><i></i>Zuhur · Acara</li><li><i></i>Asar · Kisah</li><li><i></i>Magrib · Hitung mundur</li><li><i></i>Isya · Ucapan</li><li><i></i>Malam · Penutup</li></ol>
+        </div>
+        <div class="right">
+          <div class="blk">Zuhur · 12.02</div>
+          <div class="blk" style="height:70px">Akad nikah · 08.00 · Masjid Agung</div>
+          <div class="blk" style="height:70px">Resepsi · 11.00 · Taman Langit</div>
+          <div class="blk a"></div>
+        </div>
+      </div>
+      <div class="phone"><div class="scr">
+        <span style="top:4%;color:#efe8da">Subuh</span><span style="top:20%">Duha</span><span style="top:36%">Zuhur</span><span style="top:51%">Asar</span><span style="top:65%;color:#efe8da">Magrib</span><span style="top:80%;color:#efe8da">Isya</span>
+        <div class="pill"><svg viewBox="0 0 38 20" aria-hidden="true"><path d="M2 18 A17 15 0 0 1 36 18" fill="none" stroke="rgba(239,232,218,.5)"/><circle cx="19" cy="4" r="3.5" fill="#fff6e2"/></svg>Zuhur · Acara</div>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="sec rv">
+    <div class="time"><h2>Gerak</h2><small>Banyak, tapi pelan</small></div>
+    <p class="note">Durasi 700–1400 ms dengan easing lembut. Tidak ada yang meloncat. Bila tamu memilih kurangi gerak, warna langit tetap berganti tapi gerakannya dimatikan.</p>
+    <div class="motion">
+      <div><b>Fajar menyingsing</b>Cakrawala menyala, matahari naik, basmalah tergambar dari kanan ke kiri.</div>
+      <div><b>Langit menyambung</b>Warna langit dan tinta diinterpolasi terus mengikuti posisi gulir.</div>
+      <div><b>Cahaya jendela</b>Berkas cahaya dan pantulan di lantai bergeser sesuai waktu.</div>
+      <div><b>Ayat bernapas</b>Baris ayat muncul bergantian, terjemahan menyusul.</div>
+      <div><b>Bayangan berputar</b>Jam istiwa' menunjuk babak kisah yang sedang dibaca.</div>
+      <div><b>Bintang muncul</b>Bintang berkedip satu per satu saat memasuki Isya.</div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Teduh · N° 08 · Moodboard v1 · 17 Desember 2026</span>
+    <span>Brief: docs/teduh-design.md · Berikutnya: wireframe</span>
+  </footer>
+</div>
+
+<script>
+  // Langit halaman ikut berganti saat digulir (Subuh → Malam)
+  const stops = [
+    { t: 0.00, top: [40,48,74],   bot: [74,79,107],  ink: 'n' },
+    { t: 0.12, top: [52,56,86],   bot: [120,98,118], ink: 'n' },
+    { t: 0.18, top: [201,211,214], bot: [230,233,226], ink: 'd' },
+    { t: 0.24, top: [201,211,214], bot: [230,233,226], ink: 'd' },
+    { t: 0.42, top: [207,221,226], bot: [245,240,228], ink: 'd' },
+    { t: 0.62, top: [233,220,196], bot: [231,211,179], ink: 'd' },
+    { t: 0.68, top: [92,62,84],   bot: [150,92,84],  ink: 'n' },
+    { t: 0.76, top: [92,62,84],   bot: [150,92,84],  ink: 'n' },
+    { t: 0.88, top: [20,26,46],   bot: [27,34,56],   ink: 'n' },
+    { t: 1.00, top: [11,15,31],   bot: [16,21,42],   ink: 'n' }
+  ];
+  const root = document.documentElement;
+  const mix = (a, b, k) => a.map((v, i) => Math.round(v + (b[i] - v) * k));
+  const rgb = c => `rgb(${c.join(',')})`;
+  function paint() {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+    let i = 0; while (i < stops.length - 2 && p > stops[i + 1].t) i++;
+    const a = stops[i], b = stops[i + 1], k = (p - a.t) / (b.t - a.t);
+    const top = mix(a.top, b.top, k), bot = mix(a.bot, b.bot, k);
+    root.style.setProperty('--sky-top', rgb(top));
+    root.style.setProperty('--sky-bottom', rgb(bot));
+    // pilih tinta yang kontrasnya paling tinggi terhadap warna tengah langit
+    const L = c => { const f = v => (v /= 255) <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; return .2126 * f(c[0]) + .7152 * f(c[1]) + .0722 * f(c[2]); };
+    const bg = L(mix(top, bot, .5)), cr = (a, b) => (Math.max(a, b) + .05) / (Math.min(a, b) + .05);
+    root.style.setProperty('--ink', cr(bg, L([37,49,74])) >= cr(bg, L([239,232,218])) ? '#25314a' : '#efe8da');
+  }
+  addEventListener('scroll', paint, { passive: true }); addEventListener('resize', paint); paint();
+
+  // Munculkan bagian pelan-pelan
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+  // Matahari bergerak di busur (demo navigasi)
+  const names = ['Subuh · Pembuka','Duha · Mempelai','Zuhur · Acara','Asar · Kisah','Magrib · Hitung mundur','Isya · Ucapan'];
+  const sun = document.getElementById('arcSun'), ps = document.getElementById('pillSun'), pl = document.getElementById('pillLbl');
+  let a = 0;
+  function arc() {
+    a = (a + 0.0026) % 1;
+    const th = Math.PI * (1 - a);
+    sun.setAttribute('cx', (150 + 140 * Math.cos(th)).toFixed(1));
+    sun.setAttribute('cy', (112 - 100 * Math.sin(th)).toFixed(1));
+    ps.setAttribute('cx', (19 + 17 * Math.cos(th)).toFixed(1));
+    ps.setAttribute('cy', (18 - 14 * Math.sin(th)).toFixed(1));
+    pl.textContent = names[Math.min(names.length - 1, Math.floor(a * names.length))];
+    requestAnimationFrame(arc);
+  }
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(arc);
+
+  // Hitung mundur contoh ke 15 Mei 2027 08.00 WIB
+  const target = Date.parse('2027-05-15T08:00:00+07:00');
+  const pad = n => String(n).padStart(2, '0');
+  function tick() {
+    let s = Math.max(0, Math.floor((target - Date.now()) / 1000));
+    document.getElementById('cdD').textContent = Math.floor(s / 86400);
+    document.getElementById('cdH').textContent = pad(Math.floor(s % 86400 / 3600));
+    document.getElementById('cdM').textContent = pad(Math.floor(s % 3600 / 60));
+    document.getElementById('cdS').textContent = pad(s % 60);
+  }
+  tick(); setInterval(tick, 1000);
+
+  // Bintang ucapan
+  const wishes = [
+    ['Dimas & Ayu', "Barakallahu lakuma wa baraka 'alaikuma. Sampai jumpa di Bandung."],
+    ['Tante Rina', 'Semoga menjadi keluarga sakinah, mawaddah, wa rahmah. Aamiin.'],
+    ['Sekar', 'Ikut bahagia! Semoga selalu saling meneduhkan.'],
+    ['Pak Hadi', 'Selamat menempuh hidup baru, semoga diberkahi sampai jannah.'],
+    ['Bima', 'Maaf belum bisa hadir. Doa terbaik dari jauh.']
+  ];
+  const sky = document.getElementById('stars'), wish = document.getElementById('wish');
+  const pos = [[18,18],[42,10],[70,22],[86,12],[30,36],[58,32],[12,44],[80,40],[48,50],[66,8]];
+  pos.forEach(([x, y], i) => {
+    const s = document.createElement('button');
+    s.className = 'star'; s.type = 'button'; s.style.left = x + '%'; s.style.top = y + '%'; s.style.border = '0'; s.style.padding = '0';
+    s.setAttribute('aria-label', 'Baca ucapan ' + wishes[i % wishes.length][0]);
+    s.addEventListener('click', () => {
+      const [n, m] = wishes[i % wishes.length];
+      wish.style.opacity = 0;
+      setTimeout(() => { wish.innerHTML = `<b>${n}</b>${m}`; wish.style.opacity = 1; }, 300);
+    });
+    sky.insertBefore(s, wish);
+  });
+
+  // Tombol salin
+  const btn = document.getElementById('copyBtn');
+  btn.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(document.getElementById('accNum').textContent.replace(/\s/g, '')); } catch (e) {}
+    btn.textContent = 'Nomor tersalin ✓';
+    setTimeout(() => { btn.textContent = 'Salin nomor rekening'; }, 2200);
+  });
+</script>
+</body>
+</html>
