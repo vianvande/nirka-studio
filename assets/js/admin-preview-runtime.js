@@ -17,7 +17,7 @@ function nirkaDraftRuntime(config) {
     nativeHTML.set.call(this,nativeHTML.get.call(template));
   }});
   function resetLegacy() {
-    if (['invitation-special-05','invitation-kala','invitation-laras','invitation-jejak','invitation-rilisan','invitation-teduh','invitation-sekar'].includes(config.folder)) return;
+    if (['invitation-special-05','invitation-kala','invitation-laras','invitation-jejak','invitation-rilisan','invitation-teduh','invitation-sekar','invitation-warta'].includes(config.folder)) return;
     const blank = ['hero-date','overlay-date','akad-datetime','akad-lokasi','resepsi-datetime','resepsi-lokasi','rsvp-deadline','quote-text','quote-ref','pria-ig','wanita-ig','gift-address-text','gift-address-name'];
     blank.forEach(id => { const node = document.getElementById(id); if (node) node.textContent = ''; });
     document.querySelectorAll('.hero-date,.overlay-date').forEach(node => node.textContent = '');
@@ -32,11 +32,11 @@ function nirkaDraftRuntime(config) {
     }
   }
   function rendered() {
-    if (!['invitation-special-05','invitation-kala','invitation-laras','invitation-jejak','invitation-rilisan','invitation-teduh','invitation-sekar'].includes(config.folder)) {
+    if (!['invitation-special-05','invitation-kala','invitation-laras','invitation-jejak','invitation-rilisan','invitation-teduh','invitation-sekar','invitation-warta'].includes(config.folder)) {
       if (!data.pria) { const node = document.getElementById('pria-name'); if (node) node.textContent = 'Nama pria belum diisi'; }
       if (!data.wanita) { const node = document.getElementById('wanita-name'); if (node) node.textContent = 'Nama wanita belum diisi'; }
       const story = document.getElementById('love-story-section'); if (story) story.style.display = array(data.stories).length ? 'block' : 'none';
-      const gallery = document.getElementById('gallery'); if (gallery && config.folder !== 'invitation-special-04') gallery.style.display = array(data.gallery).length ? 'block' : 'none';
+      const gallery = document.getElementById('gallery'); if (gallery) gallery.style.display = array(data.gallery).length ? 'block' : 'none';
       const hasAccounts = array(data.giftAcc).length || (typeof data.giftAcc === 'string' && data.giftAcc.trim() && !data.giftAcc.trim().startsWith('['));
       const gifts = document.getElementById('gift-accounts-container'); if (gifts) gifts.hidden = !hasAccounts;
       document.querySelectorAll('.countdown,.countdown-editorial-bar').forEach(node => { node.hidden = !data.akadTgl && !data.resepsiTgl; });

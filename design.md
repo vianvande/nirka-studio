@@ -74,7 +74,7 @@ Reduced motion: tanpa stage sticky, gerak horizontal, gelombang otomatis, atau r
 Skip link, landmark, heading, fokus terlihat, aria-pressed untuk filter, aria-expanded untuk menu, dan alt kosong pada gambar dekoratif tersedia. CTA demo tetap terlihat tanpa hover.
 
 ## 9. Konten dan batas
-Katalog: Editorial Minimal → Special 04; Romantic Doodle → Special 05; Sekar → Sekar (dulu Botanical Romance / Special 03). Preview HTML/CSS memberi gambaran gaya; demo membuka renderer asli dengan data contoh.
+Katalog: Warta → Warta (dulu Editorial Minimal / Special 04); Romantic Doodle → Special 05; Sekar → Sekar (dulu Botanical Romance / Special 03). Preview HTML/CSS memberi gambaran gaya; demo membuka renderer asli dengan data contoh.
 Harga mengikuti penawaran terdahulu: Rp149rb / Rp249rb / Rp399rb. Pemilik perlu memverifikasi fitur paket, domain, revisi, dan penawaran sebelum publikasi. Tidak memuat testimoni, statistik pelanggan, atau janji pengerjaan yang belum dibuktikan.
 Kuis, personalisasi nama, bilingual, mode orang tua, dan bundle acara belum termasuk. Admin dan backend di luar lingkup homepage ini.
 
@@ -91,7 +91,7 @@ Pemeriksaan browser: 320×568, 360×800, 390×844, 768×1024, 870×715, 1024×76
 
 ## Halaman pemesanan
 Implementasi tambahan: order.html, assets/css/order.css, assets/js/order.js. Memakai keluarga putih–biru, kapsul header, tipografi Manrope/DM Sans, kartu pilihan native radio, dan ringkasan samping. Alur: Desain → Paket → Data singkat → Ringkasan → WhatsApp. Pada <=1100px pilihan desain dan paket satu kolom; <=760px ringkasan berpindah ke bawah form. Input 16px menghindari pembesaran otomatis di ponsel. Error dekat field, role alert global, heading mendapat fokus saat berpindah, step aktif aria-current. Nilai pengguna di ringkasan memakai textContent.
-CTA katalog homepage membawa design=editorial/romantic/botanical; CTA paket membawa package=starter/premium/vip. Halaman pesanan memvalidasi identifier melalui registry lokal. Harga dihitung dari registry, bukan query URL. Konsultasi umum tetap langsung ke WhatsApp. Data form tidak disimpan ke localStorage/admin; tidak ada klaim pesanan tersimpan. Ringkasan dikirim hanya jika pengguna melanjutkan dan mengirim sendiri di WhatsApp.
+CTA katalog homepage membawa design=warta/romantic/sekar (tautan lama design=editorial dan design=botanical tetap diterima); CTA paket membawa package=starter/premium/vip. Halaman pesanan memvalidasi identifier melalui registry lokal. Harga dihitung dari registry, bukan query URL. Konsultasi umum tetap langsung ke WhatsApp. Data form tidak disimpan ke localStorage/admin; tidak ada klaim pesanan tersimpan. Ringkasan dikirim hanya jika pengguna melanjutkan dan mengirim sendiri di WhatsApp.
 
 ## Identitas browser dan preview berbagi
 Favicon n + bintang cobalt: SVG, ICO 16/32/48px, PNG 16/32px, dan Apple touch icon 180px di assets/brand/. Social preview 1200×630px memakai wordmark, headline “Undangan digital. Cerita kalian.”, komposisi kartu undangan ilustratif, serta palet putih–biru. File: assets/brand/social-preview.png. Ilustrasi nama/tanggal bukan undangan pelanggan.

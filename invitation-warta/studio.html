@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#F1EEE7">
+    <title>Nirka Studio · Warta N° 01</title>
+    <link rel="stylesheet" href="style.css?v=warta-1">
+</head>
+
+<body class="studio-page">
+    <!-- Halaman Nirka Studio, terpisah dari undangan. Dibuka dari "Dirangkai oleh Nirka Studio" di kolofon. -->
+    <main class="studio" aria-labelledby="studio-title">
+        <a class="link-btn studio-back" id="studio-back" href="index.html">&larr; Kembali ke undangan</a>
+        <div class="studio-sheet">
+            <div class="row lbl"><span>Kolofon</span><span>Warta · N° 01</span></div>
+            <div class="rule-2"></div>
+            <p class="lbl studio-kicker">Undangan ini dirangkai oleh</p>
+            <h1 class="studio-mark" id="studio-title" aria-label="Nirka Studio"><span aria-hidden="true">nirka<svg class="studio-star" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2v28M2 16h28M6.1 6.1l19.8 19.8M25.9 6.1 6.1 25.9"/></svg></span><small aria-hidden="true">Studio</small></h1>
+            <p class="studio-lead">Warta adalah desain N° 01 dari Nirka Studio: undangan pernikahan sebagai satu edisi khusus koran, dari sampul berlabel nama tamu sampai kolofon. Tanpa foto, tipografi menjadi gambarnya.</p>
+            <div class="studio-catalog">
+                <p class="lbl">Koleksi undangan Nirka</p>
+                <ol class="toc">
+                    <li class="on" aria-current="true"><span class="toc-no">N° 01</span><span class="toc-name">Warta</span><span class="toc-pg">sedang Anda buka</span></li>
+                    <li><span class="toc-no">N° 02</span><span class="toc-name">Romantic Doodle</span></li>
+                    <li><span class="toc-no">N° 03</span><span class="toc-name">Sekar</span></li>
+                    <li><span class="toc-no">N° 04</span><span class="toc-name">Kala</span></li>
+                    <li><span class="toc-no">N° 05</span><span class="toc-name">Laras</span></li>
+                    <li><span class="toc-no">N° 06</span><span class="toc-name">Jejak</span></li>
+                    <li><span class="toc-no">N° 07</span><span class="toc-name">Rilisan</span></li>
+                    <li><span class="toc-no">N° 08</span><span class="toc-name">Teduh</span></li>
+                </ol>
+            </div>
+            <div class="studio-actions">
+                <a class="btn fill" href="../order.html?design=warta">Buat undangan seperti ini</a>
+                <a class="btn" href="../index.html#desain">Lihat desain lain</a>
+            </div>
+            <div class="rule-2"></div>
+            <p class="lbl studio-foot">© 2027 Nirka Studio · nirka.id</p>
+        </div>
+    </main>
+    <script>
+        // Kembali ke undangan yang sama (query ?id= / ?to= ikut dibawa).
+        document.getElementById('studio-back').href = 'index.html' + location.search;
+    </script>
+</body>
+
+</html>

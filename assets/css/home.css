@@ -345,3 +345,13 @@ html.compact-motion .stationery-romantic{transform:rotate(12deg)}
 .design-visual:hover .skr-rose{rotate:4deg}
 @media(max-width:720px){.skr-rose{right:2%;height:40%}}
 @media(prefers-reduced-motion:reduce){.skr-birds{animation:none}}
+/* Warta (N° 01): satu edisi koran di atas meja, dengan label alamat tamu */
+.design-visual.warta{background:#e3ddd2!important}
+.warta-paper{position:relative;justify-content:flex-start!important;gap:0;padding:18px 14px!important;background:#f4f1ea!important;color:#1b1b1b;box-shadow:0 1px 0 #1b1b1b1f,0 18px 28px -16px #1b1b1b66!important}
+.warta-paper::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:linear-gradient(90deg,transparent,#1b1b1b14 20%,#1b1b1b14 80%,transparent);pointer-events:none}
+.wrt-top{display:flex;justify-content:space-between;width:100%;padding-bottom:5px;border-bottom:1px solid #1b1b1b;font-size:6px;font-weight:600;letter-spacing:.18em}
+.wrt-mast{width:100%;padding:4px 0 2px;border-top:2px solid #1b1b1b;margin-top:2px;font-family:'Instrument Serif',Georgia,serif;font-size:46px;line-height:1;letter-spacing:-.01em}
+.wrt-rule{width:100%;height:5px;border-top:2px solid #1b1b1b;border-bottom:1px solid #1b1b1b}
+.warta-paper .serif{margin:auto 0;font-family:'Instrument Serif',Georgia,serif;font-size:32px;line-height:1}
+.wrt-label{display:flex;flex-direction:column;gap:3px;padding:7px 12px;border:1px dashed #1b1b1b;background:#fbfaf6;font-size:6px;font-weight:600;letter-spacing:.16em;color:#6f675d;transform:rotate(-2deg)}
+.wrt-label b{font-family:'Instrument Serif',Georgia,serif;font-size:14px;font-weight:400;letter-spacing:0;color:#1b1b1b}

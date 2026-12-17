@@ -1924,7 +1924,7 @@
             <label class="form-label">Template</label>
             <select class="form-select" id="f-template">
               <option value="Sekar">Sekar (Botanical Klasik)</option>
-              <option value="Special 04 (Editorial Minimal)">Special 04 (Editorial Minimal)</option>
+              <option value="Warta">Warta (Editorial Minimal)</option>
               <option value="Special 05 (Romantic Doodle)">Special 05 (Romantic Doodle)</option>
               <option value="Teduh">Teduh (Islami Modern)</option>
               <option value="Rilisan">Rilisan (Vinyl Zine)</option>
@@ -2068,6 +2068,7 @@
     const PAKET_HARGA = { Starter: 149000, Premium: 249000, VIP: 399000 };
     const TMPL_CLASS = {
       'Sekar': 'gold-t',
+      'Warta': 'minimal-t',
       'Special 03': 'gold-t',
       'Special 04 (No Photo)': 'minimal-t',
       'Special 04 (Editorial Minimal)': 'minimal-t',
@@ -2087,14 +2088,15 @@
     function getTemplateFolder(tmplName) {
       if (tmplName === 'Teduh') return 'invitation-teduh';
       if (tmplName === 'Sekar') return 'invitation-sekar';
+      if (tmplName === 'Warta') return 'invitation-warta';
       if (tmplName === 'Rilisan') return 'invitation-rilisan';
       if (tmplName === 'Jejak') return 'invitation-jejak';
       if (tmplName === 'Laras') return 'invitation-laras';
       if (tmplName === 'Kala') return 'invitation-kala';
-      if (!tmplName) return 'invitation-special-04';
+      if (!tmplName) return 'invitation-warta';
       if (tmplName === 'Special 05 (Romantic Doodle)') return 'invitation-special-05';
       if (tmplName.includes('04') || tmplName.includes('Minimal') || tmplName.includes('No Photo')) {
-        return 'invitation-special-04';
+        return 'invitation-warta';
       }
       return 'invitation-sekar';
     }
@@ -2770,6 +2772,7 @@
     function renderTemplateStats() {
       const tmplData = [
         { name: 'Teduh · Islami Modern', key: 'Teduh', icon: '☾', color: 'blue' },
+        { name: 'Warta · Editorial Minimal', key: 'Warta', icon: '❝', color: 'blue' },
         { name: 'Sekar · Botanical Klasik', key: 'Sekar', icon: '❀', color: 'gold' },
         { name: 'Rilisan · Vinyl Zine', key: 'Rilisan', icon: '◉', color: 'blue' },
         { name: 'Jejak · Travel Journal', key: 'Jejak', icon: '✈', color: 'blue' },

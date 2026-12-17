@@ -983,7 +983,7 @@
         <label class="field-label">Template</label>
         <select class="field-select" id="f-template" onchange="autoGenerate()">
           <!-- Nilai = nama template di admin (agar terisi dari pesanan); teks = nama katalog untuk pelanggan. -->
-          <option value="Special 04 (Editorial Minimal)">N° 01 · Editorial Minimal</option>
+          <option value="Warta">N° 01 · Warta</option>
           <option value="Special 05 (Romantic Doodle)">N° 02 · Romantic Doodle</option>
           <option value="Sekar">N° 03 · Sekar</option>
           <option value="Kala">N° 04 · Kala</option>
@@ -1221,7 +1221,7 @@
     const TEMPLATE_ALIASES = {
       'Special 03': 'Sekar', 'Special 03 (Premium)': 'Sekar', 'Elegant Gold': 'Sekar',
       'Nusantara Heritage': 'Sekar', 'Floral Romance': 'Sekar', 'Bold Contemporary': 'Sekar',
-      'Special 04 (No Photo)': 'Special 04 (Editorial Minimal)', 'Minimalist Modern': 'Special 04 (Editorial Minimal)'
+      'Special 04': 'Warta', 'Special 04 (No Photo)': 'Warta', 'Special 04 (Editorial Minimal)': 'Warta', 'Minimalist Modern': 'Warta'
     };
     function setTemplate(value) {
       const select = document.getElementById('f-template');
