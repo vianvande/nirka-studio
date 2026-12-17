@@ -1926,6 +1926,7 @@
               <option value="Special 03">Special 03 (Premium)</option>
               <option value="Special 04 (Editorial Minimal)">Special 04 (Editorial Minimal)</option>
               <option value="Special 05 (Romantic Doodle)">Special 05 (Romantic Doodle)</option>
+              <option value="Rilisan">Rilisan (Vinyl Zine)</option>
               <option value="Jejak">Jejak (Travel Journal)</option>
               <option value="Laras">Laras (Modern Heritage)</option>
               <option value="Kala">Kala (Photo Editorial)</option>
@@ -2072,6 +2073,7 @@
       'Kala': 'minimal-t',
       'Laras': 'minimal-t',
       'Jejak': 'minimal-t',
+      'Rilisan': 'minimal-t',
       'Elegant Gold': 'gold-t',
       'Nusantara Heritage': 'java-t',
       'Floral Romance': 'floral-t',
@@ -2080,6 +2082,7 @@
     };
 
     function getTemplateFolder(tmplName) {
+      if (tmplName === 'Rilisan') return 'invitation-rilisan';
       if (tmplName === 'Jejak') return 'invitation-jejak';
       if (tmplName === 'Laras') return 'invitation-laras';
       if (tmplName === 'Kala') return 'invitation-kala';
@@ -2761,6 +2764,7 @@
 
     function renderTemplateStats() {
       const tmplData = [
+        { name: 'Rilisan · Vinyl Zine', key: 'Rilisan', icon: '◉', color: 'blue' },
         { name: 'Jejak · Travel Journal', key: 'Jejak', icon: '✈', color: 'blue' },
         { name: 'Laras · Modern Heritage', key: 'Laras', icon: '◇', color: 'orange' },
         { name: 'Kala · Photo Editorial', key: 'Kala', icon: '◩', color: 'blue' },

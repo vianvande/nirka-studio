@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rilisan — Arah revisi v3 · Nirka Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Permanent+Marker&family=Special+Elite&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #a6c2d6; --paper-dk: #8faec4; --ivory: #f1e9d6; --ivory-2: #e9dfc6;
+    --ink: #24211c; --ink-blue: #2e4a63; --ink-soft: #4a4438;
+    --black: "UnifrakturMaguntia", Georgia, serif; --cond: "Anton", Impact, sans-serif;
+    --mono: "Courier Prime", "Courier New", monospace; --stamp: "Special Elite", "Courier New", monospace;
+    --marker: "Permanent Marker", cursive;
+    --dots: radial-gradient(circle, rgba(36,33,28,.55) 1px, transparent 1.5px) 0 0 / 5px 5px;
+    --speck: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .14  0 0 0 0 .13  0 0 0 0 .11  0 0 0 -2.4 1.25'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #ecebe6; color: #1d1d1b; font: 400 15px/1.6 system-ui, sans-serif; }
+  .doc { max-width: 1240px; margin: 0 auto; padding: 48px 28px 90px; }
+  .doc h1 { font: 700 32px/1.15 system-ui, sans-serif; margin: 0 0 10px; }
+  .doc h2 { font: 700 22px/1.2 system-ui, sans-serif; margin: 56px 0 8px; }
+  .lede { max-width: 760px; color: #444; }
+  .num { font: 700 12px/1 ui-monospace, monospace; color: #b3261e; letter-spacing: .1em; }
+  table.cmp { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 14px; background: #fff; }
+  .cmp th, .cmp td { border: 1px solid #ddd; padding: 9px 11px; text-align: left; vertical-align: top; }
+  .cmp th { background: #f5f4f0; font-weight: 700; }
+  .cmp td.me { background: #eef5fa; font-weight: 600; }
+  .cmp td.old { color: #8a3a30; }
+  .frames { display: flex; flex-wrap: wrap; gap: 34px 28px; margin-top: 22px; align-items: flex-start; }
+  .frame { width: 360px; flex: none; }
+  .frame > .cap { font: 700 12px/1.4 ui-monospace, monospace; letter-spacing: .06em; text-transform: uppercase; margin: 0 0 8px; }
+  .frame > .why { font-size: 13px; color: #555; margin: 10px 0 0; }
+  .phone { position: relative; width: 360px; overflow: hidden; border: 1px solid #c9c9c4; border-radius: 22px; background: var(--paper); color: var(--ink); font: 400 15px/1.55 var(--mono); padding: 26px 20px 30px; isolation: isolate; }
+  .phone::after { content: ""; position: absolute; inset: 0; background: var(--speck); opacity: .22; mix-blend-mode: multiply; pointer-events: none; z-index: 9; }
+  .phone.ivory { background: var(--ivory); }
+  .rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin-top: 18px; }
+  .rule { background: #fff; border: 1px solid #ddd; padding: 14px 16px; font-size: 14px; }
+  .rule b { display: block; margin-bottom: 4px; }
+
+  /* ===== Bahasa visual baru ===== */
+  /* 1. Huruf potongan (ransom note): tiap huruf dari "majalah" berbeda */
+  .ransom { display: flex; flex-wrap: wrap; gap: 3px 2px; margin: 0; line-height: 1; }
+  .ransom .w { display: inline-flex; gap: 2px; margin-right: 10px; }
+  .ransom span.l { display: inline-grid; place-items: center; min-width: .66em; padding: .06em .1em .02em; font-size: 40px; transform: rotate(var(--r, 0deg)) translateY(var(--y, 0)); }
+  .l.f0 { font-family: var(--cond); background: var(--ivory); border: 1.5px solid var(--ink); }
+  .l.f1 { font-family: var(--black); background: var(--ink); color: var(--ivory); }
+  .l.f2 { font: 700 1em/1 var(--mono); background: var(--paper-dk); border: 1.5px solid var(--ink); text-transform: lowercase; }
+  .l.f3 { font-family: var(--stamp); background: #fff8e8; text-decoration: underline 2px; }
+  .l.f4 { font-family: var(--black); background: var(--ivory-2); }
+  .ransom.sm span.l { font-size: 28px; }
+  /* 2. Cetak riso meleset: lapisan biru tua bergeser */
+  .riso { text-shadow: 2.5px 2px 0 rgba(46, 74, 99, .55); }
+  .riso-box { box-shadow: 4px 4px 0 rgba(46, 74, 99, .55); }
+  /* 3. Isolasi kain (gaffer), staples, coretan spidol */
+  .gaffer { position: absolute; height: 22px; width: 88px; background: #2b2924; opacity: .92; clip-path: polygon(2% 10%, 100% 0, 98% 90%, 0 100%); }
+  .gaffer.light { background: rgba(241, 233, 214, .85); }
+  .staple { position: absolute; width: 22px; height: 5px; border: 1.5px solid #777; border-bottom: 0; }
+  .scrawl { font: 400 20px/1.1 var(--marker); transform: rotate(-4deg); }
+  .circle-mark { position: absolute; border: 2.5px solid var(--ink); border-radius: 50%; transform: rotate(-8deg); pointer-events: none; }
+  .xerox img { filter: grayscale(1) contrast(2.1) brightness(1.15); mix-blend-mode: multiply; }
+  .torn-b { clip-path: polygon(0 0, 100% 0, 100% 94%, 93% 100%, 86% 95%, 78% 99%, 70% 94%, 61% 100%, 52% 95%, 44% 99%, 35% 94%, 26% 100%, 18% 95%, 9% 99%, 0 95%); }
+
+  /* ===== F1: Pembuka bagian — tanpa baris "B1 .... SIDE B" ===== */
+  .opener { position: relative; padding: 18px 0 8px; }
+  .opener .tapeno { position: absolute; right: -6px; top: 2px; background: var(--ink); color: var(--ivory); font: 400 13px/1 var(--stamp); padding: 6px 10px 5px; transform: rotate(4deg); letter-spacing: .08em; }
+  .opener .side-chip { display: inline-block; font: 400 12px/1 var(--stamp); letter-spacing: .14em; text-transform: uppercase; border: 1.5px dashed var(--ink); padding: 4px 7px; margin-top: 10px; }
+
+  /* ===== F2: Credits sebagai poster LINE UP ===== */
+  .lineup { text-align: center; position: relative; }
+  .lineup .kick { font: 400 13px/1 var(--stamp); letter-spacing: .2em; text-transform: uppercase; }
+  .lineup .head { font: 400 58px/.9 var(--cond); letter-spacing: .01em; margin: 6px 0 2px; color: var(--ivory); -webkit-text-stroke: 2px var(--ink); }
+  .lineup .act { margin: 16px 0 0; }
+  .lineup .act b { display: block; font: 400 44px/.95 var(--cond); text-transform: uppercase; }
+  .lineup .act small { display: block; font: 400 12px/1.4 var(--stamp); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); }
+  .lineup .feat { font: 400 30px/1 var(--black); margin: 14px 0 0; }
+  .lineup .mug { position: absolute; width: 96px; height: 116px; border: 1.5px solid var(--ink); background: var(--ivory); padding: 4px; }
+  .lineup .mug img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  /* ===== F3: Acara sebagai tiket masuk ===== */
+  .ticket { position: relative; display: grid; grid-template-columns: 1fr 86px; background: var(--ivory); border: 1.5px solid var(--ink); margin-top: 16px; transform: rotate(-1.5deg); }
+  .ticket .main { padding: 14px 14px 12px; border-right: 2px dashed var(--ink); }
+  .ticket .main .t { font: 400 12px/1 var(--stamp); letter-spacing: .14em; text-transform: uppercase; }
+  .ticket .main h3 { margin: 6px 0 8px; font: 400 30px/.95 var(--cond); text-transform: uppercase; }
+  .ticket dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; margin: 0; font-size: 13px; }
+  .ticket dt { font: 400 12px/1.6 var(--stamp); text-transform: uppercase; letter-spacing: .06em; }
+  .ticket dd { margin: 0; font-weight: 700; }
+  .ticket .stub { display: grid; place-items: center; text-align: center; padding: 10px 6px; font: 400 12px/1.3 var(--stamp); text-transform: uppercase; }
+  .ticket .stub b { display: block; font: 400 34px/1 var(--cond); writing-mode: vertical-rl; transform: rotate(180deg); color: var(--ivory); -webkit-text-stroke: 1.4px var(--ink); }
+  .ticket::before, .ticket::after { content: ""; position: absolute; right: 78px; width: 16px; height: 16px; border-radius: 50%; background: var(--paper); border: 1.5px solid var(--ink); }
+  .ticket::before { top: -9px; } .ticket::after { bottom: -9px; }
+  .ticket-actions { display: flex; gap: 10px; margin-top: 16px; }
+  .sticker-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 14px; background: var(--ink); color: var(--ivory); font: 400 14px/1 var(--stamp); text-transform: uppercase; letter-spacing: .06em; border-radius: 30px; transform: rotate(-2deg); }
+  .sticker-btn.alt { background: var(--ivory); color: var(--ink); border: 1.5px solid var(--ink); transform: rotate(2deg); border-radius: 2px; }
+
+  /* ===== F4: Booklet sebagai lembar kontak (contact sheet) film ===== */
+  .contact { position: relative; background: #1e1c18; padding: 12px 10px; margin-top: 14px; transform: rotate(1deg); }
+  .contact .strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 12px 0; background: repeating-linear-gradient(90deg, transparent 0 7px, #1e1c18 7px 10px) top/100% 7px no-repeat, repeating-linear-gradient(90deg, transparent 0 7px, #1e1c18 7px 10px) bottom/100% 7px no-repeat; position: relative; }
+  .contact .strip::before, .contact .strip::after { content: ""; position: absolute; left: 0; right: 0; height: 6px; background: repeating-linear-gradient(90deg, #d9d2bf 0 5px, transparent 5px 12px); opacity: .8; }
+  .contact .strip::before { top: 2px; } .contact .strip::after { bottom: 2px; }
+  .contact .fr { aspect-ratio: 1; overflow: hidden; position: relative; background: #333; }
+  .contact .fr img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1) contrast(1.3); }
+  .contact .fr i { position: absolute; left: 3px; bottom: 2px; font: 400 9px/1 var(--stamp); color: #e6dcc3; font-style: normal; }
+  .contact .lbl { color: #e6dcc3; font: 400 11px/1 var(--stamp); letter-spacing: .1em; display: flex; justify-content: space-between; }
+  .contact .grease { position: absolute; border: 3px solid #c4362b; border-radius: 46% 54% 50% 50%; opacity: .9; }
+
+  /* ===== F5: Guestlist sebagai tiket yang disobek ===== */
+  .rsvp-ticket { position: relative; background: var(--ivory); border: 1.5px solid var(--ink); margin-top: 16px; padding: 14px 14px 16px; }
+  .rsvp-ticket .row { display: flex; justify-content: space-between; font: 400 12px/1 var(--stamp); letter-spacing: .12em; text-transform: uppercase; border-bottom: 2px solid var(--ink); padding-bottom: 8px; }
+  .rsvp-ticket .line { margin-top: 14px; border-bottom: 1.5px solid var(--ink); font: 400 20px/1.3 var(--marker); padding: 2px 2px 4px; }
+  .rsvp-ticket .line small { display: block; font: 400 11px/1 var(--stamp); letter-spacing: .1em; text-transform: uppercase; margin-bottom: 4px; }
+  .choice { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+  .choice span { display: grid; place-items: center; min-height: 64px; border: 2.5px solid var(--ink); font: 400 18px/1.05 var(--cond); text-transform: uppercase; text-align: center; padding: 6px; }
+  .choice span.on { background: var(--ink); color: var(--ivory); transform: rotate(-3deg); }
+  .choice span small { display: block; font: 400 10px/1.2 var(--stamp); letter-spacing: .06em; }
+  .punch { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
+  .punch .count { display: flex; gap: 6px; }
+  .punch .count i { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--ink); display: block; }
+  .punch .count i.on { background: var(--paper); box-shadow: inset 0 0 0 4px var(--ivory); }
+  .after { display: flex; align-items: stretch; margin-top: 14px; }
+  .after .kept { flex: 1; background: var(--ivory); border: 1.5px solid var(--ink); padding: 10px 12px; transform: rotate(-2deg); position: relative; }
+  .after .kept::after { content: ""; position: absolute; right: 12px; top: 10px; width: 14px; height: 14px; border-radius: 50%; background: var(--paper); border: 1.5px solid var(--ink); }
+  .after .kept b { display: block; font: 400 24px/1 var(--cond); text-transform: uppercase; }
+  .after .gone { width: 64px; background: var(--ivory-2); border: 1.5px dashed var(--ink); transform: rotate(12deg) translate(10px, 12px); opacity: .7; display: grid; place-items: center; font: 400 10px/1.2 var(--stamp); text-align: center; text-transform: uppercase; }
+  .stamp-in { position: absolute; right: 26px; bottom: 6px; border: 3px solid var(--ink-blue); color: var(--ink-blue); font: 400 18px/1 var(--stamp); padding: 4px 8px; transform: rotate(-14deg); text-transform: uppercase; opacity: .9; }
+
+  /* ===== F6: Ucapan sebagai J-card mixtape ===== */
+  .jcard { position: relative; background: var(--ivory); border: 1.5px solid var(--ink); margin-top: 16px; transform: rotate(-1deg); }
+  .jcard .spine { display: flex; justify-content: space-between; align-items: center; background: var(--ink); color: var(--ivory); padding: 6px 10px; font: 400 15px/1 var(--cond); letter-spacing: .05em; text-transform: uppercase; }
+  .jcard .spine em { font: 400 11px/1 var(--stamp); font-style: normal; letter-spacing: .1em; }
+  .jcard .side { padding: 10px 12px 12px; }
+  .jcard .side + .side { border-top: 1.5px dashed var(--ink); }
+  .jcard .side h4 { margin: 0 0 6px; font: 400 12px/1 var(--stamp); letter-spacing: .16em; text-transform: uppercase; }
+  .jcard ol { list-style: none; margin: 0; padding: 0; }
+  .jcard li { display: grid; grid-template-columns: 26px 1fr auto; gap: 6px; padding: 7px 0; border-bottom: 1px solid rgba(36,33,28,.25); font-size: 14px; line-height: 1.4; }
+  .jcard li b { font: 400 15px/1.3 var(--cond); }
+  .jcard li .who { font: 400 13px/1.3 var(--marker); }
+  .jcard li q { display: block; quotes: "“" "”"; }
+  .jcard li .dur { font: 400 11px/1.3 var(--stamp); white-space: nowrap; }
+  .cassette { position: relative; width: 210px; height: 132px; margin: 0 auto -8px; background: var(--ink); border-radius: 10px; padding: 12px; transform: rotate(3deg); }
+  .cassette .label { background: var(--ivory); height: 62px; border-radius: 4px; padding: 6px 8px; font: 400 16px/1.1 var(--marker); color: var(--ink); position: relative; }
+  .cassette .label small { display: block; font: 400 10px/1 var(--stamp); letter-spacing: .08em; text-transform: uppercase; }
+  .cassette .reels { position: absolute; left: 50%; top: 52px; translate: -50% 0; width: 120px; height: 34px; background: #3a362f; border-radius: 18px; display: flex; justify-content: space-between; padding: 4px 8px; }
+  .cassette .reels i { width: 26px; height: 26px; border-radius: 50%; background: var(--ivory); border: 6px dotted var(--ink); }
+  .cassette .acc { position: absolute; left: 12px; right: 12px; bottom: 8px; color: var(--ivory); font: 400 18px/1 var(--cond); letter-spacing: .06em; text-align: center; }
+
+  /* ===== F7: Setlist (navigasi) ===== */
+  .setlist { position: relative; background: #fbf7ee; border: 1px solid #cfc6b0; padding: 30px 20px 22px; transform: rotate(-1.5deg); box-shadow: 3px 4px 0 rgba(36,33,28,.25); }
+  .setlist h4 { margin: 0 0 10px; font: 400 28px/1 var(--marker); }
+  .setlist ol { list-style: none; margin: 0; padding: 0; font: 400 21px/1.32 var(--marker); }
+  .setlist li { display: flex; gap: 10px; align-items: baseline; }
+  .setlist li i { font: 400 13px/1 var(--stamp); font-style: normal; width: 22px; }
+  .setlist li.now { text-decoration: line-through 3px; flex-wrap: wrap; }
+  .setlist li.now::after { content: "← lagi diputar"; font: 400 16px/1 var(--marker); color: #c4362b; margin-left: 6px; display: inline-block; text-decoration: none; }
+  .setlist li.flip { font-size: 16px; color: var(--ink-soft); }
+  .setlist .gaffer { left: 50%; top: -10px; translate: -50% 0; }
+  .ink-red { color: #c4362b; }
+</style>
+</head>
+<body>
+<main class="doc">
+  <p class="num">RILISAN · ARAH REVISI v3 · 17 DESEMBER 2026</p>
+  <h1>Rilisan lebih skena, lebih retro, dan tidak meminjam pola Jejak/Laras</h1>
+  <p class="lede">Masukan: tampilan kurang skena dan retro, dan tata letaknya hampir mirip Jejak dan Laras. Halaman ini memetakan bagian mana yang mirip, lalu menunjukkan pengganti tiap bagian dalam bingkai mobile (konten demo). Alur Side A → balik piringan → Side B, palet biru/gading/tinta, data, dan shell desktop panel kiri + kolom kanan tetap. Belum ada perubahan di prototipe sampai arah ini disetujui.</p>
+
+  <h2>Kenapa terasa mirip</h2>
+  <table class="cmp">
+    <tr><th>Bagian di prototipe sekarang</th><th>Mirip dengan</th><th>Diganti menjadi (v3)</th></tr>
+    <tr><td class="old">Tiap bagian dibuka baris "B1 ……… SIDE B ✶" lalu judul besar di tengah</td><td>Laras (eyebrow "01 / …" + judul besar), Jejak (kepala halaman paspor)</td><td class="me">Tanpa baris kepala. Judul dari huruf potongan majalah (ransom note), nomor track di potongan isolasi hitam, posisi dan miringnya berganti-ganti</td></tr>
+    <tr><td class="old">Akad dan resepsi sebagai tabel info + dua tombol</td><td>Kartu acara Laras</td><td class="me">Tiket masuk gig: sobekan stub, "DOORS", "HTM: doa restu", "ALL AGES"; tombol jadi stiker</td></tr>
+    <tr><td class="old">Credits: dua foto + nama berjajar</td><td>Profil mempelai Laras</td><td class="me">Poster LINE UP: nama dicetak raksasa seperti headliner, foto mugshot fotokopi ditempel isolasi</td></tr>
+    <tr><td class="old">RSVP: formulir kartu bergaris → gelang tamu</td><td>Arrival card → boarding pass Jejak</td><td class="me">Tiket yang diisi spidol, pilih "GUE DATANG / TITIP SALAM", jumlah tamu dilubangi (punch), lalu stub tersobek dan dicap</td></tr>
+    <tr><td class="old">Ucapan: kertas tempel berkisi</td><td>Tumpukan kartu pos Jejak</td><td class="me">J-card mixtape "Dari kalian, untuk kami": tiap ucapan satu lagu (nomor, pengirim, kutipan), Side A/Side B</td></tr>
+    <tr><td class="old">Hadiah: label harga dijepit + salin</td><td>Label bagasi Jejak</td><td class="me">Kaset: nama bank di label kaset, nomor di pita bawah, ketuk untuk salin ("rekam")</td></tr>
+    <tr><td class="old">Galeri: kolase foto + selotip</td><td>Galeri umum</td><td class="me">Lembar kontak film (contact sheet) dengan nomor frame dan lingkaran pensil minyak merah</td></tr>
+    <tr><td class="old">Tracklist: daftar rapi di dialog / panel</td><td>Navigasi panel Laras</td><td class="me">Setlist tulisan spidol ditempel isolasi; lagu yang sedang diputar dicoret</td></tr>
+  </table>
+
+  <h2>Bahasa visual baru</h2>
+  <div class="rules">
+    <div class="rule"><b>Huruf potongan majalah</b>Judul bagian disusun dari huruf beda font dan beda kertas (blackletter, Anton, Courier, Special Elite), sedikit miring. Pembaca layar tetap membaca kata utuh.</div>
+    <div class="rule"><b>Cetak riso meleset</b>Judul dan kotak penting punya bayangan biru tua bergeser 2–4px seperti cetak dua warna yang tidak pas.</div>
+    <div class="rule"><b>Fotokopi lebih kasar</b>Kontras foto lebih tinggi, bintik toner di seluruh kertas, tepi sobek.</div>
+    <div class="rule"><b>Perkakas DIY</b>Isolasi kain hitam, staples, lingkaran dan panah spidol, satu aksen merah pensil minyak hanya untuk coretan tangan (bukan untuk teks isi).</div>
+    <div class="rule"><b>Benda retro nyata</b>Tiket gig, kaset dan J-card, lembar kontak film, setlist panggung. Tidak ada kartu atau tabel generik.</div>
+    <div class="rule"><b>Tata letak tidak rata</b>Tiap bagian punya komposisi sendiri (kiri, kanan, tumpuk, miring), bukan pola kepala-judul-isi yang sama.</div>
+  </div>
+
+  <h2>Contoh per bagian (mobile 360px)</h2>
+  <div class="frames">
+
+    <div class="frame">
+      <p class="cap">Pembuka bagian · ganti baris "B1 … SIDE B"</p>
+      <div class="phone">
+        <div class="opener">
+          <span class="tapeno">TRACK B1</span>
+          <h2 class="ransom riso" data-ransom="Release party" aria-label="Release party"></h2>
+          <span class="side-chip">Side B · menit 01:12</span>
+          <p class="scrawl" style="margin:14px 0 0 40%">jangan telat ya! ↘</p>
+        </div>
+        <div class="opener" style="text-align:right;margin-top:18px">
+          <span class="tapeno" style="left:-6px;right:auto;transform:rotate(-5deg)">TRACK B2</span>
+          <h2 class="ransom sm riso" data-ransom="Diskografi" aria-label="Diskografi" style="justify-content:flex-end"></h2>
+        </div>
+      </div>
+      <p class="why">Tidak ada lagi garis kepala yang sama di tiap bagian. Posisi judul berganti kiri/kanan, nomor track di isolasi.</p>
+    </div>
+
+    <div class="frame">
+      <p class="cap">A2 Credits · poster LINE UP</p>
+      <div class="phone ivory">
+        <div class="lineup">
+          <p class="kick">Nirka Studio mempersembahkan</p>
+          <p class="head riso">LINE UP</p>
+          <div class="mug xerox" style="left:-4px;top:110px;transform:rotate(-6deg)"><img src="https://images.unsplash.com/photo-1532712938310-34cb3982ef74?auto=format&fit=crop&w=400&q=70" alt=""><span class="gaffer light" style="width:60px;top:-10px;left:18px"></span></div>
+          <div class="act" style="padding-left:96px;text-align:right"><b>Nadia<br>Kirana</b><small>Putri dari Bpk. Arif Wicaksono<br>&amp; Ibu Wulan Sari</small></div>
+          <p class="feat">— feat. —</p>
+          <div class="mug xerox" style="right:-4px;top:268px;transform:rotate(5deg)"><img src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=400&q=70" alt=""><span class="gaffer light" style="width:60px;top:-10px;left:18px"></span></div>
+          <div class="act" style="padding-right:96px;text-align:left"><b>Raka<br>Mahendra</b><small>Putra dari Bpk. Surya Mahendra<br>&amp; Ibu Lestari</small></div>
+          <p class="kick" style="margin-top:18px">+ keluarga besar · ALL AGES</p>
+        </div>
+      </div>
+      <p class="why">Mempelai jadi headliner poster gig, bukan kartu profil berdampingan.</p>
+    </div>
+
+    <div class="frame">
+      <p class="cap">A3 Akad / B1 Resepsi · tiket masuk</p>
+      <div class="phone">
+        <h2 class="ransom sm riso" data-ransom="Akad nikah" aria-label="Akad nikah"></h2>
+        <div class="ticket riso-box">
+          <div class="main">
+            <span class="t">Admit two · sesi pagi</span>
+            <h3>Masjid Agung<br>Al-Furqon</h3>
+            <dl><dt>Hari</dt><dd>Sabtu, 15 Mei 2027</dd><dt>Doors</dt><dd>08.00 WIB</dd><dt>HTM</dt><dd>Doa restu</dd><dt>Kota</dt><dd>Bandung</dd></dl>
+          </div>
+          <div class="stub"><b>15.05</b>No. 001</div>
+        </div>
+        <div class="ticket-actions"><span class="sticker-btn">↗ Lihat lokasi</span><span class="sticker-btn alt">+ Kalender</span></div>
+        <p class="scrawl" style="margin:16px 0 0">khusus keluarga &amp; sahabat ✶</p>
+      </div>
+      <p class="why">Info acara terbaca seperti tiket gig: DOORS, HTM, stub sobekan.</p>
+    </div>
+
+    <div class="frame">
+      <p class="cap">B3 Booklet · lembar kontak film</p>
+      <div class="phone">
+        <h2 class="ransom sm riso" data-ransom="Booklet" aria-label="Booklet"></h2>
+        <div class="contact">
+          <div class="lbl"><span>RLS · KODAK 400 · ROLL 01</span><span>▶ 12A</span></div>
+          <div class="strip">
+            <div class="fr"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=300&q=60" alt=""><i>1</i></div>
+            <div class="fr"><img src="https://images.unsplash.com/photo-1532712938310-34cb3982ef74?auto=format&fit=crop&w=300&q=60" alt=""><i>2</i></div>
+            <div class="fr"><img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=300&q=60" alt=""><i>3</i></div>
+          </div>
+          <div class="strip">
+            <div class="fr"><img src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=300&q=60" alt=""><i>4</i></div>
+            <div class="fr"><img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=300&q=60" alt=""><i>5</i></div>
+            <div class="fr"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=300&q=60" alt=""><i>6</i></div>
+          </div>
+          <span class="grease" style="left:118px;top:24px;width:112px;height:104px"></span>
+        </div>
+        <p class="scrawl ink-red" style="margin:12px 0 0 46%">yang ini dicetak! ↖</p>
+      </div>
+      <p class="why">Ketuk frame → dicetak besar berwarna. Lingkaran merah menandai foto pilihan.</p>
+    </div>
+
+    <div class="frame">
+      <p class="cap">B4 Guestlist · tiket yang diisi lalu disobek</p>
+      <div class="phone">
+        <h2 class="ransom sm riso" data-ransom="Guestlist" aria-label="Guestlist"></h2>
+        <div class="rsvp-ticket riso-box">
+          <div class="row"><span>Tiket tamu · Release party</span><span>No. 047</span></div>
+          <div class="line"><small>Nama di guestlist</small>Bpk. Andi</div>
+          <div class="choice"><span class="on">Gue datang<small>sampai encore</small></span><span>Titip salam<small>doa dari jauh</small></span></div>
+          <div class="punch"><span style="font:400 12px/1.2 var(--stamp);text-transform:uppercase">Lubangi<br>jumlah tamu</span><span class="count"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+          <div class="line" style="font-size:17px"><small>Pesan buat mixtape (opsional)</small>Selamat rilis album perdana!</div>
+          <p style="margin:14px 0 0"><span class="sticker-btn" style="transform:rotate(-1deg)">Sobek &amp; kirim ✂</span></p>
+        </div>
+        <p class="cap" style="margin:20px 0 4px;font:400 12px/1 var(--stamp)">setelah dikirim:</p>
+        <div class="after" style="position:relative">
+          <div class="kept"><span style="font:400 11px/1 var(--stamp);text-transform:uppercase;letter-spacing:.1em">Tiket tamu · 2 orang</span><b>Bpk. Andi</b><span style="font-size:13px">15.05.2027 · Taman Langit Pinus</span></div>
+          <div class="gone">stub<br>No. 047</div>
+          <span class="stamp-in">On the list</span>
+        </div>
+      </div>
+      <p class="why">Bukan arrival card → boarding pass. Interaksinya fisik: pilih, lubangi, sobek.</p>
+    </div>
+
+    <div class="frame">
+      <p class="cap">B5 Ucapan · J-card mixtape</p>
+      <div class="phone">
+        <h2 class="ransom sm riso" data-ransom="Mixtape tamu" aria-label="Mixtape tamu"></h2>
+        <div class="jcard riso-box">
+          <div class="spine"><span>Dari kalian, untuk kami</span><em>C-60 · 6 lagu</em></div>
+          <div class="side"><h4>Side A · yang datang</h4>
+            <ol>
+              <li><b>01</b><span><q>Akhirnya rilis juga! Sudah kami tunggu sejak demo pertama.</q><span class="who">Dimas &amp; Ayu</span></span><span class="dur">3:12</span></li>
+              <li><b>02</b><span><q>Semoga rumah tangganya selalu hangat dan penuh lagu.</q><span class="who">Tante Rina</span></span><span class="dur">2:48</span></li>
+              <li><b>03</b><span><q>Siap jadi penonton paling depan.</q><span class="who">Sekar</span></span><span class="dur">1:05</span></li>
+            </ol>
+          </div>
+          <div class="side"><h4>Side B · titip salam</h4>
+            <ol><li><b>01</b><span><q>Lagi tur di luar kota, doa terbaik dari backstage sini!</q><span class="who">Bima (anak band)</span></span><span class="dur">2:30</span></li></ol>
+          </div>
+        </div>
+        <p class="scrawl" style="margin:14px 0 0;text-align:right">putar lagi →</p>
+      </div>
+      <p class="why">Ucapan jadi daftar lagu di sampul kaset: hadir di Side A, berhalangan di Side B. Durasi dihitung dari panjang pesan.</p>
+    </div>
+
+    <div class="frame">
+      <p class="cap">B6 Lapak · kaset per rekening</p>
+      <div class="phone">
+        <h2 class="ransom sm riso" data-ransom="Lapak" aria-label="Lapak"></h2>
+        <p style="margin:10px 0 18px;font-size:14px">Doa dan kehadiranmu sudah cukup. Kalau ingin berbagi tanda kasih:</p>
+        <div class="cassette"><div class="label"><small>Bank Contoh · a.n.</small>Nadia Kirana</div><div class="reels"><i></i><i></i></div><div class="acc">0000 1234 5678</div></div>
+        <p style="text-align:center;margin:18px 0 22px"><span class="sticker-btn">⏺ Rekam nomor (salin)</span></p>
+        <div class="cassette" style="transform:rotate(-3deg)"><div class="label"><small>Dompet Contoh · a.n.</small>Raka Mahendra</div><div class="reels"><i></i><i></i></div><div class="acc">0812 0000 0000</div></div>
+        <p class="scrawl" style="margin:20px 0 0">kado fisik? kirim ke: Jl. Contoh Pinus 7, Lembang ✉</p>
+      </div>
+      <p class="why">Rekening jadi kaset di meja merch, bukan label gantung.</p>
+    </div>
+
+    <div class="frame">
+      <p class="cap">Navigasi · setlist panggung</p>
+      <div class="phone" style="background:var(--ink)">
+        <div class="setlist">
+          <span class="gaffer"></span>
+          <h4>SETLIST — 15.05</h4>
+          <ol>
+            <li><i>A1</i>Liner notes</li>
+            <li class="now"><i>A2</i>Line up</li>
+            <li><i>A3</i>Akad</li>
+            <li class="flip"><i>↻</i>— balik piringan —</li>
+            <li><i>B1</i>Release party</li>
+            <li><i>B2</i>Diskografi</li>
+            <li><i>B3</i>Booklet</li>
+            <li><i>B4</i>Guestlist</li>
+            <li><i>B5</i>Mixtape tamu</li>
+            <li><i>B6</i>Lapak</li>
+            <li><i>✶</i>Encore</li>
+          </ol>
+        </div>
+      </div>
+      <p class="why">Mobile: setlist naik dari bawah saat turntable mini diketuk. Desktop: setlist ini ditempel di panel kiri di bawah turntable, menggantikan daftar rapi.</p>
+    </div>
+  </div>
+
+  <h2>Yang tetap</h2>
+  <div class="rules">
+    <div class="rule"><b>Alur</b>Sampul (keluarkan piringan) → Side A → balik piringan → Side B → Encore.</div>
+    <div class="rule"><b>Palet</b>Kertas biru, gading, tinta hangat. Tambahan hanya merah pensil minyak untuk coretan tangan.</div>
+    <div class="rule"><b>Desktop</b>Shell Laras: panel kiri tetap + kolom kanan. Isi panel: turntable + setlist.</div>
+    <div class="rule"><b>Data dan perilaku</b>Kontrak data sama, bagian kosong tetap dihapus, RSVP/ucapan tetap ke tabel yang sama.</div>
+  </div>
+</main>
+<script>
+  // Ransom-note letters: deterministic per word so the mock looks the same on every load.
+  document.querySelectorAll('[data-ransom]').forEach((node, n) => {
+    node.replaceChildren();
+    node.dataset.ransom.split(' ').forEach((word, w) => {
+      const wrap = document.createElement('span'); wrap.className = 'w'; wrap.setAttribute('aria-hidden', 'true');
+      [...word].forEach((ch, i) => {
+        const s = document.createElement('span');
+        const k = (i * 7 + w * 3 + n * 5) % 5;
+        s.className = 'l f' + k;
+        s.textContent = k === 2 ? ch.toLowerCase() : ch.toUpperCase();
+        s.style.setProperty('--r', (((i * 37 + n * 11) % 13) - 6) + 'deg');
+        s.style.setProperty('--y', (((i * 17 + w) % 5) - 2) + 'px');
+        wrap.append(s);
+      });
+      node.append(wrap);
+    });
+  });
+</script>
+</body>
+</html>

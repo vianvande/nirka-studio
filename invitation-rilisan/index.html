@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#a6c2d6">
+  <title>Rilisan · Nirka Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Permanent+Marker&family=Special+Elite&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=13">
+</head>
+<body class="is-closed">
+  <svg width="0" height="0" class="defs" aria-hidden="true" focusable="false">
+    <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2"/></filter>
+  </svg>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Desktop (≥1024px): panel kiri tetap, kolom undangan kanan (pola Laras) -->
+  <aside class="desk-panel" id="desk-panel" aria-label="Rilisan perdana">
+    <p class="kicker">Rilisan perdana · Release party</p>
+    <div class="desk-deck" aria-hidden="true">
+      <div class="desk-platter"><div class="record" id="desk-record" hidden><span class="label"><b id="desk-label">Side A</b></span></div></div>
+      <span class="arm up" id="desk-arm"></span>
+    </div>
+    <p class="names" id="desk-names"></p>
+    <p class="desk-date" id="desk-date"></p>
+    <nav class="desk-tracks setlist" id="desk-nav" aria-label="Setlist" hidden>
+      <span class="gaffer top" aria-hidden="true"></span>
+      <div class="desk-tools"><span class="set-title">Setlist</span><span class="side-tag" id="desk-side">Side A</span><button class="sticker-btn alt small" id="desk-music" type="button" aria-pressed="false" hidden>▶ Musik</button></div>
+      <ol class="tracks" id="desk-list"></ol>
+    </nav>
+  </aside>
+
+  <div id="load-status" class="load-status" role="status"><p id="load-message">Menyiapkan piringan…</p><button id="retry-load" class="btn" type="button" hidden>Coba lagi</button></div>
+
+  <!-- Sampul: flyer release party, foto jadi sampul album -->
+  <section class="cover" id="cover" aria-label="Sampul undangan" hidden>
+    <div class="poster flyer">
+      <span class="corner k1" aria-hidden="true"></span><span class="corner k2" aria-hidden="true"></span><span class="corner k3" aria-hidden="true"></span><span class="corner k4" aria-hidden="true"></span>
+      <p class="flyer-top" aria-hidden="true"><span>Nirka Records</span><span>Hadir · Live · All ages</span></p>
+      <p class="kicker">Rilisan perdana · Release party</p>
+      <div class="stage" id="stage">
+        <div class="record" id="cover-record" aria-hidden="true"><span class="label"><b id="cover-label">Side A</b></span></div>
+        <div class="sleeve" id="sleeve">
+          <div class="copy-photo sleeve-photo" id="sleeve-photo"></div>
+          <span class="sleeve-mono" id="sleeve-mono" aria-hidden="true"></span>
+          <span class="plastic" id="plastic" aria-hidden="true"></span>
+          <span class="gaffer g1" aria-hidden="true"></span><span class="gaffer g2" aria-hidden="true"></span>
+          <h1 class="names" id="cover-names"></h1>
+        </div>
+        <p class="cut sticker" id="sticker"><small>Limited press · 1 of 1</small><span>Dipesan untuk:</span><b id="guest-name">Tamu kehormatan</b></p>
+      </div>
+      <p class="boxes" aria-hidden="true"><span>Save</span><span>the</span><span>Date</span><span class="star">✶</span></p>
+      <p class="when" id="cover-when"></p>
+      <div class="venue" id="cover-info">
+        <span class="v-at" aria-hidden="true">@</span>
+        <p class="v-place"><span class="sr-only">Tempat: </span><span id="info-place"></span></p>
+        <p class="v-meta"><span class="sr-only" id="info-date"></span><span class="v-chip"><small>Pintu buka</small><b id="info-time"></b></span><span class="v-chip city"><small>Kota</small><b id="info-city"></b></span></p>
+        <span class="gaffer v-tape" aria-hidden="true"></span>
+      </div>
+      <button class="btn primary" id="open-button" type="button" disabled>Keluarkan piringan</button>
+    </div>
+    <button class="skip" id="skip-button" type="button" hidden>Lewati animasi</button>
+  </section>
+
+  <main class="record-body" id="record-body" hidden>
+    <p class="demo-note" id="demo-note" hidden></p>
+
+    <!-- SIDE A -->
+    <div class="side side-a" id="side-a" aria-label="Side A">
+      <section class="track" id="a-liner" data-track="Liner notes" aria-labelledby="a-liner-title">
+        <div class="opener"><span class="tapeno" data-no></span><h2 class="ransom" id="a-liner-title" data-ransom>Liner notes</h2><span class="side-chip">Side A · dibaca pelan-pelan</span></div>
+        <p class="dymo" aria-hidden="true">Catatan dari kami</p>
+        <article class="press">
+          <span class="staple s1" aria-hidden="true"></span>
+          <p class="press-head"><span>Siaran pers</span><span>Untuk segera dirilis</span></p>
+          <dl class="press-spec">
+            <div><dt>Artis</dt><dd id="spec-artist"></dd></div>
+            <div><dt>Format</dt><dd>Piringan hitam 12" · 2 sisi</dd></div>
+            <div><dt>Label</dt><dd>Nirka Records · <span id="spec-cat">RLS-001</span></dd></div>
+            <div><dt>Rilis</dt><dd><span class="circled" id="spec-date"></span></dd></div>
+          </dl>
+          <p class="greet">Dengan penuh syukur,</p>
+          <p class="lead">kami mengundang Bapak/Ibu/Saudara/i untuk <mark class="marker">hadir dan mendoakan</mark> di hari pernikahan kami. Kehadiran kalian adalah bagian dari lagu yang sedang kami tulis bersama.</p>
+          <p class="press-sign" aria-hidden="true" id="press-sign"></p>
+          <span class="press-acc" aria-hidden="true">Acc · siap rilis</span>
+        </article>
+        <figure class="lyric" id="quote-block">
+          <span class="gaffer" aria-hidden="true"></span>
+          <p class="lyric-label" aria-hidden="true">Lirik · Track 00</p>
+          <blockquote id="quote-text"></blockquote><figcaption id="quote-source"></figcaption>
+        </figure>
+      </section>
+
+      <section class="track" id="a-credits" data-track="Line up" aria-labelledby="a-credits-title">
+        <div class="opener right"><span class="tapeno" data-no></span></div>
+        <div class="lineup" id="lineup">
+          <p class="kick">Rilisan perdana menampilkan</p>
+          <h2 class="lineup-head" id="a-credits-title">Line up</h2>
+          <div id="acts"></div>
+          <p class="kick foot">+ keluarga besar · all ages</p>
+        </div>
+      </section>
+
+      <section class="track" id="a-akad" data-track="Akad" aria-labelledby="a-akad-title">
+        <div class="opener"><span class="tapeno" data-no></span><h2 class="ransom" id="a-akad-title" data-ransom>Akad nikah</h2></div>
+        <div id="akad-event"></div>
+      </section>
+    </div>
+
+    <!-- Balik piringan -->
+    <section class="flip" id="flip" aria-labelledby="flip-title">
+      <span class="flip-bg" aria-hidden="true">A<i>↻</i>B</span>
+      <p class="flip-tape" id="flip-title">Akhir Side A</p>
+      <p class="flip-sub" aria-hidden="true">— intermission · ambil napas dulu —</p>
+      <div class="deck" aria-hidden="true">
+        <div class="platter"><div class="record big" id="flip-record"><span class="label"><b id="flip-label">Side A</b></span></div></div>
+        <span class="arm" id="flip-arm"></span>
+      </div>
+      <div class="flip-recap" id="flip-recap"></div>
+      <p class="small-cap" id="countdown-label">Side B mulai dalam</p>
+      <div class="countdown" id="countdown" role="timer" aria-live="off"></div>
+      <button class="btn primary" id="flip-button" type="button">Balik piringan <span aria-hidden="true">↻</span></button>
+      <p class="scrawl hint">atau tekan ▶▶ di bawah</p>
+    </section>
+
+    <!-- SIDE B -->
+    <div class="side side-b" id="side-b" aria-label="Side B">
+      <section class="track" id="b-party" data-track="Release party" aria-labelledby="b-party-title">
+        <div class="opener"><span class="tapeno" data-no></span><h2 class="ransom" id="b-party-title" data-ransom>Release party</h2><span class="side-chip">Side B · volume penuh</span></div>
+        <div class="party-art" aria-hidden="true"><span class="cut tt"><svg viewBox="0 0 120 92" aria-hidden="true"><defs><pattern id="ht" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#24211c"/></pattern></defs><rect x="2" y="4" width="116" height="84" rx="4" fill="url(#ht)" opacity=".35" stroke="#24211c" stroke-width="2"/><circle cx="50" cy="46" r="36" fill="#24211c"/><circle cx="50" cy="46" r="28" fill="none" stroke="#4a4438" stroke-width="1"/><circle cx="50" cy="46" r="21" fill="none" stroke="#4a4438" stroke-width="1"/><circle cx="50" cy="46" r="12" fill="#a6c2d6" stroke="#24211c" stroke-width="1.5"/><circle cx="50" cy="46" r="2" fill="#24211c"/><circle cx="102" cy="16" r="7" fill="#f1e9d6" stroke="#24211c" stroke-width="2"/><path d="M102 16 L98 62 L80 72" fill="none" stroke="#24211c" stroke-width="4" stroke-linecap="round"/><rect x="96" y="70" width="14" height="8" fill="#24211c"/></svg><span class="gaffer"></span></span><span class="scrawl red">jangan telat ya! ↘</span></div>
+        <div id="resepsi-event"></div>
+      </section>
+
+      <section class="track" id="b-disko" data-track="Diskografi" aria-labelledby="b-disko-title">
+        <div class="opener right"><span class="tapeno" data-no></span><h2 class="ransom" id="b-disko-title" data-ransom>Diskografi</h2></div>
+        <p class="scrawl" id="crate-hint">geser untuk memilih rilisan</p>
+        <div class="crate-wrap">
+          <button class="crate-nav prev" id="crate-prev" type="button" aria-label="Rilisan sebelumnya">‹</button>
+          <div class="crate" id="crate" role="listbox" aria-label="Rilisan kisah kami" tabindex="0"></div>
+          <button class="crate-nav next" id="crate-next" type="button" aria-label="Rilisan berikutnya">›</button>
+        </div>
+        <div class="crate-floor" aria-hidden="true"></div>
+        <article class="story cut" id="story" aria-live="polite">
+          <span class="gaffer" aria-hidden="true"></span>
+          <div class="record small" id="story-record" aria-hidden="true"><span class="label"><b id="story-no"></b></span></div>
+          <p class="small-cap" id="story-meta"></p>
+          <h3 id="story-title"></h3>
+          <p id="story-desc"></p>
+        </article>
+      </section>
+
+      <section class="track" id="b-booklet" data-track="Booklet" aria-labelledby="b-booklet-title">
+        <div class="opener"><span class="tapeno" data-no></span><h2 class="ransom" id="b-booklet-title" data-ransom>Booklet</h2></div>
+        <div class="contact" id="contact">
+          <p class="contact-label" aria-hidden="true"><span>RLS · Kodak 400 · Roll 01</span><span id="contact-count"></span></p>
+          <div id="contact-strips"></div>
+        </div>
+        <p class="scrawl red right-note">ketuk frame untuk cetak berwarna ↖</p>
+      </section>
+
+      <section class="track" id="b-guest" data-track="Guestlist" aria-labelledby="b-guest-title">
+        <div class="opener right"><span class="tapeno" data-no></span><h2 class="ransom" id="b-guest-title" data-ransom>Guestlist</h2></div>
+        <form class="rsvp-ticket" id="rsvp-form" novalidate>
+          <div class="rt-row"><span>Tiket tamu · Release party</span><span id="ticket-no">No. 001</span></div>
+          <p class="rt-note" id="rsvp-note">Tulis namamu supaya kami bisa menyiapkan tempat.</p>
+          <label class="rt-line"><span>Nama di guestlist</span><input id="rsvp-name" name="name" autocomplete="name" maxlength="100" required placeholder="tulis namamu"></label>
+          <fieldset class="rt-choice">
+            <legend class="sr-only">Kehadiran</legend>
+            <label><input type="radio" name="attendance" value="Hadir" checked><span>Gue datang<small>sampai encore</small></span></label>
+            <label><input type="radio" name="attendance" value="Tidak Hadir"><span>Titip salam<small>doa dari jauh</small></span></label>
+          </fieldset>
+          <fieldset class="punch" id="guest-field">
+            <legend>Lubangi jumlah tamu <small>(termasuk kamu)</small></legend>
+            <div class="holes" id="holes">
+              <label><input type="radio" name="guests" value="1" checked><span>1</span></label><label><input type="radio" name="guests" value="2"><span>2</span></label><label><input type="radio" name="guests" value="3"><span>3</span></label><label><input type="radio" name="guests" value="4"><span>4</span></label><label><input type="radio" name="guests" value="5"><span>5</span></label><label><input type="radio" name="guests" value="6"><span>6</span></label><label><input type="radio" name="guests" value="7"><span>7</span></label><label><input type="radio" name="guests" value="8"><span>8</span></label><label><input type="radio" name="guests" value="9"><span>9</span></label><label><input type="radio" name="guests" value="10"><span>10</span></label>
+            </div>
+          </fieldset>
+          <label class="rt-line msg"><span>Pesan buat mixtape (opsional)</span><textarea id="rsvp-message" name="message" rows="3" maxlength="1500" placeholder="rekam sepatah kata untuk kami…"></textarea></label>
+          <button class="sticker-btn big" id="rsvp-submit" type="submit">Sobek &amp; kirim ✂</button>
+          <p class="status" id="rsvp-status" role="status"></p>
+        </form>
+        <div class="kept" id="kept" hidden>
+          <div class="kept-ticket" tabindex="-1" id="kept-ticket">
+            <span class="small-cap" id="kept-kicker">Tiket tamu</span>
+            <strong id="kept-name"></strong>
+            <span id="kept-seat"></span>
+            <span class="kept-stamp" id="kept-stamp">On the list</span>
+          </div>
+          <span class="kept-stub" aria-hidden="true">stub<br><b id="kept-no"></b></span>
+          <p class="kept-status" id="kept-status" role="status"></p>
+          <button class="link" id="kept-edit" type="button">Isi tiket lagi</button>
+        </div>
+      </section>
+
+      <section class="track" id="b-mix" data-track="Mixtape tamu" aria-labelledby="b-mix-title">
+        <div class="opener"><span class="tapeno" data-no></span><h2 class="ransom" id="b-mix-title" data-ransom>Mixtape tamu</h2></div>
+        <div class="cassette deco" aria-hidden="true"><div class="c-label"><small>Mixtape tamu · C-60</small><span id="mix-label"></span></div><div class="reels"><i></i><i></i></div></div>
+        <div class="jcard" id="jcard">
+          <div class="spine"><span>Dari kalian, untuk kami</span><em id="mix-count"></em></div>
+          <div class="jside" id="mix-side-a"><h3>Side A · yang datang</h3><ol id="mix-a"></ol></div>
+          <div class="jside" id="mix-side-b"><h3>Side B · titip salam</h3><ol id="mix-b"></ol></div>
+          <p class="mix-empty" id="mix-empty" hidden>Kaset masih kosong. Rekam pesan pertama lewat Guestlist.</p>
+        </div>
+        <div class="mix-foot"><button class="sticker-btn alt" id="mix-more" type="button" hidden>Putar 12 lagu berikutnya ⏭</button><button class="sticker-btn alt" id="mix-retry" type="button" hidden>Coba muat lagi</button></div>
+      </section>
+
+      <section class="track" id="b-lapak" data-track="Lapak" aria-labelledby="b-lapak-title">
+        <div class="opener"><span class="tapeno" data-no></span><h2 class="ransom" id="b-lapak-title" data-ransom>Lapak</h2><span class="side-chip">Meja merch · tanda kasih</span></div>
+        <p class="lapak-note">Doa dan kehadiranmu sudah lebih dari cukup. Kalau ingin berbagi tanda kasih:</p>
+        <div class="crate-box">
+          <p class="crate-tag" aria-hidden="true">Lapak · merch</p>
+          <p class="price-card" aria-hidden="true"><span class="gaffer"></span><small>Support</small><b>band lokal ♥</b></p>
+          <div class="lapak" id="lapak"></div>
+        </div>
+      </section>
+
+      <section class="track encore" id="b-encore" data-track="Encore" aria-labelledby="encore-title">
+        <div class="opener"><span class="tapeno" data-no></span><h2 class="ransom" id="encore-title" data-ransom>Terima kasih</h2><span class="side-chip">Lampu panggung masih menyala</span></div>
+        <div class="end-stage" aria-hidden="true">
+          <div class="deck end-deck">
+            <div class="platter"><div class="record big" id="end-record"><span class="label"><b>Side B</b></span></div></div>
+            <span class="arm" id="end-arm"></span>
+          </div>
+          <p class="scrawl red end-note">udah sampai lagu terakhir ♥</p>
+          <span class="spot s1"></span><span class="spot s2"></span>
+        </div>
+        <article class="backcover">
+          <span class="gaffer" aria-hidden="true"></span>
+          <p class="bc-head"><span>Sampul belakang</span><span id="bc-cat">RLS-001</span></p>
+          <h3 class="bc-names" id="encore-names"></h3>
+          <dl class="bc-credits">
+            <div><dt>Diproduksi oleh</dt><dd id="cr-produced"></dd></div>
+            <div><dt>Direkam di</dt><dd id="cr-venue"></dd></div>
+            <div><dt>Tanggal rilis</dt><dd id="encore-date"></dd></div>
+            <div><dt>Tamu spesial</dt><dd id="cr-guest"></dd></div>
+            <div><dt>Terima kasih</dt><dd>Keluarga besar kedua mempelai, dan semua yang datang, mendoakan, dan ikut bernyanyi.</dd></div>
+          </dl>
+          <div class="bc-foot"><span class="barcode" aria-hidden="true"></span><small id="bc-copy">℗ &amp; © · dicetak oleh Nirka Studio</small></div>
+        </article>
+        <button class="sticker-btn big" id="replay-button" type="button">↺ Putar dari awal</button>
+      </section>
+      <section class="track nirka-page" id="b-nirka" data-track="Nirka Studio" aria-labelledby="nirka-title">
+        <div class="opener"><span class="tapeno" data-no></span><span class="side-chip">Bonus track</span></div>
+        <div class="nk-disc" aria-hidden="true">
+          <div class="record nk-record"><span class="label nk-label"><svg class="nk-star" viewBox="0 0 32 32"><path d="M16 2v28M2 16h28M6.1 6.1l19.8 19.8M25.9 6.1 6.1 25.9"/></svg></span></div>
+        </div>
+        <p class="nk-kicker">Dirilis di bawah label</p>
+        <h2 class="nk-mark" id="nirka-title" aria-label="Nirka Studio"><span aria-hidden="true">nirka<svg class="nk-star" viewBox="0 0 32 32"><path d="M16 2v28M2 16h28M6.1 6.1l19.8 19.8M25.9 6.1 6.1 25.9"/></svg></span><small aria-hidden="true">Studio</small></h2>
+        <p class="nk-lead">Undangan ini rilisan N° 07 dari Nirka Studio: undangan pernikahan digital yang digarap seperti album, dari sampul sampai lagu terakhir.</p>
+        <div class="nk-catalog">
+          <p class="nk-cat-head"><span>Katalog label</span><span>Side A–Z</span></p>
+          <ol>
+            <li><span>Editorial Minimal</span></li>
+            <li><span>Romantic Doodle</span></li>
+            <li><span>Botanical Romance</span></li>
+            <li><span>Kala</span></li>
+            <li><span>Laras</span></li>
+            <li><span>Jejak</span><small>N° 06</small></li>
+            <li class="on"><span>Rilisan</span><small>sedang diputar ◉</small></li>
+          </ol>
+        </div>
+        <div class="nk-actions">
+          <a class="sticker-btn big" href="../index.html">Lihat katalog Nirka ↗</a>
+          <a class="sticker-btn alt big" href="https://wa.me/6285606797629?text=Halo%20Nirka%20Studio%2C%20saya%20mau%20undangan%20seperti%20Rilisan." target="_blank" rel="noopener noreferrer">Pesan undangan seperti ini ↗</a>
+        </div>
+        <p class="nk-foot">nirka.id · Thoughtfully made for your once-in-a-lifetime.</p>
+      </section>
+    </div>
+    <nav class="transport" id="transport" aria-label="Kontrol track">
+      <button class="now" id="now-playing" type="button" aria-haspopup="dialog" aria-controls="tracklist"><small id="now-count">01 / 01</small><b id="now-name">Liner notes</b></button>
+      <div class="keys">
+        <button class="key" id="prev-track" type="button" aria-label="Track sebelumnya">◀◀</button>
+        <button class="key next" id="next-track" type="button" aria-label="Track berikutnya">▶▶</button>
+      </div>
+    </nav>
+    <p class="swipe-hint" id="swipe-hint" aria-hidden="true" hidden><span>⇠</span> geser buat ganti track <span>⇢</span></p>
+    <p class="sr-only" id="announce" aria-live="polite"></p>
+  </main>
+
+  <!-- Booklet: cetak foto berwarna -->
+  <dialog class="lightbox" id="lightbox" aria-label="Cetakan foto booklet">
+    <figure><img id="lightbox-image" alt=""><figcaption id="lightbox-count"></figcaption></figure>
+    <div class="lb-nav"><button class="sticker-btn alt" id="lightbox-prev" type="button" aria-label="Frame sebelumnya">‹</button><button class="sticker-btn" id="lightbox-close" type="button">Tutup</button><button class="sticker-btn alt" id="lightbox-next" type="button" aria-label="Frame berikutnya">›</button></div>
+  </dialog>
+
+  <!-- Turntable mini + setlist -->
+  <button class="mini-deck" id="mini-deck" type="button" aria-haspopup="dialog" aria-controls="tracklist" aria-label="Buka setlist" hidden>
+    <span class="record tiny" id="mini-record"><span class="label"><b id="mini-label">A</b></span></span>
+  </button>
+  <dialog class="tracklist" id="tracklist" aria-labelledby="tracklist-title">
+    <div class="setlist sheet">
+      <span class="gaffer top" aria-hidden="true"></span>
+      <div class="sheet-head"><h2 id="tracklist-title">Setlist <span class="set-date" id="set-date"></span></h2><button class="link" id="tracklist-close" type="button">Tutup ✕</button></div>
+      <div class="sheet-tools"><button class="sticker-btn alt small" id="music-button" type="button" aria-pressed="false" hidden>▶ Putar musik</button><span class="side-tag" id="side-tag">Side A</span></div>
+      <ol class="tracks" id="tracks"></ol>
+    </div>
+  </dialog>
+
+  <noscript><p class="no-script">Aktifkan JavaScript untuk membuka undangan Rilisan.</p></noscript>
+  <script type="module" src="rilisan.mjs?v=12"></script>
+</body>
+</html>
