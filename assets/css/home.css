@@ -324,3 +324,24 @@ html.compact-motion .stationery-romantic{transform:rotate(12deg)}
 .teduh .card-number,.teduh .demo-tag{color:#25314a}.teduh .card-number{color:#efe8da}
 .design-visual:hover .teduh-paper{transform:translateY(-7px) rotate(-1.5deg)}
 @media(prefers-reduced-motion:reduce){.tdh-sun{animation:none}}
+
+/* Sekar card: kartu undangan tersembul dari amplop bersegel, di bawah langit navy */
+.sekar{background:radial-gradient(120% 85% at 50% 38%,#22375c,#1a2b48 55%,#13203a)!important;color:#e6d3a3!important}
+.sekar .card-number{color:#e6d3a3}
+.skr-town{position:absolute;left:0;right:0;bottom:0;height:80%;background:url(../../invitation-sekar/assets/card-town.webp) center bottom/cover no-repeat;opacity:.18;pointer-events:none}
+.skr-birds{position:absolute;left:12%;top:15%;width:64px;fill:#e6d3a3;opacity:.65;animation:skrDrift 8s ease-in-out infinite alternate}
+@keyframes skrDrift{to{transform:translate(28px,-10px)}}
+.skr-env{position:relative;z-index:1;width:min(236px,68%);height:262px;margin-top:22px}
+.skr-env::before{content:"";position:absolute;left:0;right:0;bottom:0;height:140px;background:#e6dbc6;border-radius:3px;box-shadow:0 24px 36px -18px #000c}
+.sekar-paper{position:absolute!important;z-index:1;left:8%;right:8%;top:0;width:auto!important;height:190px!important;padding:22px 12px!important;justify-content:flex-start!important;gap:18px;background:#faf7f2!important;color:#1a2b48!important;box-shadow:inset 0 0 0 1px #c5a05999,inset 0 0 0 5px #faf7f2,inset 0 0 0 6px #c5a05966!important;transform:none!important;transition:transform .65s cubic-bezier(.22,1,.36,1)!important}
+.sekar-paper .micro{color:#9c7a3a;font-size:7px;letter-spacing:.2em}
+.sekar-paper .serif{font-family:'Instrument Serif',Georgia,serif;font-size:34px;line-height:1.02;color:#1a2b48}
+.sekar-paper .serif i{margin-left:.06em;color:#c5a059}
+.design-visual:hover .sekar-paper{transform:translateY(-18px)!important}
+.skr-pocket{position:absolute;z-index:2;left:0;right:0;bottom:0;height:140px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:15px;background:linear-gradient(170deg,#f4ecdd,#e0d2b6);clip-path:polygon(0 0,50% 40%,100% 0,100% 100%,0 100%)}
+.skr-pocket small{font-size:7px;letter-spacing:.18em;color:#5c6372}
+.skr-seal{position:absolute;z-index:3;left:50%;bottom:84px;width:32px;height:32px;margin-left:-16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#dcc086,#c5a059 45%,#8e6c2f);box-shadow:0 3px 6px #0006,inset 0 0 0 3px #ffffff26,inset 0 0 0 5px #5a42183d}
+.skr-rose{position:absolute;z-index:3;right:5%;bottom:14%;height:46%;rotate:10deg;pointer-events:none;transition:rotate .65s cubic-bezier(.22,1,.36,1)}
+.design-visual:hover .skr-rose{rotate:4deg}
+@media(max-width:720px){.skr-rose{right:2%;height:40%}}
+@media(prefers-reduced-motion:reduce){.skr-birds{animation:none}}
