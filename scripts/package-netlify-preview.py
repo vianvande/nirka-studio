@@ -15,7 +15,7 @@ for f in (ROOT/'assets/brand').iterdir():
  if f.suffix.lower() in {'.webp','.svg','.ico'} or f.name in {'social-preview.png','apple-touch-icon.png','favicon-16.png','favicon-32.png'}:copy(f.relative_to(ROOT))
 for f in (ROOT/'assets/images').rglob('*'):
  if f.is_file():copy(f.relative_to(ROOT))
-folders=['invitation-special-03','invitation-special-04','invitation-special-05','invitation-kala','invitation-laras','invitation-jejak','invitation-rilisan','invitation-teduh']
+folders=['invitation-sekar','invitation-special-04','invitation-special-05','invitation-kala','invitation-laras','invitation-jejak','invitation-rilisan','invitation-teduh']
 for folder in folders:
  for f in (ROOT/folder).rglob('*'):
   if not f.is_file():continue
@@ -26,12 +26,14 @@ for folder in folders:
   if not src.exists():continue
   data=json.loads(src.read_text(encoding='utf-8-sig'))
   data.update({'id':'demo','pria':'Mempelai Pria','wanita':'Mempelai Wanita','wa':'','priaFather':'Ayah Mempelai Pria','priaMother':'Ibu Mempelai Pria','wanitaFather':'Ayah Mempelai Wanita','wanitaMother':'Ibu Mempelai Wanita','priaIg':'','wanitaIg':'','akadTgl':'2026-12-20','akadJam':'09:00 WIB','akadLokasi':'Lokasi Akad — Contoh','akadLink':'','resepsiTgl':'2026-12-20','resepsiJam':'11:00 WIB','resepsiLokasi':'Lokasi Resepsi — Contoh','resepsiLink':'','giftBank':'','giftAcc':'','giftName':'','giftAddress':'','giftAddressName':'','catatan':'Data ilustratif untuk demo publik.','ucapan':[],'rsvp':[],'stories':[],'gallery':[],'music':''})
-  if folder in ['invitation-special-03','invitation-special-04']:
+  if folder in ['invitation-sekar','invitation-special-04']:
    data['akadJam']='09:00';data['resepsiJam']='11:00'
   for key in ['cover','priaPhoto','wanitaPhoto']:
-   data[key]='../assets/brand/wedding-ceremony.webp' if folder in ['invitation-special-03','invitation-kala'] or filename=='data-photos.json' else ''
+   data[key]='../assets/brand/wedding-ceremony.webp' if folder=='invitation-kala' or filename=='data-photos.json' else ''
   for key in ['tglpesan','deadline']:data.pop(key,None)
   (OUT/folder/filename).write_text(json.dumps(data,ensure_ascii=False,indent=2),encoding='utf-8')
+# Old Special 03 links forward to Sekar.
+copy('invitation-special-03/index.html')
 for path in OUT.rglob('*.html'):
  s=path.read_text(encoding='utf-8-sig')
  s=re.sub(r'<link\s+rel="canonical"[^>]*>','',s)

@@ -74,7 +74,7 @@ Reduced motion: tanpa stage sticky, gerak horizontal, gelombang otomatis, atau r
 Skip link, landmark, heading, fokus terlihat, aria-pressed untuk filter, aria-expanded untuk menu, dan alt kosong pada gambar dekoratif tersedia. CTA demo tetap terlihat tanpa hover.
 
 ## 9. Konten dan batas
-Katalog: Editorial Minimal → Special 04; Romantic Doodle → Special 05; Botanical Romance → Special 03. Preview HTML/CSS memberi gambaran gaya; demo membuka renderer asli dengan data contoh.
+Katalog: Editorial Minimal → Special 04; Romantic Doodle → Special 05; Sekar → Sekar (dulu Botanical Romance / Special 03). Preview HTML/CSS memberi gambaran gaya; demo membuka renderer asli dengan data contoh.
 Harga mengikuti penawaran terdahulu: Rp149rb / Rp249rb / Rp399rb. Pemilik perlu memverifikasi fitur paket, domain, revisi, dan penawaran sebelum publikasi. Tidak memuat testimoni, statistik pelanggan, atau janji pengerjaan yang belum dibuktikan.
 Kuis, personalisasi nama, bilingual, mode orang tua, dan bundle acara belum termasuk. Admin dan backend di luar lingkup homepage ini.
 

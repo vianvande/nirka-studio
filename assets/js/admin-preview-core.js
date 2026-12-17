@@ -3,7 +3,7 @@
   'use strict';
   const FIELDS = Object.freeze(('id pria wanita akadTgl akadJam akadLokasi akadLink resepsiTgl resepsiJam resepsiLokasi resepsiLink music quote quoteRef priaFather priaMother wanitaFather wanitaMother priaIg wanitaIg giftBank giftAcc giftName giftAddress cover priaPhoto wanitaPhoto stories gallery').split(' '));
   const TEMPLATES = Object.freeze(Object.fromEntries([
-    ...['Special 03','Special 03 (Premium)','Elegant Gold','Nusantara Heritage','Floral Romance','Bold Contemporary'].map(key => [key,'invitation-special-03']),
+    ...['Sekar','Special 03','Special 03 (Premium)','Elegant Gold','Nusantara Heritage','Floral Romance','Bold Contemporary'].map(key => [key,'invitation-sekar']),
     ...['Special 04 (No Photo)','Special 04 (Editorial Minimal)','Minimalist Modern'].map(key => [key,'invitation-special-04']),
     ['Special 05 (Romantic Doodle)','invitation-special-05'],
     ['Kala','invitation-kala'], ['Laras','invitation-laras'], ['Jejak','invitation-jejak'], ['Rilisan','invitation-rilisan'], ['Teduh','invitation-teduh']

@@ -75,7 +75,7 @@ Aturan yang diterapkan setelah audit renderer:
 | Special 04 (Editorial Minimal), Special 04 (No Photo), Minimalist Modern | Dua nama serta tanggal/waktu/lokasi kedua acara; tidak mewajibkan foto. |
 | Special 05 (Romantic Doodle) | Dua nama serta tanggal/waktu/lokasi setiap acara yang mulai diisi, minimal satu acara. Acara kosong disembunyikan. Foto opsional karena renderer menyediakan placeholder. Waktu memerlukan WIB/WITA/WIT agar countdown tidak menebak zona. |
 
-Registry memakai nama/alias eksplisit; template baru tidak otomatis mengikuti fallback template. Alias Special 03: Special 03 (Premium), Elegant Gold, Nusantara Heritage, Floral Romance, dan Bold Contemporary. Link peta/musik serta foto Special 05 yang diisi tetapi tidak valid ditandai untuk diperiksa; field opsional tidak menambah denominator data wajib. “Menunggu data” dan filter data kurang juga mencakup input opsional yang tidak valid.
+Registry memakai nama/alias eksplisit; template baru tidak otomatis mengikuti fallback template. Nama template ini sekarang **Sekar** (folder `invitation-sekar`); pesanan lama yang masih bernilai Special 03 tetap dirender oleh Sekar. Alias Sekar: Special 03, Special 03 (Premium), Elegant Gold, Nusantara Heritage, Floral Romance, dan Bold Contemporary. Link peta/musik serta foto Special 05 yang diisi tetapi tidak valid ditandai untuk diperiksa; field opsional tidak menambah denominator data wajib. “Menunggu data” dan filter data kurang juga mencakup input opsional yang tidak valid.
 
 Spasi kosong tidak dihitung lengkap. Tanggal dan URL yang dipakai harus valid. Template tanpa registry menampilkan “Aturan kelengkapan belum tersedia”, bukan 100%. Checklist P0 bersifat panduan dan tidak memblokir undangan lama.
 

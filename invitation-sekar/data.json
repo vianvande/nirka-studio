@@ -1,0 +1,48 @@
+{
+  "pria": "Arya Wiratama",
+  "wanita": "Kinanti Ayu",
+  "template": "Sekar",
+  "priaFather": "Hendra Wiratama",
+  "priaMother": "Ratna Sari",
+  "wanitaFather": "Bambang Sudarmo",
+  "wanitaMother": "Dewi Lestari",
+  "priaIg": "",
+  "wanitaIg": "",
+  "akadTgl": "2027-06-12",
+  "akadJam": "08:00 – 10:00 WIB",
+  "akadLokasi": "Masjid Contoh, Yogyakarta",
+  "akadLink": "",
+  "resepsiTgl": "2027-06-12",
+  "resepsiJam": "11:00 – 14:00 WIB",
+  "resepsiLokasi": "Pendopo Contoh, Yogyakarta",
+  "resepsiLink": "",
+  "quote": "",
+  "quoteRef": "",
+  "stories": [
+    {
+      "title": "Pertama Bertemu",
+      "desc": "Kami bertemu di sebuah pameran bunga di Yogyakarta. Satu obrolan singkat tentang mawar ternyata berlanjut jauh lebih lama dari yang kami kira."
+    },
+    {
+      "title": "Saling Menjaga",
+      "desc": "Bertahun-tahun kami belajar saling mengerti, tumbuh bersama, dan memilih satu sama lain setiap hari."
+    },
+    {
+      "title": "Menuju Halal",
+      "desc": "Dengan restu kedua keluarga, kami memutuskan untuk melangkah ke babak baru sebagai suami dan istri."
+    }
+  ],
+  "gallery": [],
+  "giftBank": "",
+  "giftAcc": [
+    { "bank": "Bank Contoh", "acc": "1234 5678 90", "name": "Arya Wiratama" }
+  ],
+  "giftName": "",
+  "giftAddress": "Jl. Contoh No. 12\nYogyakarta",
+  "music": "",
+  "rsvp": [],
+  "ucapan": [
+    { "name": "Rina & Keluarga", "attendance": "Hadir", "guests": 2, "message": "Selamat menempuh hidup baru, Arya dan Kinanti! Semoga menjadi keluarga yang sakinah, mawaddah, warahmah." },
+    { "name": "Dimas", "attendance": "Hadir", "guests": 1, "message": "Bahagia selalu sampai tua nanti. Semoga langgeng dan penuh berkah." }
+  ]
+}
