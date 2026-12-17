@@ -54,7 +54,8 @@ test('admin routes all three special templates without changing previous routes'
   const fn = html.match(/function getTemplateFolder\(tmplName\) \{[\s\S]*?\n    \}/)[0];
   const context = vm.createContext({}); vm.runInContext(fn, context);
   assert.equal(context.getTemplateFolder('Special 05 (Romantic Doodle)'), 'invitation-special-05');
-  assert.equal(context.getTemplateFolder('Special 04 (Editorial Minimal)'), 'invitation-special-04');
+  assert.equal(context.getTemplateFolder('Special 04 (Editorial Minimal)'), 'invitation-warta');
+  assert.equal(context.getTemplateFolder('Warta'), 'invitation-warta');
   assert.equal(context.getTemplateFolder('Special 03'), 'invitation-sekar');
   assert.equal(context.getTemplateFolder('Sekar'), 'invitation-sekar');
 });

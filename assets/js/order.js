@@ -5,12 +5,13 @@ const designs = {
   jejak: { name: 'Jejak', template: 'Jejak' },
   laras: { name: 'Laras', template: 'Laras' },
   kala: { name: 'Kala', template: 'Kala' },
-  editorial: { name: 'Editorial Minimal', template: 'Special 04' },
+  warta: { name: 'Warta', template: 'Warta' },
   romantic: { name: 'Romantic Doodle', template: 'Special 05' },
   sekar: { name: 'Sekar', template: 'Sekar' }
 };
-// Old homepage links used ?design=botanical before the template became Sekar.
-const designAliases = { botanical: 'sekar' };
+// Old homepage links used ?design=botanical before the template became Sekar,
+// and ?design=editorial before Editorial Minimal became Warta.
+const designAliases = { botanical: 'sekar', editorial: 'warta' };
 const packages = {
   starter: { name: 'Starter', price: 149000 },
   premium: { name: 'Premium', price: 249000 },

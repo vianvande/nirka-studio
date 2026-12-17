@@ -37,3 +37,11 @@
 .option-art.sekar .skr-seal{position:absolute;z-index:3;left:50%;bottom:29.4%;width:14cqi;max-width:28px;aspect-ratio:1;translate:-50% 50%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#dcc086,#c5a059 45%,#8e6c2f);box-shadow:0 2px 4px #0006,inset 0 0 0 2px #5a42183d}
 .option-art.sekar .skr-rose{position:absolute;z-index:3;right:2%;bottom:10%;height:42%;rotate:10deg;pointer-events:none}
 .design-option label:hover .option-art.sekar .skr-paper,.design-option input:checked+.option-art.sekar .skr-paper{transform:translateY(-8%)}
+/* Warta (N° 01): koran mini dengan masthead */
+.option-art.warta{justify-content:flex-start;gap:4%;padding:14px 10px;container-type:inline-size;background:#f4f1ea;color:#1b1b1b;box-shadow:inset 0 0 0 1px #1b1b1b26}
+.option-art.warta .wrt-top{display:flex;justify-content:space-between;width:100%;padding-bottom:3px;border-bottom:1px solid #1b1b1b;font-size:max(5px,3.4cqi);letter-spacing:.14em}
+.option-art.warta .wrt-top span{font-size:inherit}
+.option-art.warta .wrt-mast{width:100%;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:max(18px,min(17cqi,32px));line-height:1;letter-spacing:0}
+.option-art.warta .wrt-rule{width:100%;height:4px;border-top:2px solid #1b1b1b;border-bottom:1px solid #1b1b1b}
+.option-art.warta .wrt-head{margin:auto 0;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:max(14px,min(12cqi,22px));line-height:1;letter-spacing:0}
+.option-art.warta small{padding:3px 6px;border:1px dashed #1b1b1b;background:#fbfaf6;color:#6f675d;transform:rotate(-2deg)}

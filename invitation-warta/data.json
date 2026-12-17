@@ -1,0 +1,35 @@
+{
+  "pria": "Bima Satria Wardhana",
+  "wanita": "Kirana Anindya Putri",
+  "priaFather": "Bpk. Hadi Wardhana",
+  "priaMother": "Ibu Sri Rahayu",
+  "wanitaFather": "Bpk. Agus Santosa",
+  "wanitaMother": "Ibu Laksmi Dewi",
+  "priaIg": "@bima.contoh",
+  "wanitaIg": "@kirana.contoh",
+  "akadTgl": "2027-06-19",
+  "akadJam": "08.00 — 10.00 WIB",
+  "akadLokasi": "Masjid Al-Ikhlas, Jl. Melati No. 12, Bandung",
+  "akadLink": "https://maps.google.com/?q=Bandung",
+  "resepsiTgl": "2027-06-19",
+  "resepsiJam": "11.00 — 14.00 WIB",
+  "resepsiLokasi": "Gedung Serbaguna Kenanga, Bandung",
+  "resepsiLink": "https://maps.google.com/?q=Bandung",
+  "quote": "Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.",
+  "quoteRef": "QS. Ar-Rum: 21",
+  "giftAcc": [
+    { "bank": "Bank Contoh", "acc": "1234567890", "name": "Bima Satria Wardhana" },
+    { "bank": "Bank Contoh Syariah", "acc": "9876543210123", "name": "Kirana Anindya Putri" }
+  ],
+  "giftAddress": "Jl. Contoh Kenanga No. 8, Bandung 40111",
+  "giftAddressName": "Bima & Kirana",
+  "stories": [
+    { "title": "Awal bertemu", "desc": "Kami pertama kali berjumpa di ruang baca perpustakaan kota, berebut satu eksemplar koran pagi yang tersisa." },
+    { "title": "Kabar dari dua keluarga", "desc": "Empat tahun kemudian, dua keluarga duduk bersama dan sepakat merestui langkah kami." },
+    { "title": "Menuju hari ini", "desc": "Kini kami menulis babak baru, dan ingin Anda menjadi bagian dari kabar bahagia ini." }
+  ],
+  "ucapan": [
+    { "name": "Rina", "message": "Selamat menempuh hidup baru, Bima dan Kirana. Semoga menjadi keluarga yang sakinah, mawaddah, warahmah.", "attendance": "Hadir", "guests": 2, "timestamp": "2026-12-12T09:00:00+07:00" },
+    { "name": "Budi Hartono", "message": "Mohon maaf belum bisa hadir. Doa terbaik dari kami sekeluarga.", "attendance": "Tidak Hadir", "timestamp": "2026-12-05T19:30:00+07:00" }
+  ]
+}

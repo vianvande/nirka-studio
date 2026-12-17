@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#F1EEE7">
+    <title>Warta · Bima &amp; Kirana</title>
+    <meta property="og:title" content="Warta · Bima &amp; Kirana">
+    <meta property="og:description" content="Kabar bahagia: merupakan suatu kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir.">
+    <meta property="og:type" content="website">
+    <link rel="stylesheet" href="style.css?v=warta-1">
+</head>
+
+<body class="is-closed">
+
+    <!-- ===== PANEL KIRI DESKTOP: masthead + daftar isi ===== -->
+    <aside class="desk" id="desk" aria-label="Sampul edisi">
+        <div class="desk-top">
+            <div class="row lbl"><span>Edisi khusus</span><span>No. 01</span></div>
+            <div class="rule-2"></div>
+            <p class="masthead">Warta</p>
+            <div class="rule-2"></div>
+            <div class="row lbl"><span data-fill="date-dots">19.06.2027</span><span>Harga: doa restu</span></div>
+        </div>
+        <div class="desk-body">
+            <h2 class="desk-names"><span data-name="pria">Bima</span> <i class="amp">&amp;</i> <span data-name="wanita">Kirana</span></h2>
+            <p class="desk-date" data-fill="date-long">Sabtu, 19 Juni 2027</p>
+            <p class="desk-guest">Untuk <span data-fill="guest">Bapak/Ibu/Saudara/i</span></p>
+            <nav class="desk-nav" aria-label="Daftar isi">
+                <p class="lbl">Daftar isi</p>
+                <ol class="toc" id="desk-nav"></ol>
+            </nav>
+        </div>
+        <div class="desk-foot">
+            <button class="link-btn" id="desk-music" type="button" aria-pressed="false" hidden>♪ Putar musik</button>
+            <span>Diterbitkan bersama Nirka Studio</span>
+        </div>
+    </aside>
+
+    <div id="app-loading" role="status"><span class="app-spinner"></span><span class="sr-only">Memuat undangan</span></div>
+
+    <!-- ===== SAMPUL: koran yang belum dibuka ===== -->
+    <div class="cover" id="opener">
+        <div class="cover-sheet">
+            <div class="cover-top">
+                <div class="row lbl"><span>Edisi khusus</span><span>No. 01</span></div>
+                <div class="rule-2"></div>
+                <p class="masthead">Warta</p>
+                <p class="cover-sub lbl"><span data-name="pria">Bima</span> &amp; <span data-name="wanita">Kirana</span></p>
+                <div class="rule-2"></div>
+                <div class="row lbl"><span data-fill="date-short">Sabtu, 19.06.2027</span><span>Harga: doa restu</span></div>
+            </div>
+            <h1 class="cover-head">Kabar<br>Bahagia.</h1>
+            <div class="mail-label">
+                <p class="lbl">Kepada Yth. · Pelanggan</p>
+                <p class="mail-guest" data-fill="guest">Tamu Undangan</p>
+                <p class="lbl">Di tempat</p>
+            </div>
+            <button class="btn fill" id="btn-open" type="button">Buka edisi ini</button>
+        </div>
+    </div>
+
+    <div class="app" id="app">
+
+        <!-- ===== RUNNING HEADER (ponsel) ===== -->
+        <div class="runhead-wrap">
+            <header class="runhead" id="runhead">
+                <span class="lbl rh-title">Warta · <span data-fill="mono">B &amp; K</span></span>
+                <button class="rh-toc" id="toc-btn" type="button" aria-expanded="false" aria-controls="toc-sheet">
+                    <span id="rh-current">01 / 09 · Halaman muka</span><span aria-hidden="true">≡</span>
+                </button>
+                <button class="rh-music" id="rh-music" type="button" aria-pressed="false" aria-label="Putar musik" hidden>♪</button>
+            </header>
+            <div class="toc-sheet" id="toc-sheet" hidden>
+                <div class="row lbl"><span>Daftar isi</span><button class="link-btn" id="toc-close" type="button">Tutup ✕</button></div>
+                <ol class="toc" id="toc-list"></ol>
+            </div>
+        </div>
+
+        <main class="invitation" id="invitation">
+
+            <!-- ===== HALAMAN MUKA ===== -->
+            <section class="muka" id="hero" data-nav="Halaman muka">
+                <header class="folio"><span><b class="folio-no">01</b> · Halaman muka</span><span class="folio-page">Hal. 1</span></header>
+                <div class="rule"></div>
+                <p class="lbl kicker" data-rv>Berita utama</p>
+                <h2 class="headline" id="hero-names" data-rv>
+                    <span class="hl-name" data-name="pria">Bima</span>
+                    <span class="hl-amp"><i>&amp;</i> <span data-name="wanita">Kirana</span></span>
+                </h2>
+                <p class="dek" data-rv>Satu hari, satu cerita.</p>
+                <div class="rule soft"></div>
+                <div class="muka-cols" data-rv>
+                    <p class="lede"><span class="lbl dateline" id="dateline">Bandung —</span> Dengan memohon rahmat dan rida Allah Swt., kami bermaksud menyelenggarakan pernikahan kami. Kabar bahagia ini kami sampaikan dengan penuh sukacita kepada Bapak/Ibu/Saudara/i.</p>
+                    <div class="datebox">
+                        <span class="db-num" id="db-num">19</span>
+                        <span class="lbl" id="db-month">Juni 2027</span>
+                        <span class="lbl db-when" id="db-when">Sabtu · 08.00 WIB</span>
+                    </div>
+                </div>
+                <div class="rule soft"></div>
+                <a class="lbl read-on" href="#quote">↓ Baca selengkapnya</a>
+            </section>
+
+            <!-- ===== TAJUK ===== -->
+            <section class="tajuk" id="quote" data-nav="Tajuk">
+                <header class="folio"><span><b class="folio-no">02</b> · Tajuk</span><span class="folio-page">Hal. 2</span></header>
+                <div class="rule"></div>
+                <h2 class="sr-only">Tajuk</h2>
+                <p class="qmark" aria-hidden="true">“</p>
+                <blockquote class="pull" id="quote-text" data-rv>Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri.</blockquote>
+                <div class="rule short"></div>
+                <p class="lbl" id="quote-ref">QS. Ar-Rum: 21</p>
+            </section>
+
+            <!-- ===== PROFIL ===== -->
+            <section class="profil" id="couple" data-nav="Profil">
+                <header class="folio"><span><b class="folio-no">03</b> · Profil</span><span class="folio-page">Hal. 3</span></header>
+                <div class="rule"></div>
+                <h2 class="head" data-rv>Kedua mempelai</h2>
+
+                <article class="person" data-side="pria" data-rv>
+                    <p class="lbl">Sang mempelai pria</p>
+                    <div class="person-row">
+                        <span class="dropcap" id="pria-initial" aria-hidden="true">B</span>
+                        <div class="person-text">
+                            <h3 id="pria-name">Bima Satria Wardhana</h3>
+                            <p id="pria-parents">Putra dari Bpk. Hadi Wardhana dan Ibu Sri Rahayu</p>
+                            <a class="lbl byline" id="pria-ig" target="_blank" rel="noopener noreferrer" hidden></a>
+                        </div>
+                    </div>
+                </article>
+
+                <p class="amp-rule" aria-hidden="true"><span></span><i>&amp;</i><span></span></p>
+
+                <article class="person mirror" data-side="wanita" data-rv>
+                    <p class="lbl">Sang mempelai wanita</p>
+                    <div class="person-row">
+                        <span class="dropcap" id="wanita-initial" aria-hidden="true">K</span>
+                        <div class="person-text">
+                            <h3 id="wanita-name">Kirana Anindya Putri</h3>
+                            <p id="wanita-parents">Putri dari Bpk. Agus Santosa dan Ibu Laksmi Dewi</p>
+                            <a class="lbl byline" id="wanita-ig" target="_blank" rel="noopener noreferrer" hidden></a>
+                        </div>
+                    </div>
+                </article>
+            </section>
+
+            <!-- ===== AGENDA ===== -->
+            <section class="agenda" id="event" data-nav="Agenda">
+                <header class="folio"><span><b class="folio-no">04</b> · Agenda</span><span class="folio-page">Hal. 4</span></header>
+                <div class="rule"></div>
+                <h2 class="head" data-rv>Waktu &amp; tempat</h2>
+                <div class="ticker" id="countdown" aria-hidden="true">
+                    <div class="ticker-track"><span class="ticker-item" id="ticker-a"></span><span class="ticker-item" id="ticker-b"></span></div>
+                </div>
+                <p class="sr-only" id="countdown-text" aria-live="off"></p>
+                <div class="events" id="event-list"></div>
+                <button class="btn fill" id="save-calendar" type="button" data-rv>+ Simpan ke kalender</button>
+            </section>
+
+            <!-- ===== KRONIK ===== -->
+            <section class="kronik" id="love-story-section" data-nav="Kronik">
+                <header class="folio"><span><b class="folio-no">05</b> · Kronik</span><span class="folio-page">Hal. 5</span></header>
+                <div class="rule"></div>
+                <h2 class="head" data-rv>Perjalanan kami</h2>
+                <ol class="chron" id="love-story-container"></ol>
+                <p class="lbl to-be" data-rv>— Bersambung di pelaminan —</p>
+            </section>
+
+            <!-- ===== TANDA KASIH ===== -->
+            <section class="iklan" id="gift" data-nav="Tanda kasih">
+                <header class="folio"><span><b class="folio-no">06</b> · Tanda kasih</span><span class="folio-page">Hal. 6</span></header>
+                <div class="rule"></div>
+                <h2 class="head" data-rv>Tanda kasih</h2>
+                <p class="note-it" data-rv>Kehadiran Anda adalah hadiah terbaik. Bila ingin memberi tanda kasih, Anda dapat mengirimkannya ke:</p>
+                <div class="ads" id="gift-accounts-container"></div>
+                <article class="ad ad-address" id="gift-card-address-container" data-rv hidden>
+                    <p class="lbl">Iklan baris · Kirim kado</p>
+                    <p class="ad-text" id="gift-address-text"></p>
+                    <p class="ad-name" id="gift-address-name"></p>
+                    <button class="link-btn copy" type="button" id="copy-address-btn">⧉ Salin alamat</button>
+                </article>
+            </section>
+
+            <!-- ===== KUPON BALASAN ===== -->
+            <section class="kupon-sec" id="rsvp" data-nav="Kupon balasan">
+                <header class="folio"><span><b class="folio-no">07</b> · Kupon balasan</span><span class="folio-page">Hal. 7</span></header>
+                <div class="rule"></div>
+                <h2 class="head" data-rv>Mohon balasan</h2>
+                <div class="kupon" id="kupon" data-rv>
+                    <span class="scissors" aria-hidden="true">✂</span>
+                    <form id="rsvp-form" novalidate>
+                        <fieldset class="kupon-fields" id="kupon-fields">
+                            <legend class="lbl">Mohon dikembalikan sebelum <span data-fill="date-dots">19.06.2027</span></legend>
+                            <div class="checks" role="radiogroup" aria-label="Kehadiran">
+                                <label class="check"><input type="radio" name="attendance" value="Hadir" checked><span class="box" aria-hidden="true"></span><span>Hadir</span></label>
+                                <label class="check"><input type="radio" name="attendance" value="Tidak Hadir"><span class="box" aria-hidden="true"></span><span>Berhalangan</span></label>
+                            </div>
+                            <label class="line-field">
+                                <span class="lbl">Nama</span>
+                                <input type="text" id="rsvp-name" autocomplete="name" maxlength="80" required>
+                            </label>
+                            <p class="field-error" id="name-error" hidden>Tulis nama Anda dulu, ya.</p>
+                            <div class="stepper" id="guests-field">
+                                <span class="lbl" id="guests-label">Jumlah tamu</span>
+                                <div class="stepper-ctl" role="group" aria-labelledby="guests-label">
+                                    <button type="button" id="guests-minus" aria-label="Kurangi tamu">−</button>
+                                    <output id="guests-val" aria-live="polite">1</output>
+                                    <button type="button" id="guests-plus" aria-label="Tambah tamu">+</button>
+                                </div>
+                            </div>
+                            <label class="line-field">
+                                <span class="lbl">Ucapan &amp; doa <em>(opsional)</em></span>
+                                <textarea id="rsvp-msg" rows="3" maxlength="600"></textarea>
+                            </label>
+                            <button class="btn fill" id="rsvp-submit" type="submit">Kirim kupon</button>
+                        </fieldset>
+                    </form>
+                    <div class="kupon-done" id="kupon-done" aria-live="polite">
+                        <p class="kd-text" id="kd-text"></p>
+                        <button class="link-btn" id="rsvp-again" type="button">Ubah balasan</button>
+                    </div>
+                    <span class="stamp" aria-hidden="true">Diterima</span>
+                </div>
+            </section>
+
+            <!-- ===== SURAT PEMBACA ===== -->
+            <section class="surat" id="wishes" data-nav="Surat pembaca">
+                <header class="folio"><span><b class="folio-no">08</b> · Surat pembaca</span><span class="folio-page">Hal. 8</span></header>
+                <div class="rule"></div>
+                <h2 class="head" data-rv>Doa &amp; ucapan</h2>
+                <div class="letters" id="wishes-container"></div>
+                <button class="btn" id="wishes-more" type="button" hidden>Muat surat lainnya</button>
+            </section>
+
+            <!-- ===== KOLOFON ===== -->
+            <section class="kolofon" id="closing" data-nav="Kolofon">
+                <header class="folio"><span><b class="folio-no">09</b> · Kolofon</span><span class="folio-page">Hal. 9</span></header>
+                <div class="rule-2"></div>
+                <h2 class="thanks" data-rv>Terima kasih.</h2>
+                <p class="closing-text" data-rv>Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
+                <dl class="colophon" data-rv>
+                    <div id="colo-host-row"><dt>Penyelenggara</dt><dd id="colo-host">Kel. Bpk. Hadi Wardhana &amp; Kel. Bpk. Agus Santosa</dd></div>
+                    <div><dt>Tanggal terbit</dt><dd data-fill="date-dots">19.06.2027</dd></div>
+                    <div><dt>Dirangkai oleh</dt><dd><a id="made-by" href="studio.html">Nirka Studio ↗</a></dd></div>
+                </dl>
+                <p class="monogram" data-fill="mono" data-rv>B &amp; K</p>
+                <div class="rule-2"></div>
+                <p class="lbl the-end">— Tamat —</p>
+            </section>
+        </main>
+    </div>
+
+    <p class="toast" id="toast" role="status" aria-live="polite"></p>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js?v=warta-1"></script>
+</body>
+
+</html>
