@@ -3,6 +3,8 @@
 // Menambah undangan baru: tambahkan satu entri di `koleksi`, simpan sampulnya
 // sebagai WebP 3:4 (480×640) di assets/koleksi/<id>.webp, dan beri `baru: true`
 // selama koleksi itu masih yang terbaru. Urutan tampil: nomor terbesar dulu.
+// `template` (opsional) = nama internal di pesan WhatsApp; default sama dengan `nama`.
+// Halaman order.html juga membaca file ini.
 window.NIRKA_KOLEKSI = {
   kategori: [
     { id: 'semua', nama: 'Semua' },
@@ -14,7 +16,7 @@ window.NIRKA_KOLEKSI = {
   ],
   koleksi: [
     { id: 'warta', nomor: 1, nama: 'Warta', watak: 'Kabar bahagia dalam satu edisi koran khusus.', kategori: ['tanpa-foto'], demo: 'invitation-warta/index.html' },
-    { id: 'romantic', nomor: 2, nama: 'Romantic Doodle', watak: 'Album stiker manis yang terisi selama tamu membaca.', kategori: ['interaktif', 'pakai-foto'], demo: 'invitation-romantic/index.html' },
+    { id: 'romantic', nomor: 2, nama: 'Romantic Doodle', template: 'Special 05', watak: 'Album stiker manis yang terisi selama tamu membaca.', kategori: ['interaktif', 'pakai-foto'], demo: 'invitation-romantic/index.html' },
     { id: 'sekar', nomor: 3, nama: 'Sekar', watak: 'Mawar, navy, dan emas dalam suasana klasik.', kategori: ['klasik', 'tanpa-foto'], demo: 'invitation-sekar/index.html' },
     { id: 'kala', nomor: 4, nama: 'Kala', watak: 'Foto besar dengan nuansa editorial untuk momen prewedding.', kategori: ['pakai-foto'], demo: 'invitation-kala/index.html' },
     { id: 'laras', nomor: 5, nama: 'Laras', watak: 'Gading, merah bata, dan jalinan geometris yang hangat.', kategori: ['klasik', 'tanpa-foto'], demo: 'invitation-laras/index.html' },
