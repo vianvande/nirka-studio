@@ -51,7 +51,7 @@ Menambah undangan baru:
 2. Simpan sampulnya sebagai WebP 3:4 480×640 di `assets/koleksi/<id>.webp`.
 
 Sampul yang ada diambil dari demo asli dengan Chrome headless (600×800, dipotong 15/40px lalu diperkecil). Kategori yang tidak punya anggota otomatis disembunyikan.
-Halaman pesan (`order.html`) masih memakai daftar desainnya sendiri. Penyatuan dengan data koleksi dilakukan saat order.html didesain ulang.
+Halaman pesan (`order.html`) juga membaca `koleksi-data.js`, jadi desain baru otomatis muncul di sana. Field opsional `template` dipakai untuk nama internal di pesan WhatsApp (contoh: Romantic Doodle → Special 05).
 
 ## 6. Gerak dan aksesibilitas
 - Pita hero tergambar sekali, lalu kilau berjalan dalam loop 6 detik.
@@ -70,6 +70,6 @@ Halaman pesan (`order.html`) masih memakai daftar desainnya sendiri. Penyatuan d
 - Kategori setiap desain di `koleksi-data.js` adalah usulan awal dan perlu dicek pemilik.
 
 ## 8. Halaman pemesanan dan identitas
-- `order.html` belum dipindah ke gaya baru (masih putih–biru). Alur dan validasinya tidak berubah; lihat ORD-01 di PRD.
+- `order.html` memakai gaya yang sama (`assets/css/order.css`): judul “Start your *order.*”, stepper pil 4 langkah (aktif kuning, selesai tinta), kartu desain dari sampul koleksi dengan centang kuning, kartu paket yang jadi kuning saat dipilih, input bergaris tinta, dan ringkasan samping berlatar tinta dengan sampul desain terpilih. Di ≤1024px ringkasan pindah ke bawah form; di ≤720px desain 2 kolom, stepper hanya menampilkan label langkah aktif, dan tombol aksi menempel di bawah layar.
 - Favicon, social preview, dan metadata statis (`site-metadata.json`, `scripts/configure-site-metadata.py`) belum diganti ke identitas matahari. Blok metadata homepage dipertahankan apa adanya.
 - `theme-color` homepage sekarang `#fff8ec`.

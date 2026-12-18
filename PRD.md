@@ -7,7 +7,7 @@ Desain berlaku: [design.md](design.md). Wireframe: [docs/home-wireframe.html](do
 Membantu pasangan menemukan desain undangan pernikahan digital, mencoba demo, memahami paket, lalu menghubungi Nirka Studio. Pengalaman utama dirancang untuk ponsel. Identitas: Nirka = matahari (cerah, riang, kenyal); nama studio tidak berubah.
 
 ## 2. Lingkup
-Desain ulang homepage dengan HTML/CSS/JavaScript vanilla: navbar, hero, koleksi berfilter, manfaat, cara pesan, paket, FAQ, penutup, dan footer. Termasuk satu sumber data koleksi dan sampul WebP per koleksi. Halaman pesan, invoice, admin, favicon, dan social preview menyusul.
+Desain ulang homepage dengan HTML/CSS/JavaScript vanilla: navbar, hero, koleksi berfilter, manfaat, cara pesan, paket, FAQ, penutup, dan footer. Termasuk satu sumber data koleksi dan sampul WebP per koleksi. Halaman pesan ikut diubah ke gaya yang sama. Invoice, admin, favicon, dan social preview menyusul.
 
 ## 3. Alur pengunjung
 1. Hero: memahami layanan dan harga mulai Rp149rb.
@@ -40,7 +40,6 @@ Desain ulang homepage dengan HTML/CSS/JavaScript vanilla: navbar, hero, koleksi 
 
 ## 6. Di luar lingkup
 - Halaman `/koleksi/` terpisah (tahap 2, saat koleksi sudah di atas ±16).
-- Desain ulang order.html dan penyatuan daftar desainnya dengan data koleksi.
 - Favicon dan social preview baru.
 - Kuis gaya, bilingual, akun pelanggan, pembayaran online, dan analytics.
 
@@ -54,7 +53,7 @@ Sudah diperiksa lokal di browser:
 Belum diperiksa: perangkat fisik iOS/Android, mode reduced motion di perangkat, pembaca layar, dan deployment Netlify.
 
 ## ORD-01 — Alur pemesanan dari homepage
-Tidak berubah. Empat langkah: desain, paket, data awal, ringkasan. Identifier desain/paket di URL divalidasi lewat registry `order.js`, dan harga tidak dipercaya dari URL. Pesan WhatsApp ke 6285606797629 dibuka tanpa terkirim otomatis. Data tidak disimpan ke localStorage atau server.
+Empat langkah: desain, paket, data awal, ringkasan. Tampilan mengikuti design.md. Daftar desain dibangun dari `koleksi-data.js` (urut nomor terbesar, dengan sampul, watak, dan Buka demo). Identifier desain/paket di URL divalidasi terhadap data itu dan registry paket `order.js`, alias lama (botanical→sekar, editorial→warta) tetap jalan, dan harga tidak dipercaya dari URL. Nama template di pesan WhatsApp hanya ditulis jika berbeda dari nama desain. Pesan WhatsApp ke 6285606797629 dibuka tanpa terkirim otomatis. Data tidak disimpan ke localStorage atau server.
 
 ## REL-01 — Favicon dan metadata rilis
 Tidak berubah. Metadata statis dibuat dari `site-metadata.json` lewat `python scripts/configure-site-metadata.py`; domain https://nirka.id/. Blok `NIRKA METADATA` di homepage dipertahankan. Paket preview Netlify (`scripts/package-netlify-preview.py`) sekarang ikut menyalin `koleksi-data.js`, `assets/koleksi/*.webp`, dan `invitation-warta`.
