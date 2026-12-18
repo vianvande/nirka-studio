@@ -49,7 +49,7 @@ def main():
         big = tmp / 'icon.png'
         screenshot(browser, page.as_uri(), big, 512, 512)
         icon = Image.open(big).convert('RGBA').crop((0, 0, 512, 512))
-        # Apple menaruh ikon di latar sendiri: pakai kotak krem penuh tanpa sudut transparan.
+        # iOS memotong sudutnya sendiri: isi sudut transparan dengan krem latar ikon.
         apple = Image.new('RGBA', icon.size, '#fff8ec')
         apple.alpha_composite(icon)
         apple.convert('RGB').resize((180, 180), Image.Resampling.LANCZOS).save(BRAND / 'apple-touch-icon.png', optimize=True)

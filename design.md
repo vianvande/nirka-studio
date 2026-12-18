@@ -6,7 +6,7 @@ Produk: [PRD.md](PRD.md). Moodboard: [docs/home-moodboard.html](docs/home-moodbo
 Desain sebelumnya (putih–cobalt, adegan HP sticky) ada di riwayat git sebelum branch `homepage-matahari`.
 
 ## 1. Arah visual — “Matahari Nirka”
-Nirka berarti matahari: cerah, hangat, riang, bebas, dan kenyal. Konsep ini terinspirasi Nika, tetapi tidak memakai karakter, siluet, warna kostum, atau simbol One Piece. Matahari hanya muncul di logo dan favicon. Di halaman, motifnya adalah **pita kenyal** kuning bergaris tinta yang berkilau pelan.
+Nirka berarti matahari: cerah, hangat, riang, bebas, dan kenyal. Konsep ini terinspirasi Nika, tetapi tidak memakai karakter, siluet, warna kostum, atau simbol One Piece. Logo: `nirka` + **matahari terbit**, yaitu setengah lingkaran kuning bergaris tinta di atas garis cakrawala, dengan garis oranye di bawahnya. Sengaja tanpa sinar garis lurus agar tidak mirip logo merek lain (opsi lain ada di `docs/logo-options.html`). Di latar gelap, garis tintanya berubah krem lewat `--sun-line`. Aksen kecil memakai bintang empat sudut (✦), bukan asterisk bersinar delapan yang mirip logo merek lain. Di halaman, motifnya adalah **pita kenyal** kuning bergaris tinta yang berkilau pelan.
 Rumah dibuat cerah dan tenang supaya sampul koleksi, yang masing-masing punya warna sendiri, tetap menjadi pusat perhatian.
 
 ## 2. Palet
@@ -32,7 +32,7 @@ Kuning dipakai hemat: CTA, pita, dan paket unggulan.
 - Lebar konten maksimum 1280px. Inset 40px di desktop, 28px di tablet, 20px di HP.
 
 ## 4. Susunan halaman
-1. **Navbar** sticky dengan garis bawah tinta. Tingginya mengecil dari 68px ke 56px saat discroll. Logo `nirka` dengan matahari SVG; matahari berputar saat di-hover. Pada ≤960px muncul tombol Lihat koleksi dan Menu dengan panel turun; panel tertutup lewat tombol, Escape, klik di luar, atau saat tautan dipilih.
+1. **Navbar** sticky dengan garis bawah tinta. Tingginya mengecil dari 68px ke 56px saat discroll. Logo `nirka` dengan matahari terbit (simbol SVG `#sunmark`); matahari terangkat sedikit lalu memantul saat di-hover. Pada ≤960px muncul tombol Lihat koleksi dan Menu dengan panel turun; panel tertutup lewat tombol, Escape, klik di luar, atau saat tautan dipilih.
 2. **Hero**: “Wedding invites, *minus the hassle.*”. Lede tidak menyebut jumlah desain supaya tetap benar saat koleksi bertambah. Ada dua CTA dan label “Mulai Rp149rb”. Seni hero berisi pita melingkar yang tergambar sekali (1,8 detik), tiga sampul koleksi terbaru yang melayang, dan dua bintang kecil yang memantul. Sampul bisa diketuk untuk membuka lembar detail.
 3. **Koleksi “Pick your style.”** dengan latar tinta:
    - Kategori menjadi simpul di pita gelombang. Gelombang dan posisi simpul dihitung dari rumus yang sama, jadi simpul bergantian duduk di puncak dan lembah berapa pun jumlah kategorinya. Simpul aktif berwarna fajar dan memakai `aria-pressed`. Pada ≤760px simpul menjadi deretan chip dan pita tampil sebagai garis tipis.
@@ -71,8 +71,8 @@ Halaman pesan (`order.html`) juga membaca `koleksi-data.js`, jadi desain baru ot
 
 ## 8. Halaman pemesanan dan identitas
 - `order.html` memakai gaya yang sama (`assets/css/order.css`): judul “Start your *order.*”, stepper pil 4 langkah (aktif kuning, selesai tinta), kartu desain dari sampul koleksi dengan centang kuning, kartu paket yang jadi kuning saat dipilih, input bergaris tinta, dan ringkasan samping berlatar tinta dengan sampul desain terpilih. Di ≤1024px ringkasan pindah ke bawah form; di ≤720px desain 2 kolom, stepper hanya menampilkan label langkah aktif, dan tombol aksi menempel di bawah layar.
-- `invoice.html` (generator internal dari admin) memakai token yang sama. Kertas invoice: header krem dengan wordmark + matahari dan pita kuning, status sebagai pil (hijau lunas, oranye DP, merah belum), tabel berkepala tinta, total dalam kotak kuning, dan watermark LUNAS/UNPAID samar. Cetak A4 satu halaman; panel form disembunyikan saat print. Daftar desain dibaca dari `koleksi-data.js`; isi paket sama dengan homepage.
-- Favicon: matahari (inti kuning bergaris tinta, sinar oranye) dalam kotak krem bersudut bulat bergaris tinta. Sumber `assets/brand/favicon.svg`.
-- Social preview 1200×630: latar krem berbingkai tinta, wordmark + matahari, “Wedding invites, *minus the hassle.*”, pil “Mulai Rp149rb”, nirka.id, dan tiga sampul koleksi di atas pita kuning. Sumber `scripts/brand/social-preview.html`.
+- `invoice.html` (generator internal dari admin) memakai token yang sama. Kertas invoice: header krem dengan logo nirka + matahari terbit dan pita kuning, status sebagai pil (hijau lunas, oranye DP, merah belum), tabel berkepala tinta, total dalam kotak kuning, dan watermark LUNAS/UNPAID samar. Cetak A4 satu halaman; panel form disembunyikan saat print. Daftar desain dibaca dari `koleksi-data.js`; isi paket sama dengan homepage.
+- Favicon: matahari terbit dalam kotak krem bersudut bulat bergaris tinta. Sumber `assets/brand/favicon.svg`.
+- Social preview 1200×630: latar krem berbingkai tinta, logo nirka + matahari terbit, “Wedding invites, *minus the hassle.*”, pil “Mulai Rp149rb”, nirka.id, dan tiga sampul koleksi di atas pita kuning. Sumber `scripts/brand/social-preview.html`.
 - Semua PNG/ICO dibuat ulang dengan `python scripts/create-brand-assets.py` (butuh Chrome/Edge, Pillow, dan internet untuk font). Judul/deskripsi SEO ada di `site-metadata.json`, lalu ditulis ke halaman dengan `python scripts/configure-site-metadata.py`.
 - `theme-color` homepage sekarang `#fff8ec`.
