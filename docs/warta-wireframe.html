@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warta — Wireframe · Nirka Studio</title>
+<style>
+  :root { --ink: #1b1b1b; --mid: #777; --soft: #bbb; --bg: #f6f6f4; --paper: #f1eee7; --hi: #8a7d6d; --mono: ui-monospace, "Cascadia Mono", Consolas, monospace; --sans: system-ui, "Segoe UI", Arial, sans-serif; --serif: Georgia, "Times New Roman", serif; }
+  * { box-sizing: border-box; }
+  html, body { overflow-x: hidden; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 var(--sans); }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 48px 28px 96px; }
+  .eyebrow { font: 600 11px/1 var(--mono); letter-spacing: .16em; color: var(--mid); text-transform: uppercase; }
+  h1 { font-size: 40px; margin: 10px 0 8px; letter-spacing: -.02em; }
+  h2 { font-size: 24px; margin: 6px 0 10px; letter-spacing: -.01em; }
+  .lede { max-width: 780px; color: #555; margin: 0; }
+  .legend { display: flex; flex-wrap: wrap; gap: 18px; margin: 22px 0 0; font-size: 13px; color: #555; }
+  .legend span { display: inline-flex; align-items: center; gap: 8px; }
+  .k { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--hi); color: #fff; font: 700 11px/1 var(--mono); flex: none; }
+  .k.m { position: absolute; right: -10px; box-shadow: 0 0 0 3px #fff; z-index: 9; }
+
+  /* Ringkasan alur */
+  .flow { margin: 30px 0 6px; border: 1.5px solid var(--ink); display: grid; grid-template-columns: repeat(11, 1fr); background: var(--paper); }
+  .flow a { padding: 10px 8px 12px; text-decoration: none; color: inherit; font: 600 11px/1.3 var(--mono); min-height: 80px; display: flex; flex-direction: column; justify-content: space-between; border-right: 1px solid #cfc8bb; }
+  .flow a:last-child { border-right: 0; }
+  .flow a small { font: 400 11px/1.3 var(--sans); color: #555; }
+  .flownote { font-size: 13px; color: #555; margin: 8px 0 0; }
+
+  section.frame { display: grid; grid-template-columns: 340px 1fr; gap: 36px; padding: 44px 0; border-top: 1px solid #ddd; align-items: start; }
+  .phone { width: 340px; max-width: 100%; background: var(--paper); border: 2px solid var(--ink); border-radius: 30px; padding: 22px 18px 26px; position: relative; box-shadow: 6px 6px 0 #ddd; }
+  .phone::before { content: ""; display: block; width: 84px; height: 6px; border-radius: 6px; background: var(--ink); margin: -8px auto 16px; opacity: .85; }
+  .notes ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+  .notes li { display: grid; grid-template-columns: 20px 1fr; gap: 12px; }
+  .notes p { margin: 0 0 10px; color: #444; }
+  .notes .data { font: 12px/1.5 var(--mono); color: #555; background: #fff; border: 1px dashed var(--soft); padding: 8px 10px; margin-top: 14px; }
+
+  /* Primitif wireframe */
+  .rel { position: relative; }
+  .rule { height: 0; border-top: 1px solid var(--ink); margin: 8px 0; }
+  .rule.d { border-top-width: 3px; border-bottom: 1px solid var(--ink); height: 6px; }
+  .rule.s { border-color: #bdb5a8; }
+  .mono { font: 600 9px/1.3 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #6d665c; }
+  .serif { font-family: var(--serif); }
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .c { text-align: center; }
+  .bar { height: 7px; background: #c9c2b6; border-radius: 3px; margin: 6px 0; }
+  .bar.w9 { width: 92%; } .bar.w8 { width: 80%; } .bar.w6 { width: 60%; } .bar.w4 { width: 40%; }
+  .btn { display: inline-block; border: 1.5px solid var(--ink); padding: 7px 14px; font: 600 9px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; background: transparent; }
+  .btn.fill { background: var(--ink); color: var(--paper); }
+  .cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .vr { border-left: 1px solid #bdb5a8; padding-left: 12px; }
+  .box { border: 1px solid var(--ink); padding: 10px; }
+  .dash { border: 1.5px dashed var(--ink); padding: 12px; position: relative; }
+  .cap { font-size: 12px; color: var(--mid); margin-top: 10px; }
+
+  .desk { border: 2px solid var(--ink); border-radius: 12px; overflow: hidden; display: grid; grid-template-columns: 38% 1fr; height: 420px; background: #fff; box-shadow: 6px 6px 0 #ddd; }
+  .desk .left { background: var(--paper); border-right: 1.5px solid var(--ink); padding: 24px 26px; display: flex; flex-direction: column; justify-content: space-between; }
+  .desk .right { background: #e9e5dc; padding: 18px; overflow: hidden; display: flex; justify-content: center; }
+  .desk .col { width: 360px; background: var(--paper); border: 1px solid #cfc8bb; padding: 18px; }
+  .toc li { display: flex; justify-content: space-between; font: 12px/2 var(--serif); border-bottom: 1px dotted #bdb5a8; }
+  .toc li.on { font-weight: 700; }
+  .toc { list-style: none; padding: 0; margin: 10px 0 0; }
+
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 18px; }
+  .card { background: #fff; border: 1px solid #ddd; padding: 16px 18px; }
+  .card h3 { margin: 0 0 6px; font-size: 15px; }
+  .card p { margin: 0; font-size: 14px; color: #555; }
+  @media (max-width: 860px) { section.frame { grid-template-columns: 1fr; } .flow { grid-template-columns: repeat(4, 1fr); } .desk { grid-template-columns: 1fr; height: auto; } .grid3 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <p class="eyebrow">N° 01 · Dulu "Editorial Minimal" / Special 04 · Wireframe v1 · 17 Des 2026</p>
+  <h1>Warta — wireframe</h1>
+  <p class="lede">Konsepnya: undangan sebagai <b>satu edisi khusus surat kabar/majalah</b> yang terbit untuk satu hari. Vibe lama tetap dijaga: tanpa foto, tipografi sebagai gambar, kertas krem, tinta hitam, aksen taupe, Cormorant Garamond + Plus Jakarta Sans, tenang dan lapang. Yang baru adalah kerangkanya: masthead, daftar isi, rubrik bernomor, dan kolofon. Ini wireframe lo-fi. Bentuk dan urutan sudah final untuk ditinjau, warna dan ukuran belum.</p>
+  <div class="legend">
+    <span><i class="k">1</i> penanda catatan di sisi kanan</span>
+    <span><span class="bar" style="width:40px;display:inline-block;margin:0"></span> teks isi (placeholder)</span>
+    <span><span class="btn" style="padding:4px 8px">TOMBOL</span> aksi</span>
+  </div>
+
+  <nav class="flow" aria-label="Alur">
+    <a href="#sampul">00<small>Sampul + label tamu</small></a>
+    <a href="#muka">01<small>Halaman muka</small></a>
+    <a href="#isi">—<small>Daftar isi / navigasi</small></a>
+    <a href="#tajuk">02<small>Tajuk (ayat)</small></a>
+    <a href="#profil">03<small>Profil mempelai</small></a>
+    <a href="#agenda">04<small>Agenda + hitung mundur</small></a>
+    <a href="#kronik">05<small>Kronik (cerita)</small></a>
+    <a href="#iklan">06<small>Tanda kasih</small></a>
+    <a href="#kupon">07<small>Kupon balasan (RSVP)</small></a>
+    <a href="#surat">08<small>Surat pembaca</small></a>
+    <a href="#kolofon">09<small>Kolofon / penutup</small></a>
+  </nav>
+  <p class="flownote">Galeri lama (yang dimatikan) dihapus. Tiap rubrik punya nomor, judul rubrik, dan folio "Hal. 0X" agar terasa seperti halaman yang dibalik.</p>
+
+  <!-- 00 SAMPUL -->
+  <section class="frame" id="sampul">
+    <div class="phone">
+      <div class="row mono"><span>Edisi Khusus</span><span>No. 01</span></div>
+      <div class="rule d"></div>
+      <div class="c serif" style="font-size:40px;line-height:1;letter-spacing:-.02em">Warta</div>
+      <div class="c mono" style="margin-top:4px">Julian &amp; Adeline</div>
+      <div class="rule d"></div>
+      <div class="row mono"><span>Sabtu, 12.09.2026</span><span>Harga: doa restu</span></div>
+      <div class="c serif rel" style="font-size:34px;line-height:1.05;margin:46px 0 40px;font-style:italic">Kabar<br>Bahagia.<i class="k m" style="top:6px">1</i></div>
+      <div class="dash rel" style="transform:rotate(-1.5deg);background:#fff;margin:0 10px">
+        <i class="k m" style="top:-10px">2</i>
+        <div class="mono">Kepada Yth. · Pelanggan</div>
+        <div class="serif" style="font-size:18px;margin:4px 0">Bapak Andi Wijaya</div>
+        <div class="mono">Di tempat</div>
+      </div>
+      <div class="c" style="margin-top:28px"><span class="btn fill rel">Buka edisi ini<i class="k m" style="top:-12px">3</i></span></div>
+    </div>
+    <div class="notes">
+      <h2>Sampul + label tamu</h2>
+      <p>Pengganti overlay lama. Sampul seperti koran yang belum dibuka, dengan masthead "Warta" yang diapit garis ganda.</p>
+      <ol>
+        <li><i class="k">1</i><p>Judul utama besar dan miring. Teks tetap: "Kabar Bahagia.", sesuai nama Warta (warta = kabar).</p></li>
+        <li><i class="k">2</i><p>Nama tamu (<code>?to=</code>) dicetak di <b>label alamat langganan</b> yang ditempel agak miring. Inilah yang membuat sampul terasa personal.</p></li>
+        <li><i class="k">3</i><p>Saat diklik, sampul terlipat ke atas seperti koran yang dibuka, lalu musik mulai. <code>?open=1</code> melewati sampul.</p></li>
+      </ol>
+      <p class="data">data: pria, wanita (nama panggilan), akadTgl/resepsiTgl, ?to</p>
+    </div>
+  </section>
+
+  <!-- 01 HALAMAN MUKA -->
+  <section class="frame" id="muka">
+    <div class="phone">
+      <div class="row mono"><span>Warta</span><span>Hal. 01</span></div>
+      <div class="rule"></div>
+      <div class="mono" style="margin-top:14px">Berita utama</div>
+      <div class="serif rel" style="font-size:38px;line-height:.98;letter-spacing:-.02em;margin:8px 0">Julian<br><i style="color:#8a7d6d">&amp;</i> Adeline<i class="k m" style="top:4px">1</i></div>
+      <div class="serif" style="font-size:16px;font-style:italic;color:#6d665c;margin:0 0 8px">Satu hari, satu cerita.</div>
+      <div class="rule s"></div>
+      <div class="cols2" style="margin-top:6px">
+        <div><span class="mono rel">JAKARTA —<i class="k m" style="top:-4px;right:-26px">2</i></span><div class="bar w9"></div><div class="bar w8"></div><div class="bar"></div><div class="bar w6"></div></div>
+        <div class="vr"><div class="serif" style="font-size:28px;line-height:1">12</div><div class="mono">September<br>2026</div><div class="mono" style="margin-top:8px">Sabtu · 08.00 WIB</div></div>
+      </div>
+      <div class="rule s" style="margin-top:14px"></div>
+      <div class="row mono rel"><span>↓ Baca selengkapnya</span><span>Isi edisi ≡</span><i class="k m" style="top:-4px">3</i></div>
+    </div>
+    <div class="notes">
+      <h2>Halaman muka</h2>
+      <p>Pengganti hero lama, yang isinya dulu hampir sama dengan overlay. Sekarang perannya berbeda: sampul adalah <i>bungkus</i>, halaman muka adalah <i>berita</i>.</p>
+      <ol>
+        <li><i class="k">1</i><p>Nama saja sebagai judul berita (tanpa kata "menikah"), diikuti subjudul miring "Satu hari, satu cerita." Rata kiri, dengan "&amp;" miring berwarna taupe. Ukurannya menyesuaikan panjang nama (sistem ukuran nama lama tetap dipakai).</p></li>
+        <li><i class="k">2</i><p>Paragraf pembuka berdateline kota (diambil dari lokasi resepsi). Teks tetap: "Dengan memohon rahmat Allah, kami bermaksud menyelenggarakan…". Di kanannya ada kotak tanggal.</p></li>
+        <li><i class="k">3</i><p>Baris folio di bawah: ajakan menggulir dan tombol "Isi edisi" yang membuka daftar isi.</p></li>
+      </ol>
+      <p class="data">data: pria, wanita, akadTgl, akadJam, resepsiLokasi (kota)</p>
+    </div>
+  </section>
+
+  <!-- DAFTAR ISI -->
+  <section class="frame" id="isi">
+    <div class="phone">
+      <div class="box rel" style="background:var(--paper)">
+        <i class="k m" style="top:-10px">1</i>
+        <div class="row mono"><span>Warta · J &amp; A</span><span>02 / 09 · Tajuk</span></div>
+      </div>
+      <div class="cap">Running header tipis, menempel di atas saat menggulir.</div>
+      <div class="box rel" style="margin-top:16px;background:#fff">
+        <i class="k m" style="top:-10px">2</i>
+        <div class="row"><span class="mono">Daftar isi</span><span class="mono">✕</span></div>
+        <ul class="toc">
+          <li><span>01 Halaman muka</span><span>1</span></li>
+          <li class="on"><span>02 Tajuk</span><span>2</span></li>
+          <li><span>03 Profil</span><span>3</span></li>
+          <li><span>04 Agenda</span><span>4</span></li>
+          <li><span>05 Kronik</span><span>5</span></li>
+          <li><span>06 Tanda kasih</span><span>6</span></li>
+          <li><span>07 Kupon balasan</span><span>7</span></li>
+          <li><span>08 Surat pembaca</span><span>8</span></li>
+          <li><span>09 Kolofon</span><span>9</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="notes">
+      <h2>Daftar isi sebagai navigasi</h2>
+      <p>Navigasi khas Warta, tidak meminjam template lain.</p>
+      <ol>
+        <li><i class="k">1</i><p><b>Ponsel:</b> running header muncul setelah halaman muka lewat. Isinya nama rubrik aktif dan nomornya (02 / 09). Ketuk untuk membuka daftar isi.</p></li>
+        <li><i class="k">2</i><p>Daftar isi bergaya halaman indeks, dengan garis titik ke nomor halaman. Rubrik aktif ditebalkan. Rubrik yang datanya kosong (misalnya tanpa cerita atau tanpa rekening) hilang dari daftar dan nomornya disusun ulang.</p></li>
+      </ol>
+      <p>Tombol musik menjadi tombol kecil "♪" di running header, menggantikan FAB bulat.</p>
+    </div>
+  </section>
+
+  <!-- 02 TAJUK -->
+  <section class="frame" id="tajuk">
+    <div class="phone">
+      <div class="row mono"><span>02 · Tajuk</span><span>Hal. 2</span></div>
+      <div class="rule"></div>
+      <div class="serif rel" style="font-size:70px;line-height:.6;color:#8a7d6d;margin-top:22px">“<i class="k m" style="top:6px">1</i></div>
+      <div class="serif" style="font-size:20px;line-height:1.3;font-style:italic">
+        <span style="background:#e3ddd1">Dan di antara tanda-tanda kebesaran-Nya</span>
+        <div class="bar w9"></div><div class="bar w8"></div><div class="bar w6"></div>
+      </div>
+      <div class="rule s" style="width:40px;margin:16px 0 8px"></div>
+      <div class="mono rel">QS. Ar-Rum : 21<i class="k m" style="top:-4px;right:150px">2</i></div>
+    </div>
+    <div class="notes">
+      <h2>Tajuk (ayat)</h2>
+      <ol>
+        <li><i class="k">1</i><p>Ayat tampil sebagai <i>pull quote</i>: tanda kutip besar taupe, serif miring, rata kiri. Frasa pertama diberi sorotan tipis yang tergambar saat masuk layar.</p></li>
+        <li><i class="k">2</i><p>Sumber dalam huruf mono kecil di bawah garis pendek. Ayat yang panjang (contoh data: An-Nahl 72) tetap terbaca, dan ukuran huruf turun otomatis setelah 220 karakter.</p></li>
+      </ol>
+      <p class="data">data: quote, quoteRef</p>
+    </div>
+  </section>
+
+  <!-- 03 PROFIL -->
+  <section class="frame" id="profil">
+    <div class="phone">
+      <div class="row mono"><span>03 · Profil</span><span>Hal. 3</span></div>
+      <div class="rule"></div>
+      <div class="mono" style="margin:12px 0 6px">Sang mempelai pria</div>
+      <div style="display:flex;gap:12px;align-items:flex-start" class="rel">
+        <div class="serif" style="font-size:78px;line-height:.8;color:#8a7d6d">J</div>
+        <div style="flex:1"><div class="serif" style="font-size:20px;line-height:1.1">Julian Putra, S.T.</div><div class="bar w8"></div><div class="bar w6"></div><div class="mono" style="margin-top:6px">@julian_putra ↗</div></div>
+        <i class="k m" style="top:0">1</i>
+      </div>
+      <div class="row" style="margin:16px 0"><div class="rule s" style="flex:1"></div><span class="serif" style="font-style:italic;font-size:22px;color:#8a7d6d">&amp;</span><div class="rule s" style="flex:1"></div></div>
+      <div class="mono" style="margin:0 0 6px;text-align:right">Sang mempelai wanita</div>
+      <div style="display:flex;gap:12px;align-items:flex-start;flex-direction:row-reverse;text-align:right" class="rel">
+        <div class="serif" style="font-size:78px;line-height:.8;color:#8a7d6d">A</div>
+        <div style="flex:1"><div class="serif" style="font-size:20px;line-height:1.1">Adeline Putri, S.E.</div><div class="bar w8" style="margin-left:auto"></div><div class="bar w6" style="margin-left:auto"></div><div class="mono" style="margin-top:6px">@adeline_putri ↗</div></div>
+        <i class="k m" style="top:60px">2</i>
+      </div>
+    </div>
+    <div class="notes">
+      <h2>Profil mempelai</h2>
+      <p>Pengganti lingkaran inisial. Tetap tanpa foto.</p>
+      <ol>
+        <li><i class="k">1</i><p>Huruf awal sangat besar sebagai <b>drop cap</b>, lalu nama lengkap dengan gelar dan baris "Putra dari Bpk. … &amp; Ibu …". Instagram tampil sebagai byline kecil.</p></li>
+        <li><i class="k">2</i><p>Mempelai wanita dicerminkan (rata kanan) supaya halamannya terasa seperti tata letak majalah dan tidak monoton. Di antara keduanya ada garis dengan "&amp;".</p></li>
+      </ol>
+      <p class="data">data: priaName/wanitaName (gelar), priaFather, priaMother, priaParents, wanitaFather, wanitaMother, wanitaParents, priaIg, wanitaIg</p>
+    </div>
+  </section>
+
+  <!-- 04 AGENDA -->
+  <section class="frame" id="agenda">
+    <div class="phone">
+      <div class="row mono"><span>04 · Agenda</span><span>Hal. 4</span></div>
+      <div class="rule"></div>
+      <div class="box rel" style="background:var(--ink);color:var(--paper);margin:10px 0 14px;overflow:hidden;white-space:nowrap">
+        <span class="mono" style="color:var(--paper)">H-87 · 14 jam · 22 menit · 05 detik · H-87 · 14 jam</span>
+        <i class="k m" style="top:-10px;right:4px">1</i>
+      </div>
+      <div class="rel">
+        <i class="k m" style="top:-4px">2</i>
+        <div class="mono">Akad nikah</div>
+        <div class="row serif" style="font-size:15px;border-bottom:1px dotted #bdb5a8;padding:4px 0"><span>Hari</span><span>Sabtu, 12 Sep 2026</span></div>
+        <div class="row serif" style="font-size:15px;border-bottom:1px dotted #bdb5a8;padding:4px 0"><span>Jam</span><span>08.00 — 10.00 WIB</span></div>
+        <div class="row serif" style="font-size:15px;border-bottom:1px dotted #bdb5a8;padding:4px 0"><span>Tempat</span><span>Masjid Raya Al-Azhar</span></div>
+        <div style="margin-top:8px"><span class="btn">Peta ↗</span></div>
+      </div>
+      <div class="rule s" style="margin:16px 0"></div>
+      <div>
+        <div class="mono">Resepsi</div>
+        <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+        <div style="margin-top:8px"><span class="btn">Peta ↗</span></div>
+      </div>
+      <div class="c rel" style="margin-top:18px"><span class="btn fill">+ Simpan ke kalender</span><i class="k m" style="top:-10px">3</i></div>
+    </div>
+    <div class="notes">
+      <h2>Agenda + hitung mundur</h2>
+      <ol>
+        <li><i class="k">1</i><p>Hitung mundur menjadi <b>pita berjalan</b> hitam seperti ticker berita yang bergerak pelan. Pada <code>prefers-reduced-motion</code>, pita berhenti dan tampil statis. Setelah hari H, isinya berganti menjadi "Telah berlangsung · 12.09.2026".</p></li>
+        <li><i class="k">2</i><p>Tiap acara tampil sebagai tabel berlabel (Hari / Jam / Tempat) dengan garis titik. Tombol peta hanya muncul bila ada tautannya. Kalau akad dan resepsi berbeda hari, keduanya tetap tampil lengkap.</p></li>
+        <li><i class="k">3</i><p>Unduh <code>.ics</code>, sama seperti Sekar. Tidak ada lagi <code>onclick</code> inline.</p></li>
+      </ol>
+      <p class="data">data: akadTgl, akadJam, akadLokasi, akadLink, resepsiTgl, resepsiJam, resepsiLokasi, resepsiLink</p>
+    </div>
+  </section>
+
+  <!-- 05 KRONIK -->
+  <section class="frame" id="kronik">
+    <div class="phone">
+      <div class="row mono"><span>05 · Kronik</span><span>Hal. 5</span></div>
+      <div class="rule"></div>
+      <div class="rel" style="display:grid;grid-template-columns:44px 1fr;gap:10px;margin-top:12px">
+        <i class="k m" style="top:0">1</i>
+        <div class="serif" style="font-size:26px;color:#8a7d6d;line-height:1">01</div>
+        <div><div class="serif" style="font-size:17px">Awal Bertemu</div><div class="bar w9"></div><div class="bar w6"></div></div>
+      </div>
+      <div class="rule s"></div>
+      <div style="display:grid;grid-template-columns:44px 1fr;gap:10px">
+        <div class="serif" style="font-size:26px;color:#8a7d6d;line-height:1">02</div>
+        <div><div class="serif" style="font-size:17px">Momen Lamaran</div><div class="bar w9"></div><div class="bar w8"></div></div>
+      </div>
+      <div class="rule s"></div>
+      <div style="display:grid;grid-template-columns:44px 1fr;gap:10px" class="rel">
+        <i class="k m" style="top:0">2</i>
+        <div class="serif" style="font-size:26px;color:#8a7d6d;line-height:1">03</div>
+        <div><div class="serif" style="font-size:17px">Menuju Pelaminan</div><div class="bar w9"></div><div class="bar w4"></div></div>
+      </div>
+      <div class="c mono" style="margin-top:14px">— Bersambung di pelaminan —</div>
+    </div>
+    <div class="notes">
+      <h2>Kronik (cerita)</h2>
+      <ol>
+        <li><i class="k">1</i><p>Cerita tampil sebagai kronik berita singkat bernomor besar, dengan garis tipis di antaranya. Tanpa foto.</p></li>
+        <li><i class="k">2</i><p>Jumlahnya bebas (1 sampai n). Kalau <code>stories</code> kosong, rubrik ini disembunyikan dan dikeluarkan dari daftar isi. Diakhiri baris kecil "Bersambung…".</p></li>
+      </ol>
+      <p class="data">data: stories[].title, stories[].desc</p>
+    </div>
+  </section>
+
+  <!-- 06 TANDA KASIH -->
+  <section class="frame" id="iklan">
+    <div class="phone">
+      <div class="row mono"><span>06 · Tanda kasih</span><span>Hal. 6</span></div>
+      <div class="rule"></div>
+      <p class="serif" style="font-size:14px;font-style:italic;margin:8px 0 12px">Kehadiran Anda adalah hadiah terbaik. Bila ingin memberi tanda kasih:</p>
+      <div class="cols2">
+        <div class="box rel" style="background:#fff"><i class="k m" style="top:-10px">1</i><div class="mono">Iklan baris · BCA</div><div class="serif" style="font-size:16px;margin:4px 0">5270 123 456</div><div class="bar w8"></div><div class="mono" style="margin-top:6px">⧉ Salin</div></div>
+        <div class="box" style="background:#fff"><div class="mono">Iklan baris · Mandiri</div><div class="serif" style="font-size:16px;margin:4px 0">1370 0098 7654</div><div class="bar w8"></div><div class="mono" style="margin-top:6px">⧉ Salin</div></div>
+      </div>
+      <div class="box rel" style="margin-top:12px;background:#fff"><i class="k m" style="top:-10px">2</i><div class="mono">Kirim kado ke</div><div class="bar w9"></div><div class="bar w6"></div><div class="mono" style="margin-top:6px">⧉ Salin alamat</div></div>
+    </div>
+    <div class="notes">
+      <h2>Tanda kasih</h2>
+      <ol>
+        <li><i class="k">1</i><p>Rekening tampil sebagai kotak <b>iklan baris</b> berbingkai satu garis: nama bank dalam mono, nomor rekening dalam serif dengan pengelompokan per 3–4 digit (yang disalin tetap tanpa spasi), lalu nama pemilik. Tombol salin memberi umpan balik "Tersalin".</p></li>
+        <li><i class="k">2</i><p>Alamat kado hanya tampil bila diisi. Bila tidak ada rekening maupun alamat, rubrik ini disembunyikan.</p></li>
+      </ol>
+      <p class="data">data: giftAcc (string JSON), giftAddress, giftAddressName</p>
+    </div>
+  </section>
+
+  <!-- 07 KUPON -->
+  <section class="frame" id="kupon">
+    <div class="phone">
+      <div class="row mono"><span>07 · Kupon balasan</span><span>Hal. 7</span></div>
+      <div class="rule"></div>
+      <div class="dash rel" style="background:#fff;margin-top:12px">
+        <span style="position:absolute;top:-11px;left:14px;background:var(--paper);padding:0 4px">✂</span>
+        <i class="k m" style="top:-10px">1</i>
+        <div class="mono">Mohon dikembalikan sebelum 12.09.2026</div>
+        <div class="row" style="margin:12px 0 4px;justify-content:flex-start;gap:16px"><span class="serif">☒ Hadir</span><span class="serif">☐ Berhalangan</span></div>
+        <div class="mono" style="margin-top:10px">Nama</div><div class="rule"></div>
+        <div class="row" style="margin-top:10px"><span class="mono">Jumlah tamu</span><span class="serif">− 1 +</span></div><div class="rule"></div>
+        <div class="mono" style="margin-top:10px">Ucapan &amp; doa</div><div class="rule"></div><div class="rule" style="margin-top:16px"></div>
+        <div style="margin-top:14px"><span class="btn fill">Kirim kupon</span></div>
+        <div class="rel" style="position:absolute;right:16px;bottom:16px;border:2px solid #8a7d6d;color:#8a7d6d;padding:4px 8px;transform:rotate(-8deg);font:700 10px var(--mono);letter-spacing:.1em">DITERIMA<i class="k m" style="top:-14px;right:-14px">2</i></div>
+      </div>
+    </div>
+    <div class="notes">
+      <h2>Kupon balasan (RSVP)</h2>
+      <ol>
+        <li><i class="k">1</i><p>Formulir berbentuk <b>kupon gunting</b> dengan garis putus-putus dan ikon gunting. Isian berupa garis tulis. Kotak centangnya serif (☒/☐) tapi tetap <code>&lt;input type="radio"&gt;</code> yang bisa diakses keyboard. Jumlah tamu disembunyikan bila "Berhalangan".</p></li>
+        <li><i class="k">2</i><p>Setelah terkirim, <b>cap "Diterima"</b> ditekan ke kupon dan isiannya terkunci. Ucapan langsung masuk ke Surat Pembaca. Pada demo (tanpa <code>id</code>), tidak ada yang dikirim ke mana pun, sama seperti Sekar.</p></li>
+      </ol>
+      <p class="data">kirim ke Supabase seperti sekarang (tabel dan kolom tidak berubah)</p>
+    </div>
+  </section>
+
+  <!-- 08 SURAT PEMBACA -->
+  <section class="frame" id="surat">
+    <div class="phone">
+      <div class="row mono"><span>08 · Surat pembaca</span><span>Hal. 8</span></div>
+      <div class="rule"></div>
+      <div class="rel" style="margin-top:10px"><i class="k m" style="top:0">1</i>
+        <div class="bar w9"></div><div class="bar w8"></div><div class="bar w6"></div>
+        <div class="mono" style="margin-top:6px">— Rina, Jakarta · Hadir · 2 hari lalu</div>
+      </div>
+      <div class="rule s"></div>
+      <div><div class="bar w9"></div><div class="bar w4"></div><div class="mono" style="margin-top:6px">— Budi · Berhalangan · 3 hari lalu</div></div>
+      <div class="rule s"></div>
+      <div><div class="bar w8"></div><div class="bar w6"></div><div class="mono" style="margin-top:6px">— Sari · Hadir · 1 minggu lalu</div></div>
+      <div class="c rel" style="margin-top:14px"><span class="btn">Muat surat lainnya</span><i class="k m" style="top:-10px">2</i></div>
+    </div>
+    <div class="notes">
+      <h2>Surat pembaca</h2>
+      <ol>
+        <li><i class="k">1</i><p>Ucapan tampil sebagai surat pembaca: isi dalam serif, lalu tanda tangan mono berisi nama, status kehadiran, dan waktu relatif. Pada layar lebar, ucapan bisa disusun dua kolom.</p></li>
+        <li><i class="k">2</i><p>Tampil 6 ucapan dulu, sisanya lewat "Muat surat lainnya". Kalau belum ada ucapan: "Jadilah pengirim surat pertama."</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 09 KOLOFON -->
+  <section class="frame" id="kolofon">
+    <div class="phone">
+      <div class="row mono"><span>09 · Kolofon</span><span>Hal. 9</span></div>
+      <div class="rule d"></div>
+      <div class="c serif rel" style="font-size:34px;font-style:italic;margin:26px 0 8px">Terima kasih.<i class="k m" style="top:4px">1</i></div>
+      <div class="bar w8" style="margin:0 auto"></div><div class="bar w6" style="margin:6px auto"></div>
+      <div class="box rel" style="margin-top:20px">
+        <i class="k m" style="top:-10px">2</i>
+        <div class="row mono" style="border-bottom:1px dotted #bdb5a8;padding:4px 0"><span>Penyelenggara</span><span>Kel. Santoso &amp; Fauzi</span></div>
+        <div class="row mono" style="border-bottom:1px dotted #bdb5a8;padding:4px 0"><span>Tanggal terbit</span><span>12.09.2026</span></div>
+        <div class="row mono" style="padding:4px 0"><span>Dirangkai oleh</span><span>Nirka Studio ↗</span></div>
+      </div>
+      <div class="c serif" style="font-size:22px;margin-top:18px;letter-spacing:.08em">J &amp; A</div>
+      <div class="rule d"></div>
+      <div class="c mono">— Tamat —</div>
+    </div>
+    <div class="notes">
+      <h2>Kolofon / penutup</h2>
+      <ol>
+        <li><i class="k">1</i><p>Ucapan terima kasih yang besar dan miring, lalu kalimat penutup (teks tetap atau <code>closingText</code> bila ada).</p></li>
+        <li><i class="k">2</i><p><b>Kolofon</b>: tabel kecil berisi penyelenggara (diambil dari nama ayah kedua pihak), tanggal terbit, dan "Dirangkai oleh Nirka Studio". Tautannya mengarah ke <code>studio.html</code> milik Warta, dengan pola yang sama seperti Sekar (katalog N° 01–08, Warta ditandai, tombol "Buat undangan seperti ini" → <code>order.html?design=warta</code>). Ditutup garis ganda dan "Tamat", mencerminkan masthead di sampul.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- DESKTOP -->
+  <section style="padding:44px 0;border-top:1px solid #ddd" id="desktop">
+    <h2>Desktop: panel kiri tetap + kolom kanan (pola Laras)</h2>
+    <div class="desk">
+      <div class="left">
+        <div>
+          <div class="row mono"><span>Edisi Khusus</span><span>No. 01</span></div>
+          <div class="rule d"></div>
+          <div class="serif" style="font-size:44px;line-height:1;letter-spacing:-.02em">Warta</div>
+          <div class="rule d"></div>
+          <div class="serif" style="font-size:26px;line-height:1.05;margin-top:16px">Julian <i style="color:#8a7d6d">&amp;</i> Adeline</div>
+          <div class="mono" style="margin-top:6px">Sabtu, 12 September 2026</div>
+          <div class="mono" style="margin-top:12px">Untuk: Bapak Andi Wijaya</div>
+        </div>
+        <ul class="toc">
+          <li><span>01 Halaman muka</span><span>1</span></li>
+          <li><span>02 Tajuk</span><span>2</span></li>
+          <li><span>03 Profil</span><span>3</span></li>
+          <li class="on"><span>04 Agenda ←</span><span>4</span></li>
+          <li><span>05 Kronik</span><span>5</span></li>
+          <li><span>06 · 07 · 08 · 09 …</span><span></span></li>
+        </ul>
+        <div class="row mono"><span>♪ Musik</span><span>Nirka Studio</span></div>
+      </div>
+      <div class="right">
+        <div class="col">
+          <div class="row mono"><span>04 · Agenda</span><span>Hal. 4</span></div>
+          <div class="rule"></div>
+          <div class="box" style="background:var(--ink);color:var(--paper)"><span class="mono" style="color:var(--paper)">H-87 · 14 jam · 22 menit</span></div>
+          <div class="bar w9" style="margin-top:14px"></div><div class="bar w8"></div><div class="bar w9"></div><div class="bar w6"></div>
+          <div class="rule s"></div>
+          <div class="bar w9"></div><div class="bar w8"></div><div class="bar w4"></div>
+        </div>
+      </div>
+    </div>
+    <div class="grid3">
+      <div class="card"><h3>Panel kiri</h3><p>Berisi masthead Warta, nama, tanggal, tamu, dan daftar isi yang menyorot rubrik aktif. Panel ini menggantikan running header ponsel, dan tidak ikut bergulir.</p></div>
+      <div class="card"><h3>Kolom kanan</h3><p>Isinya sama dengan versi ponsel, dengan lebar maksimal ±520px di atas latar kertas yang sedikit lebih gelap. Bingkai HP di atas latar #121212 ditinggalkan.</p></div>
+      <div class="card"><h3>Sampul di desktop</h3><p>Sebelum dibuka, sampul memenuhi layar. Setelah "Buka edisi ini", sampul menyusut menjadi panel kiri.</p></div>
+    </div>
+  </section>
+
+  <section style="padding:44px 0;border-top:1px solid #ddd">
+    <h2>Ritme, gerak, dan batas</h2>
+    <div class="grid3">
+      <div class="card"><h3>Token</h3><p>Kertas #F1EEE7, tinta #1B1B1B, taupe yang sedikit lebih tegas untuk aksen, dan mono kecil untuk label (Jakarta caps berspasi, bukan font mono sungguhan). Satu skala jarak untuk semua rubrik.</p></div>
+      <div class="card"><h3>Gerak</h3><p>Tenang: garis tergambar dari kiri ke kanan, teks naik halus, ticker berjalan pelan, sampul terlipat, cap "Diterima". Semua dimatikan pada <code>prefers-reduced-motion</code>.</p></div>
+      <div class="card"><h3>Tetap sama</h3><p>Tanpa foto, kunci data Supabase tidak berubah, <code>?id</code> / <code>?to</code> / <code>?open=1</code> / <code>preview=local</code> tetap berlaku, dan ID yang tidak ada menampilkan "Undangan tidak ditemukan".</p></div>
+    </div>
+    <p class="cap" style="margin-top:18px">Rename: <code>invitation-special-04/</code> → <code>invitation-warta/</code>. Folder lama hanya berisi redirect (query + hash ikut). "Editorial Minimal", "Special 04", dan <code>?design=editorial</code> tetap mengarah ke Warta di admin, order, dan preview.</p>
+  </section>
+
+</div>
+</body>
+</html>

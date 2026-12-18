@@ -65,11 +65,13 @@ test('an empty doodle event guides to date, time and location of the first event
   assert.equal(data.done,1); assert.equal(data.total,5);
   assert.deepEqual(data.missing.map(item=>item.target),['ed-pria','ed-akad-tgl','ed-akad-jam','ed-akad-lokasi']);
 });
-test('editorial keeps both events required without requiring photos', () => {
-  const data = core.checklist({...completeDoodle,template:'Special 04 (Editorial Minimal)'});
-  assert.equal(data.total,8); assert.equal(data.done,5);
-  assert.deepEqual(data.missing.map(item=>item.field),['resepsiTgl','resepsiJam','resepsiLokasi']);
-  assert.equal(data.items.some(item => item.field === 'cover'),false);
+test('Warta and its editorial aliases keep both events required without requiring photos', () => {
+  for (const template of ['Warta','Special 04','Special 04 (Editorial Minimal)']) {
+    const data = core.checklist({...completeDoodle,template});
+    assert.equal(data.total,8); assert.equal(data.done,5);
+    assert.deepEqual(data.missing.map(item=>item.field),['resepsiTgl','resepsiJam','resepsiLokasi']);
+    assert.equal(data.items.some(item => item.field === 'cover'),false);
+  }
 });
 test('Sekar and its legacy aliases treat photos as optional; aliases use the renderer they map to', () => {
   const laras = core.checklist({...completeDoodle,template:'Laras'});

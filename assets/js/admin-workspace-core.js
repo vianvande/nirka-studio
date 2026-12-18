@@ -21,7 +21,8 @@
     // Sekar (dulu Special 03) dan alias lamanya: foto opsional, acara kosong disembunyikan.
     ['Sekar','laras'], ['Special 03','laras'], ['Special 03 (Premium)','laras'], ['Elegant Gold','laras'],
     ['Nusantara Heritage','laras'], ['Floral Romance','laras'], ['Bold Contemporary','laras'],
-    ['Special 04 (No Photo)','editorial'], ['Special 04 (Editorial Minimal)','editorial'],
+    // Warta (dulu Special 04 / Editorial Minimal) dan alias lamanya: tanpa foto.
+    ['Warta','editorial'], ['Special 04','editorial'], ['Special 04 (No Photo)','editorial'], ['Special 04 (Editorial Minimal)','editorial'],
     ['Minimalist Modern','editorial'], ['Special 05 (Romantic Doodle)','doodle'], ['Kala','kala'], ['Laras','laras'], ['Jejak','laras'], ['Rilisan','laras'], ['Teduh','laras']
   ]));
   const text = value => typeof value === 'string' ? value.trim() : '';

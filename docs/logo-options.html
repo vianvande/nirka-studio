@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Opsi logo matahari · Nirka</title>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&family=IBM+Plex+Mono:wght@500&family=Unbounded:wght@800&display=swap" rel="stylesheet">
+<style>
+  :root { --cream:#fff8ec; --sun:#ffc23d; --fajar:#ff6b2c; --ink:#1b1612; --muted:#6b6054; }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--cream); color: var(--ink); font: 15px/1.5 "Hanken Grotesk", sans-serif; padding: 32px; }
+  h1 { font: 800 28px/1.1 "Unbounded", sans-serif; letter-spacing: -.05em; }
+  .lede { color: var(--muted); margin: 8px 0 28px; max-width: 60ch; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
+  .opt { border: 2px solid var(--ink); border-radius: 20px; background: #fff; box-shadow: 4px 4px 0 var(--ink); overflow: hidden; }
+  .opt header { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 18px; border-bottom: 2px dashed #f0dcbc; }
+  .opt header b { font: 800 16px/1 "Unbounded", sans-serif; letter-spacing: -.03em; }
+  .opt header span { font: 500 11px/1 "IBM Plex Mono", monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .row { display: flex; align-items: center; gap: 22px; padding: 22px 18px; }
+  .row.dark { background: var(--ink); color: var(--cream); }
+  .word { display: inline-flex; align-items: center; font: 800 34px/1 "Unbounded", sans-serif; letter-spacing: -.06em; }
+  .word svg { width: 30px; height: 30px; margin-left: 3px; }
+  .fav { display: flex; gap: 10px; align-items: flex-end; margin-left: auto; }
+  .fav svg { display: block; }
+  .opt p { padding: 0 18px 16px; color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<h1>Opsi logo matahari</h1>
+<p class="lede">Semua tanpa sinar garis lurus, karena sinar garis oranye itulah yang bikin mirip logo Claude. Tiap opsi ditampilkan di latar terang, latar gelap, dan sebagai favicon 64/32/16px.</p>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- A. Matahari terbit: setengah lingkaran di atas garis cakrawala -->
+  <symbol id="a" viewBox="0 0 32 32"><path d="M5 22a11 11 0 0 1 22 0Z" fill="#ffc23d" stroke="#1b1612" stroke-width="2.4" stroke-linejoin="round"/><path d="M2 22h28" stroke="#1b1612" stroke-width="2.4" stroke-linecap="round"/><path d="M8 27h16" stroke="#ff6b2c" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <!-- B. Matahari kenyal: tepi bergelombang seperti stiker -->
+  <symbol id="b" viewBox="0 0 32 32"><path d="M16 2.5c2 0 2.6 2.4 4.3 3s3.9-.9 5.3.5.2 3.6.8 5.3 3 2.3 3 4.3-2.4 2.6-3 4.3.9 3.9-.5 5.3-3.6.2-5.3.8-2.3 3-4.3 3-2.6-2.4-4.3-3-3.9.9-5.3-.5-.2-3.6-.8-5.3S2.5 18 2.5 16s2.4-2.6 3-4.3-.9-3.9.5-5.3 3.6-.2 5.3-.8 2.3-3 4.3-3Z" fill="#ffc23d" stroke="#1b1612" stroke-width="2.2" stroke-linejoin="round"/><circle cx="16" cy="16" r="5" fill="#ff6b2c"/></symbol>
+  <!-- C. Matahari + pita: lingkaran dililit cincin bergelombang (motif pita kenyal) -->
+  <symbol id="c" viewBox="0 0 32 32"><circle cx="16" cy="16" r="8" fill="#ffc23d" stroke="#1b1612" stroke-width="2.2"/><path d="M3 18c3-3 5 3 8 0s5-3 8 0 5 3 8 0 3-2 3-2" fill="none" stroke="#1b1612" stroke-width="5" stroke-linecap="round"/><path d="M3 18c3-3 5 3 8 0s5-3 8 0 5 3 8 0 3-2 3-2" fill="none" stroke="#ff6b2c" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  <!-- D. Titik matahari: lingkaran penuh dengan cincin kilau -->
+  <symbol id="d" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13" fill="#ff6b2c" opacity=".25"/><circle cx="16" cy="16" r="9" fill="#ffc23d" stroke="#1b1612" stroke-width="2.4"/><path d="M11.5 13.5a5 5 0 0 1 4-3.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></symbol>
+</svg>
+
+<div class="grid" id="grid"></div>
+
+<script>
+const opts = [
+  ['a', 'A · Matahari terbit', 'Setengah matahari di atas cakrawala. Paling jelas “matahari”, tenang, mudah dikenali di ukuran kecil.'],
+  ['b', 'B · Matahari kenyal', 'Matahari bertepi bergelombang seperti stiker, inti oranye. Sinarnya jadi lekukan lembut, cocok dengan gaya kenyal.'],
+  ['c', 'C · Matahari + pita', 'Bola matahari dililit pita bergelombang. Menyambung ke motif pita di halaman, paling “Nirka”.'],
+  ['d', 'D · Titik matahari', 'Bola matahari polos dengan cahaya lembut di belakang. Paling minimalis, tapi kurang khas.'],
+];
+const fav = id => `<svg width="64" height="64" viewBox="0 0 64 64"><rect x="2" y="2" width="60" height="60" rx="16" fill="#fff8ec" stroke="#1b1612" stroke-width="4"/><svg x="10" y="10" width="44" height="44"><use href="#${id}"/></svg></svg>`;
+document.getElementById('grid').innerHTML = opts.map(([id, name, note]) => `
+  <article class="opt">
+    <header><b>${name}</b><span>opsi ${id.toUpperCase()}</span></header>
+    <div class="row"><span class="word">nirka<svg><use href="#${id}"/></svg></span>
+      <span class="fav">${fav(id)}<span style="width:32px">${fav(id).replace('width="64" height="64"','width="32" height="32"')}</span><span style="width:16px">${fav(id).replace('width="64" height="64"','width="16" height="16"')}</span></span></div>
+    <div class="row dark"><span class="word">nirka<svg><use href="#${id}"/></svg></span></div>
+    <p>${note}</p>
+  </article>`).join('');
+</script>
+</body>
+</html>

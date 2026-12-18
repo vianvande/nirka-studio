@@ -28,6 +28,6 @@ Field: pria/wanita, nama orang tua dan Instagram, cover/priaPhoto/wanitaPhoto, q
 
 ## Validasi dan batas
 
-Pengujian: `node --test tests/*.test.cjs invitation-special-05/data-service.test.mjs invitation-kala/contracts.test.mjs`. Tes Kala mencakup routing, checklist foto/zona, ID hilang, jaringan gagal, local preview tepat ID, kegagalan POST, parser waktu dan rekening kosong. QA browser mencakup sampul dan isi mobile 390 px, desktop, nama tamu, dialog galeri, formulir demo, serta renderer draf admin dan perubahan data opsional.
+Pengujian: `node --test tests/*.test.cjs invitation-romantic/data-service.test.mjs invitation-kala/contracts.test.mjs`. Tes Kala mencakup routing, checklist foto/zona, ID hilang, jaringan gagal, local preview tepat ID, kegagalan POST, parser waktu dan rekening kosong. QA browser mencakup sampul dan isi mobile 390 px, desktop, nama tamu, dialog galeri, formulir demo, serta renderer draf admin dan perubahan data opsional.
 
 Tidak mengirim RSVP nyata atau membuat pesanan cloud saat QA. Penyimpanan produksi bergantung pada tabel dan kebijakan Supabase yang telah tersedia dan belum diuji melalui transaksi nyata pada pekerjaan ini. Foto contoh dan font eksternal membutuhkan jaringan. Sebelum penggunaan pasangan nyata, ganti foto contoh dan lengkapi lokasi, tautan peta, tanggal/zona, serta rekening bila diperlukan.

@@ -51,9 +51,10 @@ export function eventTimestamp(date, time) {
 export async function loadOrder(params, storage = localStorage) {
   const id = params.get('id');
   if (!id) {
-    const response = await fetch('data.json');
+    // ?demo=photos shows the photo version of the demo; both files are fictional and have no real order.
+    const response = await fetch(params.get('demo') === 'photos' ? 'data-photos.json' : 'data.json');
     if (!response.ok) throw new Error('Data contoh belum bisa dimuat.');
-    return { data: await response.json(), mode: 'demo' };
+    return { data: resolveDemoAssets(await response.json(), globalThis.location?.href), mode: 'demo' };
   }
   // Explicit admin preview: exact ID only; never fall back to another order.
   if (params.get('preview') === 'local') {
@@ -64,4 +65,15 @@ export async function loadOrder(params, storage = localStorage) {
   const rows = await request('pesanan', { id: 'eq.' + id, select: '*', limit: '1' });
   if (!rows.length) throw new Error('Undangan tidak ditemukan. Periksa kembali link dari pengundang.');
   return { data: rows[0], mode: 'live' };
+}
+
+// Demo files point at photos relative to the template folder; imageURL() only accepts absolute URLs.
+export function resolveDemoAssets(data, base) {
+  if (!base || !data || typeof data !== 'object') return data;
+  const abs = value => typeof value === 'string' && value && !/^(https?:|data:)/i.test(value) ? new URL(value, base).href : value;
+  const copy = { ...data };
+  for (const key of ['cover', 'priaPhoto', 'wanitaPhoto']) if (copy[key]) copy[key] = abs(copy[key]);
+  if (Array.isArray(copy.gallery)) copy.gallery = copy.gallery.map(abs);
+  if (Array.isArray(copy.stories)) copy.stories = copy.stories.map(story => story && story.photo ? { ...story, photo: abs(story.photo) } : story);
+  return copy;
 }
