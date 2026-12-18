@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F8F3EA">
+  <title>Nirka Studio · Romantic Doodle N° 02</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,800&display=swap">
+  <link rel="stylesheet" href="style.css?v=stiker-7">
+</head>
+<body class="studio-page">
+  <!-- Halaman Nirka Studio, terpisah dari undangan. Dibuka dari "Dirangkai oleh Nirka Studio" di penutup. -->
+  <main class="studio" aria-labelledby="studio-title">
+    <a class="btn btn-line studio-back" id="studio-back" href="index.html">← Kembali ke undangan</a>
+    <div class="studio-card">
+      <img class="studio-swans" src="assets/stickers/swans.svg" alt="">
+      <p class="label">Undangan ini dirangkai oleh</p>
+      <h1 class="studio-mark" id="studio-title">nirka <span>studio</span></h1>
+      <p>Romantic Doodle adalah desain N° 02 dari Nirka Studio: undangan pernikahan sebagai album stiker. Setiap bagian yang dibaca tamu menempelkan satu stiker, dan di akhir album penuh menjadi kolase kenangan.</p>
+      <p class="label">Koleksi undangan Nirka</p>
+      <ol class="studio-list">
+        <li><b>N° 01</b>Warta</li>
+        <li class="on" aria-current="true"><b>N° 02</b>Romantic Doodle · sedang dibuka</li>
+        <li><b>N° 03</b>Sekar</li>
+        <li><b>N° 04</b>Kala</li>
+        <li><b>N° 05</b>Laras</li>
+        <li><b>N° 06</b>Jejak</li>
+        <li><b>N° 07</b>Rilisan</li>
+        <li><b>N° 08</b>Teduh</li>
+      </ol>
+      <div class="studio-actions">
+        <a class="btn btn-rose" href="../order.html?design=romantic">Buat undangan seperti ini</a>
+        <a class="btn btn-line" href="../index.html#desain">Lihat desain lain</a>
+      </div>
+    </div>
+    <p class="label c" style="margin-top:22px">© 2027 Nirka Studio · nirka.id</p>
+  </main>
+  <script>
+    // Kembali ke undangan yang sama (?id= / ?to= ikut dibawa).
+    document.getElementById('studio-back').href = 'index.html' + location.search;
+  </script>
+</body>
+</html>

@@ -1,5 +1,7 @@
 # Special 05 — Romantic Doodle
 
+> Diganti oleh `docs/romantic-doodle-design.md` (konsep Lembar Stiker, 18 Desember 2026). Dokumen ini tetap sebagai referensi kontrak data dan kondisi UI.
+
 Panduan desain template undangan baru Nirka Studio.
 
 Status: implementasi awal tersedia di `invitation-special-05/`, termasuk isi undangan dan pilihan template di admin. Preview lokal serta tes otomatis sudah tersedia; verifikasi database produksi dan deployment masih terpisah.
