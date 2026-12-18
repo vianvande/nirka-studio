@@ -71,5 +71,6 @@ Halaman pesan (`order.html`) juga membaca `koleksi-data.js`, jadi desain baru ot
 
 ## 8. Halaman pemesanan dan identitas
 - `order.html` memakai gaya yang sama (`assets/css/order.css`): judul “Start your *order.*”, stepper pil 4 langkah (aktif kuning, selesai tinta), kartu desain dari sampul koleksi dengan centang kuning, kartu paket yang jadi kuning saat dipilih, input bergaris tinta, dan ringkasan samping berlatar tinta dengan sampul desain terpilih. Di ≤1024px ringkasan pindah ke bawah form; di ≤720px desain 2 kolom, stepper hanya menampilkan label langkah aktif, dan tombol aksi menempel di bawah layar.
+- `invoice.html` (generator internal dari admin) memakai token yang sama. Kertas invoice: header krem dengan wordmark + matahari dan pita kuning, status sebagai pil (hijau lunas, oranye DP, merah belum), tabel berkepala tinta, total dalam kotak kuning, dan watermark LUNAS/UNPAID samar. Cetak A4 satu halaman; panel form disembunyikan saat print. Daftar desain dibaca dari `koleksi-data.js`; isi paket sama dengan homepage.
 - Favicon, social preview, dan metadata statis (`site-metadata.json`, `scripts/configure-site-metadata.py`) belum diganti ke identitas matahari. Blok metadata homepage dipertahankan apa adanya.
 - `theme-color` homepage sekarang `#fff8ec`.

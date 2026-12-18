@@ -7,7 +7,7 @@ Desain berlaku: [design.md](design.md). Wireframe: [docs/home-wireframe.html](do
 Membantu pasangan menemukan desain undangan pernikahan digital, mencoba demo, memahami paket, lalu menghubungi Nirka Studio. Pengalaman utama dirancang untuk ponsel. Identitas: Nirka = matahari (cerah, riang, kenyal); nama studio tidak berubah.
 
 ## 2. Lingkup
-Desain ulang homepage dengan HTML/CSS/JavaScript vanilla: navbar, hero, koleksi berfilter, manfaat, cara pesan, paket, FAQ, penutup, dan footer. Termasuk satu sumber data koleksi dan sampul WebP per koleksi. Halaman pesan ikut diubah ke gaya yang sama. Invoice, admin, favicon, dan social preview menyusul.
+Desain ulang homepage dengan HTML/CSS/JavaScript vanilla: navbar, hero, koleksi berfilter, manfaat, cara pesan, paket, FAQ, penutup, dan footer. Termasuk satu sumber data koleksi dan sampul WebP per koleksi. Halaman pesan dan invoice ikut diubah ke gaya yang sama. Admin, favicon, dan social preview menyusul.
 
 ## 3. Alur pengunjung
 1. Hero: memahami layanan dan harga mulai Rp149rb.
@@ -54,6 +54,9 @@ Belum diperiksa: perangkat fisik iOS/Android, mode reduced motion di perangkat, 
 
 ## ORD-01 — Alur pemesanan dari homepage
 Empat langkah: desain, paket, data awal, ringkasan. Tampilan mengikuti design.md. Daftar desain dibangun dari `koleksi-data.js` (urut nomor terbesar, dengan sampul, watak, dan Buka demo). Identifier desain/paket di URL divalidasi terhadap data itu dan registry paket `order.js`, alias lama (botanical→sekar, editorial→warta) tetap jalan, dan harga tidak dipercaya dari URL. Nama template di pesan WhatsApp hanya ditulis jika berbeda dari nama desain. Pesan WhatsApp ke 6285606797629 dibuka tanpa terkirim otomatis. Data tidak disimpan ke localStorage atau server.
+
+## INV-01 — Invoice
+Tampilan `invoice.html` mengikuti design.md. Fungsi tetap: muat pesanan dari admin (`ns_pesanan`, `ns_invoice_target`), paket, desain, biaya tambahan, status bayar (belum/DP 50%/lunas), catatan, nomor invoice, print/PDF, dan kirim via WhatsApp. Perubahan isi: daftar desain dari `koleksi-data.js` (nilai opsi = nama template admin), fitur per paket disamakan dengan homepage (klaim lama seperti “selesai dalam 6 jam”, “unlimited revisi”, “QR check-in”, dan “video background” dihapus), syarat revisi menjadi “sesuai paket”, kontak footer memakai nirka.id dan WA 0856-0679-7629, dan teks biaya tambahan di-escape. Nomor rekening BCA/Mandiri masih placeholder dan harus diganti pemilik sebelum dipakai.
 
 ## REL-01 — Favicon dan metadata rilis
 Tidak berubah. Metadata statis dibuat dari `site-metadata.json` lewat `python scripts/configure-site-metadata.py`; domain https://nirka.id/. Blok `NIRKA METADATA` di homepage dipertahankan. Paket preview Netlify (`scripts/package-netlify-preview.py`) sekarang ikut menyalin `koleksi-data.js`, `assets/koleksi/*.webp`, dan `invitation-warta`.
