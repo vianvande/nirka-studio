@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Romantic Doodle v2 — Wireframe · Nirka Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F1FAF7; --backing: #F8F3EA; --rose: #A33F67; --rose-soft: #EAC2D1; --mint: #BFE3D6; --sun: #E6C855;
+    --ink: #43363D; --muted: #6E6168; --slot: #C9D9D3; --hand: 'Caveat', cursive; --sans: 'Nunito Sans', system-ui, sans-serif;
+    --lift: drop-shadow(0 2px 0 rgba(67,54,61,.12)) drop-shadow(0 6px 10px rgba(67,54,61,.08));
+  }
+  * { box-sizing: border-box; }
+  html, body { overflow-x: hidden; }
+  body { margin: 0; background: #E9EFEC; color: var(--ink); font: 15px/1.6 var(--sans); }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 52px 28px 110px; }
+  .label { font: 800 11px/1.3 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  h1 { font: 700 58px/1 var(--hand); color: var(--rose); margin: 10px 0 10px; }
+  h2 { font: 700 34px/1.05 var(--hand); color: var(--rose); margin: 4px 0 10px; }
+  .lede { max-width: 820px; margin: 0; color: var(--muted); }
+  .k { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--rose); color: #fff; font: 800 11px/1 var(--sans); flex: none; }
+  .k.m { position: absolute; right: -10px; box-shadow: 0 0 0 3px #E9EFEC; z-index: 9; }
+
+  .flow { margin: 28px 0 4px; display: grid; grid-template-columns: repeat(12, 1fr); gap: 6px; }
+  .flow a { background: var(--paper); border-radius: 14px; padding: 10px 8px; text-decoration: none; color: inherit; font: 800 11px/1.3 var(--sans); display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+  .flow svg { width: 34px; height: 34px; }
+
+  section.frame { display: grid; grid-template-columns: 340px 1fr; gap: 40px; padding: 44px 0; border-top: 1px solid #d5ddd9; align-items: start; }
+  .phone { width: 340px; max-width: 100%; background: var(--paper); border: 2px solid var(--ink); border-radius: 32px; padding: 22px 20px 26px; position: relative; overflow: hidden; }
+  .phone::before { content: ""; display: block; width: 84px; height: 6px; border-radius: 6px; background: var(--ink); margin: -8px auto 16px; opacity: .85; }
+  .phone.backing { background: var(--backing); background-image: radial-gradient(circle at 1px 1px, rgba(163,63,103,.08) 1px, transparent 0); background-size: 16px 16px; }
+  .notes ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+  .notes li { display: grid; grid-template-columns: 20px 1fr; gap: 12px; }
+  .notes p { margin: 0 0 10px; color: #4d4248; }
+  .notes .data { font: 12px/1.5 ui-monospace, Consolas, monospace; color: #555; background: #fff; border: 1px dashed var(--slot); border-radius: 10px; padding: 8px 10px; margin-top: 14px; }
+
+  /* Primitives */
+  .stk { display: block; overflow: visible; filter: var(--lift); }
+  .stk .cut { --a: #fff; --b: #fff; --c: #fff; --d: #fff; --line: #fff; --w: 13; --nw: 21; --nw2: 0; }
+  .rel { position: relative; }
+  .c { text-align: center; }
+  .hand { font-family: var(--hand); color: var(--rose); font-weight: 700; }
+  .mini { font: 800 9px/1.3 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .bar { height: 7px; background: #d6e2dd; border-radius: 4px; margin: 6px 0; }
+  .bar.w9 { width: 92%; } .bar.w8 { width: 80%; } .bar.w6 { width: 60%; } .bar.w4 { width: 40%; } .bar.mx { margin-left: auto; margin-right: auto; }
+  .btn { display: inline-block; border-radius: 99px; padding: 9px 16px; font: 800 11px/1 var(--sans); background: var(--rose); color: #fff; }
+  .btn.o { background: transparent; color: var(--rose); border: 1.5px solid var(--rose); }
+  .card { background: #fff; border-radius: 16px; padding: 12px 14px; filter: var(--lift); }
+  .row { display: flex; align-items: center; gap: 10px; }
+  .between { justify-content: space-between; }
+
+  /* Album page header: slot + number + handwritten title (replaces eyebrow + big title) */
+  .ph-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .ph-slot { width: 52px; height: 52px; border: 2px dashed var(--slot); border-radius: 50%; display: grid; place-items: center; flex: none; }
+  .ph-slot svg { width: 46px; height: 46px; transform: rotate(-6deg); }
+  .ph-slot.on { border-color: transparent; }
+  .ph-head .t { font: 700 30px/1 var(--hand); color: var(--rose); }
+  .ph-head .n { font: 800 9px var(--sans); letter-spacing: .14em; color: var(--muted); display: block; }
+  .squig { height: 8px; width: 110px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8'%3E%3Cpath d='M0 4c6-5 6 5 12 0s6 5 12 0' fill='none' stroke='%23A33F67' stroke-width='1.6'/%3E%3C/svg%3E") repeat-x; margin-top: 4px; }
+
+  .photo { aspect-ratio: 4/5; background: linear-gradient(160deg, #e6c9d4, #bfe3d6); display: grid; place-items: center; font: 700 40px var(--hand); color: #fff; }
+  .phw { filter: drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) var(--lift); }
+  .blob1 { border-radius: 46% 54% 40% 60% / 38% 42% 58% 62%; }
+  .blob2 { border-radius: 30% 40% 34% 44% / 26% 30% 36% 40%; }
+  .blob3 { border-radius: 50%; aspect-ratio: 1; }
+  .dots { position: absolute; border: 2px dashed var(--slot); border-radius: 50%; }
+
+  .desk { border: 2px solid var(--ink); border-radius: 18px; overflow: hidden; display: grid; grid-template-columns: 1fr 300px; height: 520px; background: #fff; }
+  .desk .left { background: var(--backing); background-image: radial-gradient(circle at 1px 1px, rgba(163,63,103,.08) 1px, transparent 0); background-size: 16px 16px; padding: 28px 34px; position: relative; }
+  .desk .right { background: var(--paper); border-left: 1px solid #d5ddd9; padding: 20px 18px; overflow: hidden; }
+  .album { display: grid; grid-template-columns: repeat(5, 64px); gap: 16px 18px; margin-top: 22px; }
+  .album .ph-slot { width: 64px; height: 64px; }
+  .album .ph-slot svg { width: 56px; height: 56px; }
+  .album .cap { font: 700 10px var(--sans); color: var(--muted); text-align: center; margin-top: 4px; }
+
+  .sheet { position: absolute; left: 0; right: 0; bottom: 0; background: #fff; border-radius: 24px 24px 0 0; padding: 14px 18px 22px; box-shadow: 0 -10px 30px rgba(0,0,0,.12); }
+  .sheet::before { content: ""; display: block; width: 40px; height: 4px; background: #ccc; border-radius: 4px; margin: 0 auto 12px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 8px; text-align: center; }
+  .grid3 .ph-slot { margin: 0 auto; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; background: var(--ink); color: #fff; border-radius: 99px; padding: 5px 14px 5px 6px; font: 800 11px var(--sans); }
+  .pill svg { width: 26px; height: 26px; }
+  .floatbar { position: absolute; left: 0; right: 0; bottom: 14px; display: flex; justify-content: center; gap: 8px; align-items: center; }
+  .mbtn { width: 38px; height: 38px; border-radius: 50%; background: #fff; display: grid; place-items: center; filter: var(--lift); }
+  .mbtn svg { width: 24px; height: 24px; }
+  .dim { position: absolute; inset: 0; background: rgba(67,54,61,.35); }
+
+  .bubble { position: relative; background: #fff; border-radius: 16px; padding: 8px 12px; max-width: 84%; filter: var(--lift); font-size: 12px; line-height: 1.4; }
+  .bubble b { display: block; font: 800 10px var(--sans); color: var(--rose); }
+  .bubble.r { margin-left: auto; background: #FCEFF4; }
+  .count { display: flex; gap: 8px; justify-content: center; }
+  .count div { width: 58px; height: 58px; border-radius: 50%; background: #fff; display: grid; place-items: center; align-content: center; filter: var(--lift); }
+  .count div:nth-child(odd) { transform: rotate(-4deg); } .count div:nth-child(even) { transform: rotate(4deg); }
+  .count b { font: 700 26px/1 var(--hand); color: var(--rose); }
+  .count small { font: 800 8px var(--sans); letter-spacing: .1em; color: var(--muted); }
+  .cal { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: 10px; gap: 2px; }
+  .cal span { padding: 2px 0; position: relative; }
+  .cal .on { color: var(--rose); font-weight: 800; }
+  .cal .on::before { content: ""; position: absolute; inset: -3px 2px; border: 2px solid var(--rose); border-radius: 50%; transform: rotate(-8deg); }
+  .field { border: 1.5px solid var(--slot); border-radius: 12px; height: 34px; background: #fff; margin: 4px 0 10px; }
+  .chip { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #fff; font: 700 16px var(--hand); filter: var(--lift); }
+  .chip.on { background: var(--rose-soft); outline: 2px solid var(--rose); outline-offset: 2px; }
+  .reply { flex: 1; background: #fff; border-radius: 14px; padding: 10px 6px; text-align: center; font: 800 11px var(--sans); filter: var(--lift); }
+  .reply svg { width: 30px; height: 30px; margin: 0 auto 2px; }
+  .reply.on { background: var(--rose-soft); outline: 2px solid var(--rose); outline-offset: 2px; transform: rotate(-3deg); }
+  .gift { background: #fff; border-radius: 14px; padding: 10px 12px; filter: var(--lift); position: relative; overflow: hidden; }
+  .gift::after { content: ""; position: absolute; right: 0; top: 0; width: 22px; height: 22px; background: linear-gradient(225deg, var(--paper) 48%, #ddd 50%, #fff 62%); border-radius: 0 0 0 10px; }
+
+  .table { width: 100%; border-collapse: collapse; font-size: 14px; background: #fff; border-radius: 14px; overflow: hidden; }
+  .table th, .table td { text-align: left; padding: 8px 12px; border-bottom: 1px solid #e3ebe7; vertical-align: top; }
+  .table th { font: 800 11px var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); background: var(--paper); }
+
+  @media (max-width: 900px) { section.frame { grid-template-columns: 1fr; } .flow { grid-template-columns: repeat(4, 1fr); } .desk { grid-template-columns: 1fr; height: auto; } .desk .left { padding-bottom: 70px; } .desk .left > svg.stk { display: none; } .album { grid-template-columns: repeat(auto-fill, 64px); } }
+</style>
+</head>
+<body>
+<!--SPRITE (salinan dari moodboard)-->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Every art path reads its colours from custom properties so the same symbol draws the white die-cut outline (.cut) and the art. -->
+    <symbol id="s-heart" viewBox="0 0 100 100"><path style="fill:var(--a,#EAC2D1);stroke:var(--line,#A33F67);stroke-width:var(--w,2.6)" stroke-linejoin="round" d="M50 85C33 71 13 57 15 36c2-16 21-22 35-6 13-16 33-11 35 6 2 21-17 35-35 49Z"/><path style="fill:none;stroke:var(--d,#fff);stroke-width:var(--w,3)" stroke-linecap="round" d="M28 34c2-6 7-9 12-8"/></symbol>
+    <symbol id="s-star" viewBox="0 0 100 100"><path style="fill:var(--a,#E6C855);stroke:var(--line,#A33F67);stroke-width:var(--w,2.6)" stroke-linejoin="round" d="M50 9l11 26 28 3-21 18 7 28-25-15-24 16 6-28-21-19 28-2Z"/></symbol>
+    <symbol id="s-bow" viewBox="0 0 100 100"><g style="fill:var(--a,#EAC2D1);stroke:var(--line,#A33F67);stroke-width:var(--w,2.6)" stroke-linejoin="round"><path d="M46 46C34 30 12 24 10 38c-2 13 18 18 36 12Z"/><path d="M54 46c12-16 34-22 36-8 2 13-18 18-36 12Z"/><path d="M46 52 34 86l10-5 6 9 2-38Z"/><path d="M54 52l12 34-10-5-6 9-2-38Z"/></g><circle cx="50" cy="48" r="7" style="fill:var(--b,#A33F67);stroke:var(--line,#A33F67);stroke-width:var(--w,2.6)"/></symbol>
+    <symbol id="s-envelope" viewBox="0 0 100 100"><rect x="12" y="26" width="76" height="52" rx="6" style="fill:var(--a,#F8F3EA);stroke:var(--line,#A33F67);stroke-width:var(--w,2.6)"/><path style="fill:none;stroke:var(--line,#A33F67);stroke-width:var(--w,2.6)" stroke-linejoin="round" d="M13 30l37 26 37-26"/><path style="fill:var(--b,#EAC2D1);stroke:var(--line,#A33F67);stroke-width:var(--w,2.2)" d="M50 72c-7-6-14-10-13-17 1-6 8-7 13-1 5-6 12-5 13 1 1 7-6 11-13 17Z"/></symbol>
+    <symbol id="s-clock" viewBox="0 0 100 100"><path style="fill:var(--b,#EAC2D1);stroke:var(--line,#A33F67);stroke-width:var(--w,2.6)" d="M18 30a14 14 0 0 1 20-14ZM82 30a14 14 0 0 0-20-14Z"/><circle cx="50" cy="55" r="32" style="fill:var(--a,#BFE3D6);stroke:var(--line,#A33F67);stroke-width:var(--w,2.6)"/><path style="fill:none;stroke:var(--line,#A33F67);stroke-width:var(--w,2.8)" stroke-linecap="round" d="M50 37v18l12 8M30 86l-6 7M70 86l6 7"/></symbol>
+    <symbol id="s-pin" viewBox="0 0 100 100"><path style="fill:var(--a,#EAC2D1);stroke:var(--line,#A33F67);stroke-width:var(--w,2.6)" stroke-linejoin="round" d="M50 92S20 60 20 40a30 30 0 0 1 60 0c0 20-30 52-30 52Z"/><circle cx="50" cy="40" r="11" style="fill:var(--b,#fff);stroke:var(--line,#A33F67);stroke-width:var(--w,2.6)"/></symbol>
+    <symbol id="s-camera" viewBox="0 0 100 100"><path style="fill:var(--a,#BFE3D6);stroke:var(--line,#A33F67);stroke-width:var(--w,2.6)" stroke-linejoin="round" d="M14 34h18l6-10h24l6 10h18v46H14Z"/><circle cx="50" cy="56" r="15" style="fill:var(--b,#fff);stroke:var(--line,#A33F67);stroke-width:var(--w,2.6)"/><circle cx="50" cy="56" r="6" style="fill:var(--c,#EAC2D1);stroke:var(--line,#A33F67);stroke-width:var(--w,2)"/></symbol>
+    <symbol id="s-gift" viewBox="0 0 100 100"><rect x="16" y="42" width="68" height="44" rx="4" style="fill:var(--a,#EAC2D1);stroke:var(--line,#A33F67);stroke-width:var(--w,2.6)"/><rect x="11" y="30" width="78" height="14" rx="4" style="fill:var(--a,#EAC2D1);stroke:var(--line,#A33F67);stroke-width:var(--w,2.6)"/><path style="fill:var(--b,#BFE3D6);stroke:var(--line,#A33F67);stroke-width:var(--w,2.6)" d="M43 30h14v56H43Z"/><path style="fill:var(--b,#BFE3D6);stroke:var(--line,#A33F67);stroke-width:var(--w,2.6)" stroke-linejoin="round" d="M50 30C40 14 24 16 28 26c3 6 14 5 22 4Zm0 0c10-16 26-14 22-4-3 6-14 5-22 4Z"/></symbol>
+    <symbol id="s-flower" viewBox="0 0 100 100"><path style="fill:none;stroke:var(--line,#78956C);stroke-width:var(--w,2.6)" stroke-linecap="round" d="M50 56v36"/><path style="fill:var(--b,#BFE3D6);stroke:var(--line,#78956C);stroke-width:var(--w,2.4)" d="M50 78c-14 2-22-6-22-12 10-2 20 4 22 12Z"/><g style="fill:var(--a,#EAC2D1);stroke:var(--line,#A33F67);stroke-width:var(--w,2.6)"><circle cx="50" cy="20" r="13"/><circle cx="72" cy="36" r="13"/><circle cx="63" cy="60" r="13"/><circle cx="37" cy="60" r="13"/><circle cx="28" cy="36" r="13"/></g><circle cx="50" cy="41" r="11" style="fill:var(--c,#E6C855);stroke:var(--line,#A33F67);stroke-width:var(--w,2.6)"/></symbol>
+    <symbol id="s-butterfly" viewBox="0 0 100 100"><g style="fill:var(--a,#BFE3D6);stroke:var(--line,#A33F67);stroke-width:var(--w,2.6)" stroke-linejoin="round"><path d="M48 48C36 22 10 18 12 36c2 14 18 18 36 12Z"/><path d="M52 48c12-26 38-30 36-12-2 14-18 18-36 12Z"/></g><g style="fill:var(--b,#EAC2D1);stroke:var(--line,#A33F67);stroke-width:var(--w,2.6)" stroke-linejoin="round"><path d="M48 52C30 54 20 70 30 78c8 6 18-10 18-26Z"/><path d="M52 52c18 2 28 18 18 26-8 6-18-10-18-26Z"/></g><path style="fill:none;stroke:var(--line,#A33F67);stroke-width:var(--w,2.8)" stroke-linecap="round" d="M50 40v40M48 40l-8-14M52 40l8-14"/></symbol>
+    <symbol id="s-note" viewBox="0 0 100 100"><path style="fill:var(--a,#EAC2D1);stroke:var(--line,#A33F67);stroke-width:var(--w,2.6)" stroke-linejoin="round" d="M50 88C32 74 12 60 14 38c2-16 22-22 36-6 14-16 34-10 36 6 2 22-18 36-36 50Z"/><path style="fill:none;stroke:var(--d,#A33F67);stroke-width:var(--w,3)" stroke-linecap="round" d="M46 66V36l16-4v26"/><circle cx="41" cy="66" r="6" style="fill:var(--d,#A33F67)"/><circle cx="57" cy="58" r="6" style="fill:var(--d,#A33F67)"/></symbol>
+    <symbol id="s-swans" viewBox="0 0 120 100"><g><path style="fill:none;stroke:var(--line,#A33F67);stroke-width:var(--nw,7.5)" stroke-linecap="round" d="M50 66C58 54 46 46 42 36 38 24 45 16 53 19"/><path style="fill:none;stroke:var(--a,#FFF9F0);stroke-width:var(--nw2,2.8)" stroke-linecap="round" d="M50 66C58 54 46 46 42 36 38 24 45 16 53 19"/><path style="fill:var(--b,#E6C855);stroke:var(--line,#A33F67);stroke-width:var(--w,1.8)" stroke-linejoin="round" d="M58 18l6 3-6 3Z"/><circle cx="54" cy="21" r="5.5" style="fill:var(--a,#FFF9F0);stroke:var(--line,#A33F67);stroke-width:var(--w,2.4)"/><path style="fill:var(--a,#FFF9F0);stroke:var(--line,#A33F67);stroke-width:var(--w,2.6)" stroke-linejoin="round" d="M55 60C48 68 38 66 31 58 26 51 18 44 8 45 4 57 5 70 12 77c7 6 24 8 38 4 10-3 13-11 5-21Z"/><path style="fill:none;stroke:var(--line,#A33F67);stroke-width:var(--w,2)" stroke-linecap="round" d="M15 58c7 6 15 9 24 9M13 68c9 5 20 7 32 5"/></g><g transform="matrix(-1 0 0 1 120 0)"><path style="fill:none;stroke:var(--line,#A33F67);stroke-width:var(--nw,7.5)" stroke-linecap="round" d="M50 66C58 54 46 46 42 36 38 24 45 16 53 19"/><path style="fill:none;stroke:var(--a,#FFF9F0);stroke-width:var(--nw2,2.8)" stroke-linecap="round" d="M50 66C58 54 46 46 42 36 38 24 45 16 53 19"/><path style="fill:var(--b,#E6C855);stroke:var(--line,#A33F67);stroke-width:var(--w,1.8)" stroke-linejoin="round" d="M58 18l6 3-6 3Z"/><circle cx="54" cy="21" r="5.5" style="fill:var(--a,#FFF9F0);stroke:var(--line,#A33F67);stroke-width:var(--w,2.4)"/><path style="fill:var(--a,#FFF9F0);stroke:var(--line,#A33F67);stroke-width:var(--w,2.6)" stroke-linejoin="round" d="M55 60C48 68 38 66 31 58 26 51 18 44 8 45 4 57 5 70 12 77c7 6 24 8 38 4 10-3 13-11 5-21Z"/><path style="fill:none;stroke:var(--line,#A33F67);stroke-width:var(--w,2)" stroke-linecap="round" d="M15 58c7 6 15 9 24 9M13 68c9 5 20 7 32 5"/></g><path style="fill:var(--c,#EAC2D1);stroke:var(--line,#A33F67);stroke-width:var(--w,2)" d="M60 50c-5-4-9-6-8-10 1-3 5-4 8 0 3-4 7-3 8 0 1 4-3 6-8 10Z"/><path style="fill:none;stroke:var(--line,#7FBFAA);stroke-width:var(--w,2.6)" stroke-linecap="round" d="M8 90c12-4 24 4 36 0s24 4 36 0 24 4 32 0"/></symbol>
+  </defs>
+</svg>
+<!--/SPRITE-->
+
+<div class="wrap">
+  <span class="label">Nirka Studio · N° 02 · Wireframe v1 · 18 Desember 2026</span>
+  <h1>Romantic Doodle — Lembar Stiker</h1>
+  <p class="lede">Wireframe mid-fi untuk ponsel (390 px) dan desktop. Setiap bagian adalah satu halaman album: kepala halaman berisi slot stiker bernomor dan judul tulisan tangan. Saat bagian terbaca, stikernya menempel ke slot dan ke lembar koleksi. Brief: <code>docs/romantic-doodle-design.md</code> · Moodboard: <a href="romantic-doodle-moodboard.html">romantic-doodle-moodboard.html</a></p>
+
+  <nav class="flow" aria-label="Alur">
+    <a href="#f0"><svg class="stk" viewBox="0 0 120 100"><use class="cut" href="#s-swans"/><use href="#s-swans"/></svg>Sampul</a>
+    <a href="#f1"><svg class="stk" viewBox="0 0 100 100"><use class="cut" href="#s-envelope"/><use href="#s-envelope"/></svg>Sapaan</a>
+    <a href="#f2"><svg class="stk" viewBox="0 0 100 100"><use class="cut" href="#s-bow"/><use href="#s-bow"/></svg>Kutipan</a>
+    <a href="#f3"><svg class="stk" viewBox="0 0 120 100"><use class="cut" href="#s-swans"/><use href="#s-swans"/></svg>Pasangan</a>
+    <a href="#f4"><svg class="stk" viewBox="0 0 100 100"><use class="cut" href="#s-clock"/><use href="#s-clock"/></svg>Mundur</a>
+    <a href="#f5"><svg class="stk" viewBox="0 0 100 100"><use class="cut" href="#s-pin"/><use href="#s-pin"/></svg>Acara</a>
+    <a href="#f6"><svg class="stk" viewBox="0 0 100 100"><use class="cut" href="#s-star"/><use href="#s-star"/></svg>Cerita</a>
+    <a href="#f7"><svg class="stk" viewBox="0 0 100 100"><use class="cut" href="#s-camera"/><use href="#s-camera"/></svg>Galeri</a>
+    <a href="#f8"><svg class="stk" viewBox="0 0 100 100"><use class="cut" href="#s-gift"/><use href="#s-gift"/></svg>Hadiah</a>
+    <a href="#f9"><svg class="stk" viewBox="0 0 100 100"><use class="cut" href="#s-heart"/><use href="#s-heart"/></svg>RSVP</a>
+    <a href="#f10"><svg class="stk" viewBox="0 0 100 100"><use class="cut" href="#s-flower"/><use href="#s-flower"/></svg>Penutup</a>
+    <a href="#fd"><svg class="stk" viewBox="0 0 100 100"><use class="cut" href="#s-butterfly"/><use href="#s-butterfly"/></svg>Desktop</a>
+  </nav>
+
+  <!-- 0 Sampul -->
+  <section class="frame" id="f0">
+    <div class="phone backing c" style="min-height:640px">
+      <span class="dots" style="width:62px;height:62px;left:16px;top:40px"></span>
+      <span class="dots" style="width:40px;height:40px;right:24px;top:90px"></span>
+      <span class="dots" style="width:48px;height:48px;left:26px;bottom:60px"></span>
+      <svg class="stk" style="position:absolute;width:40px;right:20px;bottom:150px;transform:rotate(12deg)" viewBox="0 0 100 100"><use class="cut" href="#s-star"/><use href="#s-star"/></svg>
+      <svg class="stk" style="position:absolute;width:40px;left:22px;top:150px;transform:rotate(-12deg)" viewBox="0 0 100 100"><use class="cut" href="#s-flower"/><use href="#s-flower"/></svg>
+      <div class="rel" style="margin-top:34px"><span class="k m" style="top:0">1</span><div class="hand" style="font-size:24px">The wedding of</div><div class="hand" style="font-size:54px;line-height:.95">Alya<br>&amp; Raka</div><div class="mini" style="margin-top:8px;color:var(--ink)">20 · 12 · 2026</div></div>
+      <div class="rel" style="margin:14px auto 4px;width:190px"><span class="k m" style="top:20px">2</span><svg class="stk" style="width:190px;height:150px" viewBox="0 0 120 100"><use class="cut" href="#s-swans"/><use href="#s-swans"/></svg></div>
+      <div class="rel card" style="display:inline-block;transform:rotate(-2deg);padding:6px 14px"><span class="k m" style="top:-6px">3</span><div class="mini">Untuk</div>Bapak/Ibu/Saudara/i</div>
+      <div class="rel" style="margin-top:16px"><span class="k m" style="top:-4px">4</span><span class="btn">Kelupas &amp; buka ↗</span></div>
+    </div>
+    <div class="notes">
+      <span class="label">00 · Sampul</span><h2>Lembar stiker</h2>
+      <ol>
+        <li><span class="k">1</span><div><p>Nama pasangan Caveat 54–68 px, membungkus alami bila panjang. Tanggal sebagai label 11 px. Latar kertas stiker berbintik halus, dengan beberapa potongan die-cut kosong (garis putus) yang mengisyaratkan "stiker yang sudah diambil".</p></div></li>
+        <li><span class="k">2</span><div><p>Stiker utama angsa berpasangan. Sudut kanan atas sedikit terangkat sebagai petunjuk bisa dikelupas. Bisa ditarik (drag) atau cukup tekan tombol.</p></div></li>
+        <li><span class="k">3</span><div><p>Nama tamu di stiker label kecil yang miring. Kosong → "Bapak/Ibu/Saudara/i". Nama panjang membungkus di dalam label.</p></div></li>
+        <li><span class="k">4</span><div><p><b>Pembuka (2–3 dtk):</b> stiker angsa terkelupas (rotate3d dari sudut), mengecil, terbang ke slot pertama album, lalu sampul memudar ke halaman Sapaan. Ada "Lewati". Musik mulai setelah tombol ditekan. Reduced motion: langsung ke Sapaan.</p></div></li>
+      </ol>
+      <div class="data">pria, wanita · akadTgl/resepsiTgl · ?to= · music</div>
+    </div>
+  </section>
+
+  <!-- 1 Sapaan -->
+  <section class="frame" id="f1">
+    <div class="phone" style="min-height:420px">
+      <div class="ph-head rel"><span class="k m" style="top:0;right:auto;left:40px">1</span><div class="ph-slot on"><svg class="stk" viewBox="0 0 100 100"><use class="cut" href="#s-envelope"/><use href="#s-envelope"/></svg></div><div><span class="n">STIKER 1 / 9</span><span class="t">Hai, kamu!</span><div class="squig"></div></div></div>
+      <p style="font-size:15px;margin:0 0 12px">Dengan penuh sukacita, kami mengundangmu untuk menjadi bagian dari awal perjalanan kami bersama.</p>
+      <div class="card rel c" style="transform:rotate(1.5deg)"><span class="k m" style="top:-6px">2</span><div class="hand" style="font-size:38px;line-height:1">Alya &amp; Raka</div><div class="mini" style="margin-top:4px">Minggu · 20 Desember 2026</div></div>
+      <div class="floatbar"><span class="pill"><svg class="stk" viewBox="0 0 100 100"><use class="cut" href="#s-envelope"/><use href="#s-envelope"/></svg>1 / 9</span><span class="mbtn"><svg viewBox="0 0 100 100"><use href="#s-note"/></svg></span></div>
+    </div>
+    <div class="notes">
+      <span class="label">01 · Sapaan</span><h2>Kepala halaman album</h2>
+      <ol>
+        <li><span class="k">1</span><div><p><b>Pola berulang tiap bagian:</b> slot stiker 52 px (garis putus → stiker menempel), nomor "STIKER 1 / 9", judul tulisan tangan pendek, garis bergelombang. Ini menggantikan pola eyebrow + judul besar ala Laras.</p></div></li>
+        <li><span class="k">2</span><div><p>Kartu nama dan hari, miring sedikit seperti ditempel. Tombol mengambang di bawah: tumpukan stiker "1 / 9" dan stiker musik.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 2 Kutipan -->
+  <section class="frame" id="f2">
+    <div class="phone c" style="min-height:330px">
+      <div class="ph-head" style="justify-content:center"><div class="ph-slot on"><svg class="stk" viewBox="0 0 100 100"><use class="cut" href="#s-bow"/><use href="#s-bow"/></svg></div></div>
+      <div class="rel"><span class="k m" style="top:0">1</span><div class="hand" style="font-size:26px;line-height:1.2;padding:0 6px">"Dan di antara tanda-tanda kebesaran-Nya, Dia menciptakan pasangan untukmu…"</div><div class="mini" style="margin-top:10px">QS. Ar-Rum : 21</div></div>
+      <svg viewBox="0 0 200 20" style="width:160px;margin-top:14px"><path d="M4 10c20-10 30 10 50 0s30 10 50 0 30 10 50 0 30 10 42 0" fill="none" stroke="#A33F67" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </div>
+    <div class="notes">
+      <span class="label">02 · Kutipan</span><h2>Pita di tengah</h2>
+      <ol><li><span class="k">1</span><div><p>Satu-satunya halaman tanpa judul: slot pita di tengah, kutipan tulisan tangan 24–28 px (maks ±40 kata; lebih panjang → Nunito Sans 17 px italic). Garis doodle tergambar saat terlihat. Kosong → halaman dan stikernya hilang.</p></div></li></ol>
+      <div class="data">quote, quoteRef</div>
+    </div>
+  </section>
+
+  <!-- 3 Pasangan -->
+  <section class="frame" id="f3">
+    <div class="phone" style="min-height:560px">
+      <div class="ph-head"><div class="ph-slot"></div><div><span class="n">STIKER 3 / 9</span><span class="t">Meet the lovebirds</span><div class="squig"></div></div></div>
+      <div class="rel row" style="justify-content:center;margin:6px 0 10px"><span class="k m" style="top:0">1</span>
+        <div class="phw" style="width:128px;transform:rotate(-5deg) translateX(10px)"><div class="photo blob1">R</div></div>
+        <div class="phw" style="width:128px;transform:rotate(4deg) translate(-10px,16px)"><div class="photo blob2">A</div></div>
+      </div>
+      <div class="rel row between" style="align-items:flex-start;margin-top:16px"><span class="k m" style="top:0">2</span>
+        <div style="width:48%"><div class="hand" style="font-size:24px;line-height:1">Raka Pratama</div><div style="font-size:12px;color:var(--muted)">Putra dari Bapak Hendra &amp; Ibu Sari</div><div class="mini" style="margin-top:6px;color:var(--rose)">@raka ↗</div></div>
+        <div style="width:48%;text-align:right"><div class="hand" style="font-size:24px;line-height:1;padding-right:8px">Alya Putri</div><div style="font-size:12px;color:var(--muted)">Putri dari Bapak Budi &amp; Ibu Rina</div><div class="mini" style="margin-top:6px;color:var(--rose)">@alya ↗</div></div>
+      </div>
+      <svg class="stk" style="position:absolute;width:40px;left:142px;top:250px" viewBox="0 0 100 100"><use class="cut" href="#s-heart"/><use href="#s-heart"/></svg>
+    </div>
+    <div class="notes">
+      <span class="label">03 · Pasangan</span><h2>Dua stiker foto</h2>
+      <ol>
+        <li><span class="k">1</span><div><p>Foto dipotong bentuk organik (lima bentuk, dipilih tetap per slot) berpinggir putih + bayangan tipis. Dua stiker saling tumpang sedikit, stiker hati kecil di sambungannya. Foto kosong → stiker monogram inisial di atas gradasi rose–mint.</p></div></li>
+        <li><span class="k">2</span><div><p>Nama Caveat 28 px, orang tua Nunito 13 px, Instagram opsional. Wanita rata kanan. Di layar &lt; 360 px kedua blok ditumpuk vertikal.</p></div></li>
+      </ol>
+      <div class="data">pria, wanita, priaPhoto, wanitaPhoto, priaFather/Mother, wanitaFather/Mother, priaIg, wanitaIg</div>
+    </div>
+  </section>
+
+  <!-- 4 Countdown -->
+  <section class="frame" id="f4">
+    <div class="phone" style="min-height:280px">
+      <div class="ph-head"><div class="ph-slot"></div><div><span class="n">STIKER 4 / 9</span><span class="t">Can't wait!</span><div class="squig"></div></div></div>
+      <div class="rel"><span class="k m" style="top:0">1</span><div class="count"><div><b>12</b><small>HARI</small></div><div><b>08</b><small>JAM</small></div><div><b>45</b><small>MENIT</small></div><div><b>09</b><small>DETIK</small></div></div></div>
+      <p class="rel c" style="font-size:13px;color:var(--muted);margin:14px 0 0"><span class="k m" style="top:0">2</span>Menuju resepsi · Minggu, 20 Des 2026 · 11.00 WIB</p>
+    </div>
+    <div class="notes">
+      <span class="label">04 · Hitung mundur</span><h2>Stiker bulat angka</h2>
+      <ol>
+        <li><span class="k">1</span><div><p>Empat stiker bulat bergantian miring ±4°. Saat angka menit berubah, stiker itu "ditempel ulang" (scale 1.08 → 1); detik berubah tanpa animasi agar tidak ramai. Reduced motion: hanya angka.</p></div></li>
+        <li><span class="k">2</span><div><p>Keterangan acara yang dihitung dan zona waktunya. Setelah lewat: angka 00 dan teks "Hari bahagia sudah tiba ♡".</p></div></li>
+      </ol>
+      <div class="data">waktu acara (resepsi, fallback akad) + WIB/WITA/WIT dari data-service</div>
+    </div>
+  </section>
+
+  <!-- 5 Acara -->
+  <section class="frame" id="f5">
+    <div class="phone" style="min-height:600px">
+      <div class="ph-head"><div class="ph-slot"></div><div><span class="n">STIKER 5 / 9</span><span class="t">The wedding day</span><div class="squig"></div></div></div>
+      <div class="card rel" style="margin-bottom:14px"><span class="k m" style="top:0">1</span><div class="hand c" style="font-size:22px">Desember 2026</div>
+        <div class="cal"><span class="mini">S</span><span class="mini">S</span><span class="mini">R</span><span class="mini">K</span><span class="mini">J</span><span class="mini">S</span><span class="mini">M</span><span></span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span class="on">20</span></div></div>
+      <div class="card rel" style="transform:rotate(-1deg);margin-bottom:12px"><span class="k m" style="top:0">2</span><div class="row between"><b>Akad Nikah</b><span class="mini">08.00 WIB</span></div><div class="bar w8"></div><div class="bar w6"></div><div class="row" style="margin-top:8px"><span class="btn o">Buka peta</span><span class="btn o">+ Kalender</span></div></div>
+      <div class="card rel" style="transform:rotate(1deg)"><div class="row between"><b>Resepsi</b><span class="mini">11.00 WIB</span></div><div class="bar w8"></div><div class="bar w6"></div><div class="row" style="margin-top:8px"><span class="btn o">Buka peta</span><span class="btn o">+ Kalender</span></div></div>
+      <svg class="stk" style="position:absolute;width:42px;right:24px;top:176px;transform:rotate(10deg)" viewBox="0 0 100 100"><use class="cut" href="#s-pin"/><use href="#s-pin"/></svg>
+    </div>
+    <div class="notes">
+      <span class="label">05 · Acara</span><h2>Kalender doodle</h2>
+      <ol>
+        <li><span class="k">1</span><div><p>Satu bulan, tanggal acara dilingkari garis rose yang tergambar saat terlihat. Akad dan resepsi beda bulan → dua kalender kecil bersebelahan. Beda hari dalam bulan yang sama → dua lingkaran.</p></div></li>
+        <li><span class="k">2</span><div><p>Kartu acara miring ±1°: nama acara, jam, tempat, alamat. "Buka peta" hanya bila ada tautan. "+ Kalender" mengunduh .ics. Acara tanpa data → kartunya hilang.</p></div></li>
+      </ol>
+      <div class="data">akadTgl/Jam/Lokasi/Link · resepsiTgl/Jam/Lokasi/Link</div>
+    </div>
+  </section>
+
+  <!-- 6 Cerita -->
+  <section class="frame" id="f6">
+    <div class="phone" style="min-height:560px">
+      <div class="ph-head"><div class="ph-slot"></div><div><span class="n">STIKER 6 / 9</span><span class="t">Our love story</span><div class="squig"></div></div></div>
+      <div class="rel" style="padding-left:56px"><span class="k m" style="top:0">1</span>
+        <svg style="position:absolute;left:10px;top:20px;width:40px;height:420px" viewBox="0 0 40 420" fill="none"><path d="M20 0c20 40-20 80 0 140s-20 100 0 140 20 100 0 140" stroke="#A33F67" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round"/></svg>
+        <div style="position:relative;margin-bottom:28px"><div class="phw" style="position:absolute;left:-58px;top:0;width:48px"><div class="photo blob3" style="font-size:18px">1</div></div><div class="hand" style="font-size:24px">Pertama bertemu</div><div class="mini">2019</div><div class="bar w9"></div><div class="bar w8"></div><div class="bar w4"></div></div>
+        <div style="position:relative;margin-bottom:28px"><div style="position:absolute;left:-58px;top:0;width:48px"><svg class="stk" viewBox="0 0 100 100"><use class="cut" href="#s-heart"/><use href="#s-heart"/></svg></div><div class="hand" style="font-size:24px">Jadian</div><div class="mini">2021</div><div class="bar w9"></div><div class="bar w6"></div></div>
+        <div style="position:relative"><div class="phw" style="position:absolute;left:-58px;top:0;width:48px"><div class="photo blob3" style="font-size:18px">3</div></div><div class="hand" style="font-size:24px">Lamaran</div><div class="mini">2025</div><div class="bar w9"></div><div class="bar w8"></div></div>
+      </div>
+    </div>
+    <div class="notes">
+      <span class="label">06 · Cerita</span><h2>Jalur pensil</h2>
+      <ol><li><span class="k">1</span><div><p>Garis putus berkelok di kiri, tergambar mengikuti scroll. Tiap babak ditandai stiker bulat: foto cerita bila ada, kalau tidak stiker ikon (hati, bintang, bunga) bergantian. Judul babak Caveat 24 px, teks Nunito 15 px. Kosong → halaman hilang.</p></div></li></ol>
+      <div class="data">stories[]: title, desc, photo</div>
+    </div>
+  </section>
+
+  <!-- 7 Galeri -->
+  <section class="frame" id="f7">
+    <div class="phone" style="min-height:520px">
+      <div class="ph-head"><div class="ph-slot"></div><div><span class="n">STIKER 7 / 9</span><span class="t">Us, in pictures</span><div class="squig"></div></div></div>
+      <div class="rel" style="display:grid;grid-template-columns:1fr 1fr;gap:16px 14px;padding:4px"><span class="k m" style="top:0">1</span>
+        <div class="phw" style="transform:rotate(-3deg)"><div class="photo blob2"></div></div>
+        <div class="phw" style="transform:rotate(3deg) translateY(18px)"><div class="photo blob1"></div></div>
+        <div class="phw" style="transform:rotate(2deg)"><div class="photo blob1"></div></div>
+        <div class="phw" style="transform:rotate(-2deg) translateY(18px)"><div class="photo blob2"></div></div>
+      </div>
+      <div class="c rel" style="margin-top:28px"><span class="k m" style="top:0">2</span><span class="btn o">Lihat semua (12)</span></div>
+    </div>
+    <div class="notes">
+      <span class="label">07 · Galeri</span><h2>Stiker foto</h2>
+      <ol>
+        <li><span class="k">1</span><div><p>Dua kolom, kolom kanan turun 18 px, rotasi kecil bergantian. Rasio foto dipertahankan dalam bentuk die-cut. Ketuk → lightbox (tutup, panah, Esc, fokus kembali). Lazy-load.</p></div></li>
+        <li><span class="k">2</span><div><p>Tampil 6 foto pertama; sisanya lewat "Lihat semua". Kosong → halaman hilang.</p></div></li>
+      </ol>
+      <div class="data">gallery</div>
+    </div>
+  </section>
+
+  <!-- 8 Hadiah -->
+  <section class="frame" id="f8">
+    <div class="phone" style="min-height:430px">
+      <div class="ph-head"><div class="ph-slot"></div><div><span class="n">STIKER 8 / 9</span><span class="t">Wedding gift</span><div class="squig"></div></div></div>
+      <p style="font-size:13px;color:var(--muted);margin:0 0 12px">Doa baikmu sudah lebih dari cukup. Jika ingin berbagi tanda kasih:</p>
+      <div class="gift rel" style="margin-bottom:12px"><span class="k m" style="top:0">1</span><div class="mini">Bank Contoh · a.n. Alya</div><div class="row between"><b style="font-size:17px;letter-spacing:.05em">1234 5678 90</b><span class="btn" style="background:var(--mint);color:var(--ink)">Salin</span></div></div>
+      <div class="gift" style="margin-bottom:12px;transform:rotate(-1deg)"><div class="mini">Bank Contoh · a.n. Raka</div><div class="row between"><b style="font-size:17px;letter-spacing:.05em">0987 6543 21</b><span class="btn" style="background:var(--mint);color:var(--ink)">Salin</span></div></div>
+      <div class="card rel" style="font-size:13px"><span class="k m" style="top:0">2</span><b>Kirim kado</b><div class="bar w9"></div><div class="bar w6"></div><span class="btn o" style="margin-top:6px">Salin alamat</span></div>
+    </div>
+    <div class="notes">
+      <span class="label">08 · Hadiah</span><h2>Label kelupas</h2>
+      <ol>
+        <li><span class="k">1</span><div><p>Tiap rekening satu stiker label dengan sudut terlipat. Tekan "Salin" → sudut terkelupas sedikit dan teks jadi "Tersalin ✓" bila clipboard berhasil, atau "Salin manual" + nomor terseleksi bila gagal.</p></div></li>
+        <li><span class="k">2</span><div><p>Alamat kado opsional. Tidak ada rekening dan alamat → halaman hilang.</p></div></li>
+      </ol>
+      <div class="data">giftAcc (JSON list atau format lama), giftBank, giftName, giftAddress</div>
+    </div>
+  </section>
+
+  <!-- 9 RSVP + ucapan -->
+  <section class="frame" id="f9">
+    <div class="phone" style="min-height:760px">
+      <div class="ph-head"><div class="ph-slot"></div><div><span class="n">STIKER 9 / 9</span><span class="t">Will you be there?</span><div class="squig"></div></div></div>
+      <div class="rel"><span class="k m" style="top:0">1</span><div class="mini">Pilih stiker balasan</div><div class="row" style="margin:8px 0 14px;gap:12px"><div class="reply on"><svg viewBox="0 0 100 100"><use href="#s-heart"/></svg>Hadir ♡</div><div class="reply"><svg viewBox="0 0 100 100"><use href="#s-envelope"/></svg>Belum bisa</div></div></div>
+      <div class="rel"><span class="k m" style="top:0">2</span><div class="mini">Berapa orang?</div><div class="row" style="margin:8px 0 12px;gap:8px"><span class="chip">1</span><span class="chip on">2</span><span class="chip">3</span><span class="chip">4</span><span class="chip">5+</span></div></div>
+      <div class="mini">Nama kamu</div><div class="field"></div>
+      <div class="mini">Ucapan &amp; doa (opsional)</div><div class="field" style="height:60px"></div>
+      <div class="rel c"><span class="k m" style="top:0">3</span><span class="btn">Tempel balasan ♡</span></div>
+      <div class="rel" style="margin-top:22px;display:grid;gap:10px"><span class="k m" style="top:0">4</span>
+        <div class="bubble"><b>Dinda · Hadir</b>Selamat ya kalian berdua!</div>
+        <div class="bubble r"><b>Om Hendra · Hadir</b>Barakallah, semoga sakinah.</div>
+        <div class="bubble"><b>Tia · Belum bisa</b>Doa terbaik dari jauh ♡</div>
+      </div>
+    </div>
+    <div class="notes">
+      <span class="label">09 · RSVP + ucapan</span><h2>Stiker balasan</h2>
+      <ol>
+        <li><span class="k">1</span><div><p>Kehadiran sebagai dua stiker besar (radio). Terpilih: isian rose-soft, garis rose, miring -3°. Label teks tetap ada, tidak hanya warna.</p></div></li>
+        <li><span class="k">2</span><div><p>Jumlah tamu sebagai stiker angka 1–5+ (radio, 44 px area sentuh). Disembunyikan bila "Belum bisa".</p></div></li>
+        <li><span class="k">3</span><div><p>Kirim: tombol disabled saat mengirim. Berhasil → stiker hati menempel ke slot 9 dan gelembung tamu muncul di paling atas. Gagal → isian tetap, pesan + "Coba lagi". Demo: tidak terkirim, diberi label.</p></div></li>
+        <li><span class="k">4</span><div><p>Ucapan sebagai gelembung bicara bergantian kiri (putih) dan kanan (rose pucat). Nama · kehadiran. 6 pertama, lalu "Muat ucapan lainnya". Kosong → "Jadilah yang pertama menitipkan doa ♡".</p></div></li>
+      </ol>
+      <div class="data">tabel ucapan (submit/list via data-service)</div>
+    </div>
+  </section>
+
+  <!-- 10 Penutup -->
+  <section class="frame" id="f10">
+    <div class="phone backing c" style="min-height:560px">
+      <div class="rel" style="height:260px;margin-top:6px"><span class="k m" style="top:0">1</span>
+        <svg class="stk" style="position:absolute;width:56px;left:14px;top:10px;transform:rotate(-12deg)" viewBox="0 0 100 100"><use class="cut" href="#s-envelope"/><use href="#s-envelope"/></svg>
+        <svg class="stk" style="position:absolute;width:52px;left:84px;top:0;transform:rotate(8deg)" viewBox="0 0 100 100"><use class="cut" href="#s-bow"/><use href="#s-bow"/></svg>
+        <svg class="stk" style="position:absolute;width:50px;right:80px;top:6px;transform:rotate(-6deg)" viewBox="0 0 100 100"><use class="cut" href="#s-clock"/><use href="#s-clock"/></svg>
+        <svg class="stk" style="position:absolute;width:48px;right:16px;top:20px;transform:rotate(14deg)" viewBox="0 0 100 100"><use class="cut" href="#s-pin"/><use href="#s-pin"/></svg>
+        <svg class="stk" style="position:absolute;width:150px;left:76px;top:66px" viewBox="0 0 120 100"><use class="cut" href="#s-swans"/><use href="#s-swans"/></svg>
+        <svg class="stk" style="position:absolute;width:46px;left:12px;top:120px;transform:rotate(10deg)" viewBox="0 0 100 100"><use class="cut" href="#s-star"/><use href="#s-star"/></svg>
+        <svg class="stk" style="position:absolute;width:52px;right:12px;top:126px;transform:rotate(-10deg)" viewBox="0 0 100 100"><use class="cut" href="#s-camera"/><use href="#s-camera"/></svg>
+        <svg class="stk" style="position:absolute;width:50px;left:40px;top:196px;transform:rotate(-4deg)" viewBox="0 0 100 100"><use class="cut" href="#s-gift"/><use href="#s-gift"/></svg>
+        <svg class="stk" style="position:absolute;width:48px;right:48px;top:196px;transform:rotate(6deg)" viewBox="0 0 100 100"><use class="cut" href="#s-heart"/><use href="#s-heart"/></svg>
+      </div>
+      <div class="mini">Album kita sudah penuh</div>
+      <div class="hand" style="font-size:44px;line-height:1">Terima kasih</div>
+      <p style="font-size:13px;color:var(--muted);margin:6px 0 10px">Untuk setiap doa, senyum, dan kehadiranmu.</p>
+      <div class="hand" style="font-size:30px">Alya &amp; Raka</div>
+      <div class="rel" style="margin-top:12px"><span class="k m" style="top:0">2</span><span class="btn o">↺ Putar ulang</span></div>
+      <div class="mini" style="margin-top:18px">Dirangkai oleh Nirka Studio ↗</div>
+    </div>
+    <div class="notes">
+      <span class="label">10 · Penutup</span><h2>Album penuh</h2>
+      <ol>
+        <li><span class="k">1</span><div><p>Semua stiker yang terkumpul berkumpul jadi kolase di sekeliling angsa (posisi tetap per stiker, jadi kolase selalu rapi walau jumlahnya beda). Bila tamu melompat dan ada stiker yang terlewat, stikernya ditempel saat penutup terlihat, supaya album selalu penuh.</p></div></li>
+        <li><span class="k">2</span><div><p>"Putar ulang" mengosongkan album dan memutar pembuka lagi. Kredit ke <code>studio.html</code>.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Navigasi -->
+  <section class="frame" id="fn">
+    <div class="phone" style="height:560px">
+      <div class="ph-head"><div class="ph-slot"></div><div><span class="n">STIKER 5 / 9</span><span class="t">The wedding day</span></div></div>
+      <div class="bar w9"></div><div class="bar w8"></div><div class="bar w6"></div>
+      <div class="dim"></div>
+      <div class="sheet rel"><span class="k m" style="top:6px">1</span>
+        <div class="row between" style="margin-bottom:12px"><b class="hand" style="font-size:24px">Lembar stiker</b><span class="mini">4 / 9 terkumpul</span></div>
+        <div class="grid3">
+          <div><div class="ph-slot on"><svg class="stk" viewBox="0 0 100 100"><use class="cut" href="#s-envelope"/><use href="#s-envelope"/></svg></div><div class="mini">Sapaan</div></div>
+          <div><div class="ph-slot on"><svg class="stk" viewBox="0 0 100 100"><use class="cut" href="#s-bow"/><use href="#s-bow"/></svg></div><div class="mini">Kutipan</div></div>
+          <div><div class="ph-slot on"><svg class="stk" viewBox="0 0 120 100"><use class="cut" href="#s-swans"/><use href="#s-swans"/></svg></div><div class="mini">Pasangan</div></div>
+          <div><div class="ph-slot on"><svg class="stk" viewBox="0 0 100 100"><use class="cut" href="#s-clock"/><use href="#s-clock"/></svg></div><div class="mini">Mundur</div></div>
+          <div><div class="ph-slot" style="border-color:var(--rose)"></div><div class="mini" style="color:var(--rose)">Acara ●</div></div>
+          <div><div class="ph-slot"></div><div class="mini">Cerita</div></div>
+          <div><div class="ph-slot"></div><div class="mini">Galeri</div></div>
+          <div><div class="ph-slot"></div><div class="mini">Hadiah</div></div>
+          <div><div class="ph-slot"></div><div class="mini">RSVP</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="notes">
+      <span class="label">Navigasi ponsel</span><h2>Lembar stiker koleksi</h2>
+      <ol><li><span class="k">1</span><div><p>Tombol "4 / 9" membuka bottom sheet (dialog, fokus terkunci, Esc/geser turun untuk tutup). Stiker terkumpul berwarna, yang belum masih garis putus, bagian aktif bergaris rose. Ketuk untuk melompat; sheet menutup. Jumlah slot mengikuti bagian yang ada datanya.</p><p>Tombol mengambang muncul setelah sampul dibuka dan bergeser ke atas saat keyboard formulir RSVP terbuka, supaya tidak menutupi input.</p></div></li></ol>
+    </div>
+  </section>
+
+  <!-- Desktop -->
+  <section class="frame" id="fd" style="grid-template-columns:1fr">
+    <div>
+      <span class="label">Desktop ≥ 1024 px</span><h2>Panel kiri: album stiker (pola Laras)</h2>
+      <div class="desk">
+        <div class="left">
+          <div class="mini">The wedding of</div>
+          <div class="hand" style="font-size:64px;line-height:.95">Alya &amp; Raka</div>
+          <div class="mini" style="margin-top:8px;color:var(--ink)">Minggu · 20 Desember 2026 · untuk Bapak/Ibu/Saudara/i</div>
+          <div class="album">
+            <div><div class="ph-slot on"><svg class="stk" viewBox="0 0 100 100"><use class="cut" href="#s-envelope"/><use href="#s-envelope"/></svg></div><div class="cap">Sapaan</div></div>
+            <div><div class="ph-slot on"><svg class="stk" viewBox="0 0 100 100"><use class="cut" href="#s-bow"/><use href="#s-bow"/></svg></div><div class="cap">Kutipan</div></div>
+            <div><div class="ph-slot on"><svg class="stk" viewBox="0 0 120 100"><use class="cut" href="#s-swans"/><use href="#s-swans"/></svg></div><div class="cap">Pasangan</div></div>
+            <div><div class="ph-slot on"><svg class="stk" viewBox="0 0 100 100"><use class="cut" href="#s-clock"/><use href="#s-clock"/></svg></div><div class="cap">Mundur</div></div>
+            <div><div class="ph-slot" style="border-color:var(--rose)"></div><div class="cap" style="color:var(--rose)">Acara</div></div>
+            <div><div class="ph-slot"></div><div class="cap">Cerita</div></div>
+            <div><div class="ph-slot"></div><div class="cap">Galeri</div></div>
+            <div><div class="ph-slot"></div><div class="cap">Hadiah</div></div>
+            <div><div class="ph-slot"></div><div class="cap">RSVP</div></div>
+          </div>
+          <div class="row" style="position:absolute;left:34px;bottom:24px;right:34px;justify-content:space-between"><span class="mini">N° 02 · Romantic Doodle</span><span class="mini">4 / 9 stiker terkumpul</span></div>
+          <svg class="stk" style="position:absolute;right:40px;top:40px;width:170px;transform:rotate(4deg)" viewBox="0 0 120 100"><use class="cut" href="#s-swans"/><use href="#s-swans"/></svg>
+        </div>
+        <div class="right">
+          <div class="ph-head"><div class="ph-slot"></div><div><span class="n">STIKER 5 / 9</span><span class="t" style="font-size:26px">The wedding day</span></div></div>
+          <div class="card" style="margin-bottom:10px"><div class="bar w8"></div><div class="bar w6"></div><div class="bar w9"></div></div>
+          <div class="card" style="margin-bottom:10px"><div class="bar w8"></div><div class="bar w6"></div></div>
+          <div class="card"><div class="bar w8"></div><div class="bar w4"></div></div>
+        </div>
+      </div>
+      <div class="notes" style="margin-top:18px;max-width:900px">
+        <p>Kolom kanan <code>clamp(420px, 34vw, 520px)</code> dengan scroll sendiri; panel kiri tetap. Album di kiri menggantikan lembar stiker ponsel: slot terisi saat bagian terbaca, klik slot untuk melompat (tombol dengan label). Tidak ada tombol mengambang di desktop; musik berupa stiker di pojok kanan bawah kolom kanan. Sebelum dibuka, sampul lembar stiker memenuhi seluruh layar; setelah kelupas, stiker angsa terbang ke panel kiri.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ritme -->
+  <section class="frame" id="fr" style="grid-template-columns:1fr">
+    <div>
+      <span class="label">Ritme, gerak, dan kondisi</span><h2>Batas yang dijaga</h2>
+      <table class="table">
+        <tr><th>Hal</th><th>Aturan</th></tr>
+        <tr><td>Jarak antarbagian</td><td>64–80 px; tiap halaman album dipisah garis bergelombang tipis, bukan ornamen besar.</td></tr>
+        <tr><td>Tempel stiker</td><td>Pemicu: bagian ±40% terlihat. 350–450 ms, sekali. Maks satu stiker bergerak bersamaan.</td></tr>
+        <tr><td>Kelupas pembuka</td><td>2–3 dtk, "Lewati" selalu ada, aset gagal → langsung ke isi.</td></tr>
+        <tr><td>Reduced motion</td><td>Tanpa kelupas, tempel, dan garis tergambar; stiker langsung di slot.</td></tr>
+        <tr><td>Bagian kosong</td><td>Hilang dari halaman, lembar stiker, dan album; nomor "x / n" dihitung ulang.</td></tr>
+        <tr><td>Memuat / tidak ditemukan</td><td>Stiker pita bergoyang + teks; ID tidak ditemukan → pesan + "Coba lagi", tidak pernah data contoh.</td></tr>
+        <tr><td>Sentuh &amp; fokus</td><td>Target ≥ 44 px, fokus terlihat (outline rose 3 px), stiker dekoratif <code>aria-hidden</code>.</td></tr>
+        <tr><td>Lebar</td><td>360 / 390 / 768 / 1024 / 1440 px tanpa scroll horizontal; rotasi stiker tidak boleh keluar kolom.</td></tr>
+      </table>
+    </div>
+  </section>
+</div>
+</body>
+</html>
