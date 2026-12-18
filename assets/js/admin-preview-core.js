@@ -5,7 +5,7 @@
   const TEMPLATES = Object.freeze(Object.fromEntries([
     ...['Sekar','Special 03','Special 03 (Premium)','Elegant Gold','Nusantara Heritage','Floral Romance','Bold Contemporary'].map(key => [key,'invitation-sekar']),
     ...['Warta','Special 04','Special 04 (No Photo)','Special 04 (Editorial Minimal)','Minimalist Modern'].map(key => [key,'invitation-warta']),
-    ['Special 05 (Romantic Doodle)','invitation-special-05'],
+    ['Special 05 (Romantic Doodle)','invitation-romantic'],
     ['Kala','invitation-kala'], ['Laras','invitation-laras'], ['Jejak','invitation-jejak'], ['Rilisan','invitation-rilisan'], ['Teduh','invitation-teduh']
   ]));
   const folderFor = template => Object.hasOwn(TEMPLATES,template) ? TEMPLATES[template] : null;

@@ -9,4 +9,4 @@ Template foto editorial Nirka Studio. Jalankan server statis dari root repo (mis
 
 Baca [desain](../docs/kala-design.md) dan [PRD](../docs/kala-PRD.md) untuk kontrak, batas integrasi dan hasil validasi. Foto Unsplash di data.json hanya contoh demo. Hosting belum dilakukan.
 
-Pemeriksaan dari root: `node --test tests/*.test.cjs invitation-special-05/data-service.test.mjs invitation-kala/contracts.test.mjs`.
+Pemeriksaan dari root: `node --test tests/*.test.cjs invitation-romantic/data-service.test.mjs invitation-kala/contracts.test.mjs`.

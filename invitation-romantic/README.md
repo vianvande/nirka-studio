@@ -2,7 +2,7 @@
 
 Undangan pernikahan N° 02 (dulu **Special 05**) yang dibaca seperti **mengisi album stiker**. Dibangun ulang pada 18 Desember 2026 dengan konsep **Lembar Stiker**. Vibe lamanya tetap: mint pucat, rose, angsa berpasangan, pita, hati, tulisan tangan. Eksekusinya baru: ornamen berupa stiker SVG die-cut, tata letak lebih lega, dan setiap bagian yang dibaca menempelkan satu stiker ke album. Brief: `../docs/romantic-doodle-design.md` · moodboard `../docs/romantic-doodle-moodboard.html` · wireframe `../docs/romantic-doodle-wireframe.html`.
 
-Jalankan static HTTP server dari root repo, lalu buka `/invitation-special-05/index.html`.
+Jalankan static HTTP server dari root repo, lalu buka `/invitation-romantic/index.html`.
 
 - Demo tanpa foto: tanpa `id`, memakai `data.json` contoh. RSVP hanya tampil di tab itu, tidak dikirim.
 - Demo dengan foto: `?demo=photos` (`data-photos.json`, foto contoh di `assets/demo/`). Banner demo punya tautan untuk berpindah versi.
@@ -12,7 +12,7 @@ Jalankan static HTTP server dari root repo, lalu buka `/invitation-special-05/in
 - Pratinjau admin di browser: `?id=<orderId>&preview=local` (dari `ns_pesanan` di localStorage). Preview draf admin memakai `NirkaDraftPreview` dan tidak mengirim RSVP.
 - Generator tautan tamu WhatsApp: `generator.html`. Halaman studio: `studio.html`.
 
-Nama template di admin tetap `Special 05 (Romantic Doodle)` dan folder tetap `invitation-special-05/`, jadi pesanan lama, `?design=romantic`, invoice, dan tautan tamu tidak berubah.
+Nama template di admin tetap `Special 05 (Romantic Doodle)`, jadi pesanan lama, `?design=romantic`, dan invoice tidak berubah. Folder pindah dari `invitation-special-05/` ke `invitation-romantic/` (18 Desember 2026). `invitation-special-05/index.html` sekarang hanya mengalihkan ke folder baru dengan query dan hash tetap, jadi tautan tamu lama masih jalan.
 
 ## Susunan
 
@@ -46,8 +46,8 @@ Bagian tanpa data (kutipan, hitung mundur, acara, cerita, galeri, hadiah) hilang
 ## Verifikasi
 
 ```sh
-node --test invitation-special-05/data-service.test.mjs invitation-special-05/contracts.test.mjs
-node --check invitation-special-05/script.js
+node --test invitation-romantic/data-service.test.mjs invitation-romantic/contracts.test.mjs
+node --check invitation-romantic/script.js
 ```
 
 Skema Supabase, RLS, dan penyimpanan end-to-end di produksi belum diverifikasi dari template ini; uji dengan pesanan uji sebelum dipublikasikan.

@@ -1,6 +1,6 @@
 # Romantic Doodle v2 — Lembar Stiker · Design Brief
 
-Status: dibangun 18 Desember 2026 di `invitation-special-05/` (nama dan folder tetap). Brief, moodboard, dan wireframe v1 dibuat di hari yang sama. Arah dipilih user: konsep **A. Lembar Stiker**, dengan syarat **vibe tetap sama** seperti Romantic Doodle sekarang. Yang dibuat lebih modern hanya cara eksekusinya. Moodboard dan wireframe berupa HTML lokal (Figma sedang tidak dipakai): `docs/romantic-doodle-moodboard.html` dan `docs/romantic-doodle-wireframe.html`. Brief lama tetap di `docs/special-05-design.md` sebagai referensi kontrak data dan kondisi UI.
+Status: dibangun 18 Desember 2026 di `invitation-special-05/`, lalu foldernya dipindah ke `invitation-romantic/` (folder lama hanya mengalihkan). Brief, moodboard, dan wireframe v1 dibuat di hari yang sama. Arah dipilih user: konsep **A. Lembar Stiker**, dengan syarat **vibe tetap sama** seperti Romantic Doodle sekarang. Yang dibuat lebih modern hanya cara eksekusinya. Moodboard dan wireframe berupa HTML lokal (Figma sedang tidak dipakai): `docs/romantic-doodle-moodboard.html` dan `docs/romantic-doodle-wireframe.html`. Brief lama tetap di `docs/special-05-design.md` sebagai referensi kontrak data dan kondisi UI.
 
 Romantic Doodle (N° 02) tetap undangan yang **manis, hangat, dan romantis seperti scrapbook pasangan**: mint pucat, rose, angsa berpasangan, pita, hati, bunga, dan tulisan tangan. Bedanya, undangan sekarang dibaca seperti **mengisi album stiker**. Setiap bagian yang dibaca menempelkan satu stiker ke album. Di akhir, album penuh dan menjadi kolase kenangan pasangan.
 
@@ -106,7 +106,7 @@ Foto pasangan dan galeri dipotong dengan `clip-path`/mask bentuk organik (lima b
 ## 9. Integrasi (tahap build)
 
 - Kontrak data, `data-service.mjs` (demo / `?id=` / `preview=local`, RSVP, parser rekening, zona waktu), dan tesnya dipertahankan.
-- Nama tetap **Romantic Doodle** kecuali user memilih nama baru. Bila nama tetap, folder `invitation-special-05/` tetap dipakai sehingga admin, order (`?design=romantic`), invoice, dan tautan lama tidak berubah. Bila diganti, ikuti pola Warta: folder baru, folder lama hanya mengalihkan dengan query dan hash.
+- Nama tetap **Romantic Doodle** kecuali user memilih nama baru. Folder sekarang `invitation-romantic/`; `invitation-special-05/` mengalihkan ke sana sehingga admin, order (`?design=romantic`), invoice, dan tautan lama tidak berubah. Bila diganti, ikuti pola Warta: folder baru, folder lama hanya mengalihkan dengan query dan hash.
 - Tambahkan `studio.html`, `generator.html`, dan `contracts.test.mjs` seperti template lain; perbarui README, kartu homepage/order (memakai stiker SVG baru), dan katalog di template lain.
 
 ## 10. Kriteria selesai
