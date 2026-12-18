@@ -53,9 +53,10 @@ h1 em, h2 em { font-family: var(--accent); font-style: italic; font-weight: 400;
 .header { position: sticky; top: 0; z-index: 50; background: rgba(255, 248, 236, .94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 2px solid var(--ink); }
 .header-inner { max-width: 1280px; margin: 0 auto; padding: 0 var(--inset); height: var(--header); display: flex; align-items: center; justify-content: space-between; gap: 20px; }
 .brand { display: inline-flex; align-items: center; text-decoration: none; font: 800 24px/1 var(--display); letter-spacing: -.06em; }
-.brand-sun { width: 26px; height: 26px; margin-left: 2px; }
+.brand-sun { width: 30px; height: 30px; margin: 0 0 0 3px; overflow: visible; }
 .brand small { font: 500 11px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-left: 8px; }
-.brand:hover .brand-sun { animation: spin 6s linear infinite; transform-origin: 50% 50%; }
+.brand:hover .brand-sun { animation: rise .7s var(--bounce); }
+@keyframes rise { 0% { transform: translateY(0); } 40% { transform: translateY(-5px); } 100% { transform: translateY(0); } }
 .back-home { font-weight: 600; font-size: 15px; text-decoration: none; padding: 8px 0; }
 .back-home:hover { text-decoration: underline; text-decoration-color: var(--sun); text-decoration-thickness: 3px; text-underline-offset: 6px; }
 @keyframes spin { to { transform: rotate(360deg); } }
@@ -174,7 +175,7 @@ h1 em, h2 em { font-family: var(--accent); font-style: italic; font-weight: 400;
 /* Footer */
 .footer { background: var(--ink); color: #e2d6c4; padding: 36px 0 44px; border-top: 2px solid var(--ink); }
 .footer-inner { display: grid; grid-template-columns: auto 1fr auto; gap: 14px 32px; align-items: center; }
-.footer .brand { color: var(--cream); font-size: 22px; }
+.footer .brand { color: var(--cream); font-size: 22px; --sun-line: #fff8ec; }
 .footer .brand small { color: var(--muted-dark); }
 .footer nav { display: flex; gap: 22px; flex-wrap: wrap; }
 .footer nav a { text-decoration: none; font-weight: 600; }
