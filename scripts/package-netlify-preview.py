@@ -10,12 +10,13 @@ if OUT.exists():
 OUT.mkdir(parents=True)
 def copy(relative):
  src=ROOT/relative;dst=OUT/relative;dst.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(src,dst)
-for f in ['index.html','order.html','assets/css/home.css','assets/css/order.css','assets/js/home.js','assets/js/order.js']:copy(f)
+for f in ['index.html','order.html','assets/css/home.css','assets/css/order.css','assets/js/home.js','assets/js/koleksi-data.js','assets/js/order.js']:copy(f)
+for f in (ROOT/'assets/koleksi').glob('*.webp'):copy(f.relative_to(ROOT))
 for f in (ROOT/'assets/brand').iterdir():
  if f.suffix.lower() in {'.webp','.svg','.ico'} or f.name in {'social-preview.png','apple-touch-icon.png','favicon-16.png','favicon-32.png'}:copy(f.relative_to(ROOT))
 for f in (ROOT/'assets/images').rglob('*'):
  if f.is_file():copy(f.relative_to(ROOT))
-folders=['invitation-sekar','invitation-special-04','invitation-romantic','invitation-kala','invitation-laras','invitation-jejak','invitation-rilisan','invitation-teduh']
+folders=['invitation-warta','invitation-sekar','invitation-special-04','invitation-romantic','invitation-kala','invitation-laras','invitation-jejak','invitation-rilisan','invitation-teduh']
 for folder in folders:
  for f in (ROOT/folder).rglob('*'):
   if not f.is_file():continue
