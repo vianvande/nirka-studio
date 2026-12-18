@@ -8,7 +8,7 @@ const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
 const html = read('./index.html');
 
 test('the admin name and folder stay the same, so old orders and links keep working', () => {
-  assert.equal(preview.folderFor('Special 05 (Romantic Doodle)'), 'invitation-special-05');
+  assert.equal(preview.folderFor('Special 05 (Romantic Doodle)'), 'invitation-romantic');
   assert.match(read('../assets/js/order.js'), /romantic: \{ name: 'Romantic Doodle'/);
 });
 
@@ -63,7 +63,13 @@ test('the opening page has a photo and a photo-free version; demo photos are onl
   const photos = JSON.parse(read('./data-photos.json'));
   assert.ok(photos.cover && existsSync(new URL('./' + photos.cover, import.meta.url)));
   const { resolveDemoAssets } = await import('./data-service.mjs');
-  const resolved = resolveDemoAssets(photos, 'http://localhost/invitation-special-05/index.html');
-  assert.equal(resolved.cover, 'http://localhost/invitation-special-05/assets/demo/cover.webp');
+  const resolved = resolveDemoAssets(photos, 'http://localhost/invitation-romantic/index.html');
+  assert.equal(resolved.cover, 'http://localhost/invitation-romantic/assets/demo/cover.webp');
   assert.ok(resolved.gallery.every(src => src.startsWith('http://localhost/')));
+});
+
+test('the old invitation-special-05 folder only forwards to invitation-romantic, keeping query and hash', () => {
+  const old = readFileSync(new URL('../invitation-special-05/index.html', import.meta.url), 'utf8');
+  assert.match(old, /location\.replace\('\.\.\/invitation-romantic\/index\.html' \+ location\.search \+ location\.hash\)/);
+  assert.doesNotMatch(old, /<link rel="stylesheet"|data\.json/);
 });

@@ -15,7 +15,7 @@ for f in (ROOT/'assets/brand').iterdir():
  if f.suffix.lower() in {'.webp','.svg','.ico'} or f.name in {'social-preview.png','apple-touch-icon.png','favicon-16.png','favicon-32.png'}:copy(f.relative_to(ROOT))
 for f in (ROOT/'assets/images').rglob('*'):
  if f.is_file():copy(f.relative_to(ROOT))
-folders=['invitation-sekar','invitation-special-04','invitation-special-05','invitation-kala','invitation-laras','invitation-jejak','invitation-rilisan','invitation-teduh']
+folders=['invitation-sekar','invitation-special-04','invitation-romantic','invitation-kala','invitation-laras','invitation-jejak','invitation-rilisan','invitation-teduh']
 for folder in folders:
  for f in (ROOT/folder).rglob('*'):
   if not f.is_file():continue
@@ -34,6 +34,8 @@ for folder in folders:
   (OUT/folder/filename).write_text(json.dumps(data,ensure_ascii=False,indent=2),encoding='utf-8')
 # Old Special 03 links forward to Sekar.
 copy('invitation-special-03/index.html')
+# Old Special 05 links forward to invitation-romantic.
+copy('invitation-special-05/index.html')
 for path in OUT.rglob('*.html'):
  s=path.read_text(encoding='utf-8-sig')
  s=re.sub(r'<link\s+rel="canonical"[^>]*>','',s)
