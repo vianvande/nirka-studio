@@ -1,5 +1,5 @@
 {
-  "id": "DEMO-AWANG-PHOTOS",
+  "id": "DEMO-DREAMY",
   "pria": "Raka Mahendra",
   "wanita": "Nadia Kirana",
   "priaFather": "Bapak Surya Mahendra",
@@ -17,31 +17,22 @@
   "stories": [
     {
       "title": "Yogyakarta · 2019",
-      "desc": "Kami bertemu di gerbong kereta yang sama, berebut stopkontak terakhir, lalu berbagi cerita sampai stasiun tujuan.",
-      "photo": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1800&q=85"
+      "desc": "Kami bertemu di gerbong kereta yang sama, berebut stopkontak terakhir, lalu berbagi cerita sampai stasiun tujuan."
     },
     {
       "title": "Jakarta · 2021",
-      "desc": "Kota yang sibuk mengajarkan kami meluangkan waktu untuk makan malam sederhana setiap Jumat, apa pun yang terjadi.",
-      "photo": "https://images.unsplash.com/photo-1532712938310-34cb3982ef74?auto=format&fit=crop&w=1200&q=85"
+      "desc": "Kota yang sibuk mengajarkan kami meluangkan waktu untuk makan malam sederhana setiap Jumat, apa pun yang terjadi."
     },
     {
       "title": "Labuan Bajo · 2024",
-      "desc": "Di tepi pantai, Raka memberanikan diri bertanya. Nadia langsung mengangguk sebelum kalimatnya selesai.",
-      "photo": "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1200&q=85"
+      "desc": "Di tepi pantai, Raka memberanikan diri bertanya. Nadia langsung mengangguk sebelum kalimatnya selesai."
     },
     {
       "title": "Bandung · 2027",
-      "desc": "Kini kami melangkah ke babak yang paling kami nanti, dan kami ingin kamu ada di sana.",
-      "photo": "https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=1200&q=85"
+      "desc": "Kini kami melangkah ke babak yang paling kami nanti, dan kami ingin kamu ada di sana."
     }
   ],
-  "gallery": [
-    "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1800&q=85",
-    "https://images.unsplash.com/photo-1532712938310-34cb3982ef74?auto=format&fit=crop&w=1200&q=85",
-    "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1200&q=85",
-    "https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=1200&q=85"
-  ],
+  "gallery": [],
   "giftBank": "",
   "giftAcc": [
     {
@@ -108,7 +99,7 @@
       "created_at": "2026-12-04T09:00:00Z"
     }
   ],
-  "cover": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1800&q=85",
-  "wanitaPhoto": "assets/demo/wanita.webp",
-  "priaPhoto": "assets/demo/pria.webp"
+  "cover": "",
+  "wanitaPhoto": "",
+  "priaPhoto": ""
 }

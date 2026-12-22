@@ -1,6 +1,6 @@
-import { loadOrder, request, arrayValue, accountsFor, imageURL, audioURL, eventTimestamp } from './data-service.mjs?v=16';
+import { loadOrder, request, arrayValue, accountsFor, imageURL, audioURL, eventTimestamp } from './data-service.mjs?v=17';
 
-/* Awang: undangan berbentuk mimpi. Pintu dibuka sekali di depan; setelah itu tiap ruang adalah pulau di langit yang digeser.
+/* Dreamy: undangan berbentuk mimpi. Pintu dibuka sekali di depan; setelah itu tiap ruang adalah pulau di langit yang digeser.
    Semua isi ada di HTML; adegan 3D (scene.mjs) dimuat menyusul dan boleh gagal. */
 
 const $ = id => document.getElementById(id);
@@ -49,8 +49,8 @@ function readEvents() {
 }
 function calendarFile() {
   const stamp = v => new Date(v).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''), esc = v => text(v).replace(/[\\;,]/g, m => '\\' + m).replace(/\r?\n/g, '\\n');
-  const couple = `${shortName(data.pria)} & ${shortName(data.wanita)}`, body = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Nirka Studio//Awang//ID'];
-  for (const e of events.filter(e => e.start)) body.push('BEGIN:VEVENT', `UID:${e.start}-${e.kind}@awang.nirka`, 'DTSTAMP:' + stamp(Date.now()), 'DTSTART:' + stamp(e.start), 'DTEND:' + stamp(e.end), 'SUMMARY:' + esc(`${e.title} ${couple}`), 'LOCATION:' + esc(e.place), 'END:VEVENT');
+  const couple = `${shortName(data.pria)} & ${shortName(data.wanita)}`, body = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Nirka Studio//Dreamy//ID'];
+  for (const e of events.filter(e => e.start)) body.push('BEGIN:VEVENT', `UID:${e.start}-${e.kind}@dreamy.nirka`, 'DTSTAMP:' + stamp(Date.now()), 'DTSTART:' + stamp(e.start), 'DTEND:' + stamp(e.end), 'SUMMARY:' + esc(`${e.title} ${couple}`), 'LOCATION:' + esc(e.place), 'END:VEVENT');
   return URL.createObjectURL(new Blob([[...body, 'END:VCALENDAR'].join('\r\n')], { type: 'text/calendar' }));
 }
 function showEvent(i) { // satu alarm menyala, jam 3D mengikuti
@@ -68,7 +68,7 @@ function renderEvents() {
     info.append(el('span', 'alarm-title', e.title), el('strong', from ? 'clock' : 'clock words', from || e.jam || 'Jam menyusul')); const until = from ? (to ? `sampai ${to} ${e.zone}` : e.zone) : ''; if (until) info.append(el('span', 'soft', until));
     head.append(info, el('span', 'switch')); body.id = 'alarm-' + e.kind; head.setAttribute('aria-controls', body.id);
     if (e.place) { body.append(el('p', 'place', e.place)); const map = el('a', 'btn', 'Buka peta'); map.target = '_blank'; map.rel = 'noopener noreferrer'; map.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(e.place); acts.append(map); }
-    if (file) { const save = el('a', 'btn ghost', 'Simpan ke kalender'); save.href = file; save.download = 'acara-awang.ics'; acts.append(save); }
+    if (file) { const save = el('a', 'btn ghost', 'Simpan ke kalender'); save.href = file; save.download = 'acara-dreamy.ics'; acts.append(save); }
     body.append(acts); card.append(head, body); $('alarms').append(card);
   });
   showEvent(0); return true;
@@ -262,7 +262,7 @@ function bindRooms(has) {
 async function loadStage() {
   try {
     if (params.get('3d') === '0') throw new Error('Dimatikan lewat tautan.');
-    const { createStage } = await import('./scene.mjs?v=16');
+    const { createStage } = await import('./scene.mjs?v=17');
     const made = await createStage({ canvas: $('scene'), guest: 'Untuk ' + (guest || 'kamu'), names: [data.pria, data.wanita], portraits: portraits().length > 0, steps: stories.map(s => s.short), gallery: photos, calm,
       onPick(kind, i) { if (busy && kind !== 'lost') return; if (kind === 'door' && current === 'depan') go(rooms[0]); if (kind === 'step') showStory(i); if (kind === 'photo') openPhoto(i); if (kind === 'wish') popWish(i); if (kind === 'music') toggleMusic(); if (kind === 'lost') { stage = null; document.body.classList.replace('has3d', 'no3d'); } } });
     while (busy) await wait(50);
@@ -280,7 +280,7 @@ function demoOptions() { // hanya di halaman contoh: pilih tampilan dengan atau 
 async function boot() {
   $('retry-load').addEventListener('click', () => location.reload());
   try { ({ data, mode } = await loadOrder(params)); } catch (error) { $('load-message').textContent = error.message || 'Undangan belum bisa dimuat.'; $('retry-load').hidden = false; return; }
-  data ||= {}; document.title = `${shortName(data.pria)} & ${shortName(data.wanita)} · Awang`;
+  data ||= {}; document.title = `${shortName(data.pria)} & ${shortName(data.wanita)} · Dreamy`;
   renderNames(); renderPeople(); const has = { acara: renderEvents(), cerita: renderStories(), galeri: renderGallery(), hadiah: renderGifts() };
   wishes = arrayValue(data.ucapan).filter(w => w && text(w.message)); bindWishes(); renderWishes(); bindRsvp(); setupMusic(); demoOptions(); $('made-by').href = 'studio.html' + location.search;
   bindRooms(has); if (mode === 'live') void fetchWishes();

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Awang: studi Padang 3D</title>
+<title>Dreamy: studi Padang 3D</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&family=Elsie+Swash+Caps:wght@900&display=swap" rel="stylesheet">
@@ -42,9 +42,9 @@
 
 <script>
   // Tanpa WebGL atau tanpa modul 3D, tombol tetap membuka info acara.
-  window.awang = { enter() { document.body.classList.add('going', 'inside'); }, leave() { document.body.classList.remove('going', 'inside'); } };
-  document.getElementById('go').onclick = () => window.awang.enter();
-  document.getElementById('back').onclick = () => window.awang.leave();
+  window.dreamy = { enter() { document.body.classList.add('going', 'inside'); }, leave() { document.body.classList.remove('going', 'inside'); } };
+  document.getElementById('go').onclick = () => window.dreamy.enter();
+  document.getElementById('back').onclick = () => window.dreamy.leave();
 </script>
 <script type="module">
 import * as THREE from 'three';
@@ -273,14 +273,14 @@ function draw(now) {
   at.lerpVectors(look, insideLook, f); camera.lookAt(at);
   renderer.render(scene, camera);
 }
-window.awang = { enter() { goal = 1; document.body.classList.add('going'); }, leave() { goal = 0; } };
+window.dreamy = { enter() { goal = 1; document.body.classList.add('going'); }, leave() { goal = 0; } };
 const ray = new THREE.Raycaster(), pt = new THREE.Vector2();
 let down = [0, 0];
 canvas.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; });
 canvas.addEventListener('click', e => {
   if (Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 10) return;
   pt.set(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2); ray.setFromCamera(pt, camera);
-  if (ray.intersectObject(door, true).length) window.awang.enter();
+  if (ray.intersectObject(door, true).length) window.dreamy.enter();
 });
 resize();
 renderer.compileAsync(scene, camera).then(() => { requestAnimationFrame(draw); requestAnimationFrame(() => requestAnimationFrame(() => { document.body.classList.add('ready'); window.__ready = performance.now(); })); });

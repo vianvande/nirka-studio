@@ -7,14 +7,14 @@ const read=path=>readFileSync(new URL(path,import.meta.url),'utf8');
 test('demo data is fictional: no RSVP deadline, sample banks, photos only in the photo demo',()=>{
  for (const file of ['data.json','data-photos.json']) {
   const data=JSON.parse(read('./'+file));
-  assert.match(data.id,/^DEMO-AWANG/); assert.equal('rsvpDeadline' in data,false);
+  assert.match(data.id,/^DEMO-DREAMY/); assert.equal('rsvpDeadline' in data,false);
   for (const account of accountsFor(data)) assert.match(account.bank,/Contoh/);
  }
  const plain=JSON.parse(read('./data.json')); assert.deepEqual([plain.gallery,plain.cover,plain.priaPhoto,plain.wanitaPhoto],[[],'','','']);
  assert.ok(JSON.parse(read('./data-photos.json')).gallery.length>0);
 });
 
-test('missing Awang orders never fall back to demo or unrelated local orders',async()=>{
+test('missing Dreamy orders never fall back to demo or unrelated local orders',async()=>{
  const original=globalThis.fetch;
  try {
   globalThis.fetch=async()=>({ok:true,json:async()=>[]});
@@ -32,7 +32,7 @@ test('failed RSVP save rejects; event timezone and empty gifts are explicit',asy
 });
 
 test('RSVP is only sent for live orders and the invitation never depends on 3D',()=>{
- const script=read('./awang.mjs');
+ const script=read('./dreamy.mjs');
  assert.match(script,/if \(mode === 'live'\) await request\('ucapan'/);
  assert.match(script,/await import\('\.\/scene\.mjs/); assert.doesNotMatch(script,/^import .*scene\.mjs/m);
  assert.match(script,/nirka-preview-pause/); assert.doesNotMatch(script,/innerHTML = [^;]*\$\{/);
@@ -41,7 +41,7 @@ test('RSVP is only sent for live orders and the invitation never depends on 3D',
 
 test('Nirka Studio page is separate and keeps the invitation query',()=>{
  assert.match(read('./index.html'),/id="made-by" href="studio\.html"/);
- const studio=read('./studio.html'); assert.match(studio,/order\.html\?design=awang/); assert.match(studio,/'index\.html' \+ location\.search/);
+ const studio=read('./studio.html'); assert.match(studio,/order\.html\?design=dreamy/); assert.match(studio,/'index\.html' \+ location\.search/);
 });
 
 test('demo offers both photo versions; live orders never load demo photos',async()=>{
@@ -53,12 +53,12 @@ test('demo offers both photo versions; live orders never load demo photos',async
  } finally { globalThis.fetch=original; }
 });
 
-test('Awang is offered on the homepage, order page and admin, and ships in the Netlify package',()=>{
- assert.match(read('../assets/js/koleksi-data.js'),/id: 'awang'.*demo: 'invitation-awang\/index\.html'/);
- assert.match(read('../admin.html'),/<option value="Awang">/); assert.match(read('../admin.html'),/tmplName === 'Awang'\) return 'invitation-awang'/);
- for (const file of ['../assets/js/admin-preview-core.js','../assets/js/admin-preview-runtime.js','../scripts/package-netlify-preview.py']) assert.match(read(file),/'invitation-awang'/);
+test('Dreamy is offered on the homepage, order page and admin, and ships in the Netlify package',()=>{
+ assert.match(read('../assets/js/koleksi-data.js'),/id: 'dreamy'.*demo: 'invitation-dreamy\/index\.html'/);
+ assert.match(read('../admin.html'),/<option value="Dreamy">/); assert.match(read('../admin.html'),/tmplName === 'Dreamy'\) return 'invitation-dreamy'/);
+ for (const file of ['../assets/js/admin-preview-core.js','../assets/js/admin-preview-runtime.js','../scripts/package-netlify-preview.py']) assert.match(read(file),/'invitation-dreamy'/);
 });
 
 test('the groom always comes first',()=>{
- const script=read('./awang.mjs'); assert.match(script,/\[\[data\.pria, 'Putra'/); assert.doesNotMatch(script,/data\.wanita\)\} & /);
+ const script=read('./dreamy.mjs'); assert.match(script,/\[\[data\.pria, 'Putra'/); assert.doesNotMatch(script,/data\.wanita\)\} & /);
 });

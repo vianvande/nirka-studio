@@ -1,4 +1,4 @@
-/* Awang: adegan 3D. Satu renderer untuk padang (depan dan penutup) dan pulau tiap ruang.
+/* Dreamy: adegan 3D. Satu renderer untuk padang (depan dan penutup) dan pulau tiap ruang.
    Hanya grup yang sedang aktif yang digambar. Isi undangan tidak pernah bergantung pada berkas ini. */
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';

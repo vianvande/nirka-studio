@@ -1,17 +1,17 @@
-# Awang: Design Brief
+# Dreamy: Design Brief
 
-Status: disetujui dan tersambung ke situs, 22 Desember 2026. Mempelai pria selalu tampil lebih dulu. Arah dipilih user: tema Soft Girl/Dreamcore pastel, konsep **Awang**, suasana **Padang**, adegan 3D, pelangi diganti pulau melayang. Revisi v2 dari user: tampilan halaman dalam diganti, dan pintu tidak lagi dibuka di setiap perpindahan. Wireframe menggambarkan v1.
+Status: disetujui dan tersambung ke situs, 22 Desember 2026. Mempelai pria selalu tampil lebih dulu. Arah dipilih user: tema Soft Girl/Dreamcore pastel, konsep **Dreamy**, suasana **Padang**, adegan 3D, pelangi diganti pulau melayang. Revisi v2 dari user: tampilan halaman dalam diganti, dan pintu tidak lagi dibuka di setiap perpindahan. Wireframe menggambarkan v1.
 
-- Moodboard: `docs/awang-moodboard.html`
-- Studi adegan 3D: `docs/awang-padang-3d.html`
-- Wireframe interaktif: `docs/awang-wireframe.html`
-- Prototipe: `invitation-awang/` (lihat README di dalamnya)
+- Moodboard: `docs/dreamy-moodboard.html`
+- Studi adegan 3D: `docs/dreamy-padang-3d.html`
+- Wireframe interaktif: `docs/dreamy-wireframe.html`
+- Prototipe: `invitation-dreamy/` (lihat README di dalamnya)
 
-Awang (N° 09, dari "awang-awang") adalah undangan berbentuk mimpi. Tamu membuka sebuah pintu di padang rumput, lalu berpindah dari pulau ke pulau di langit. Mimpinya hangat dan menenangkan, tidak pernah kosong atau menyeramkan.
+Dreamy (N° 09, nama kerja lama "Awang", diganti atas permintaan user) adalah undangan berbentuk mimpi. Tamu membuka sebuah pintu di padang rumput, lalu berpindah dari pulau ke pulau di langit. Mimpinya hangat dan menenangkan, tidak pernah kosong atau menyeramkan.
 
 ## Pembeda
 
-| | Template lain | **Awang** |
+| | Template lain | **Dreamy** |
 | --- | --- | --- |
 | Kerangka | Gulir menyambung (Teduh, Laras, Kala, Warta), dibalik (Jejak, Rilisan), album stiker (Romantic Doodle) | **Satu ruang satu pulau, digeser ke samping** |
 | Pembuka | Fajar, amplop, piringan, paspor | **Pintu 3D bertuliskan nama tamu; kamera berjalan masuk** |
@@ -24,7 +24,7 @@ Awang (N° 09, dari "awang-awang") adalah undangan berbentuk mimpi. Tamu membuka
 | Ucapan | Bintang, surat pembaca | **Gelembung sabun** |
 | Hadiah | Kartu bank, iklan baris, kaset | **Tumpukan kado berpita, nomor rekening langsung terlihat tanpa dibuka** |
 
-Tidak dipakai: pita dan stiker (Romantic Doodle), langit yang mengikuti jam (Teduh; langit Awang berganti warna per ruang), pelangi (keputusan user).
+Tidak dipakai: pita dan stiker (Romantic Doodle), langit yang mengikuti jam (Teduh; langit Dreamy berganti warna per ruang), pelangi (keputusan user).
 
 ## Ruang
 
