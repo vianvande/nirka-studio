@@ -39,7 +39,7 @@ function letters(word, start) {
   return frag;
 }
 function renderCover() {
-  const a = shortName(data.wanita), b = shortName(data.pria);
+  const a = shortName(data.pria), b = shortName(data.wanita);
   const h1 = $('cover-names');
   h1.setAttribute('aria-label', `${a} dan ${b}`);
   const first = el('span'), amp = el('span', 'amp', '&'), second = el('span');
@@ -96,8 +96,8 @@ function renderDuha() {
     if (line) text.append(el('p', '', line));
     mount.append(frame, text);
   };
-  person($('person-1'), data.wanita, data.wanitaPhoto, parentsLine('Putri', data.wanitaFather, data.wanitaMother));
-  person($('person-2'), data.pria, data.priaPhoto, parentsLine('Putra', data.priaFather, data.priaMother));
+  person($('person-1'), data.pria, data.priaPhoto, parentsLine('Putra', data.priaFather, data.priaMother));
+  person($('person-2'), data.wanita, data.wanitaPhoto, parentsLine('Putri', data.wanitaFather, data.wanitaMother));
 }
 
 /* ---------- Zuhur ---------- */
@@ -165,7 +165,7 @@ function renderZuhur() {
       maps.append(map);
     }
     const start = eventTimestamp(tgl, jam);
-    if (start) cal.push({ kind, start, end: endTime(tgl, jam, start), location: lokasi, title: `${title} ${shortName(data.wanita)} & ${shortName(data.pria)}` });
+    if (start) cal.push({ kind, start, end: endTime(tgl, jam, start), location: lokasi, title: `${title} ${shortName(data.pria)} & ${shortName(data.wanita)}` });
   }
   if (board.childElementCount < 2) return false;
   board.append(el('p', 'board-foot', 'Insyaallah, kami menanti kehadiran Anda'));
@@ -693,7 +693,7 @@ async function boot() {
   }
   data = loaded.data || {};
   mode = loaded.mode;
-  document.title = `${shortName(data.wanita)} & ${shortName(data.pria)} · Teduh`;
+  document.title = `${shortName(data.pria)} & ${shortName(data.wanita)} · Teduh`;
   renderCover();
   renderDuha();
   if (!renderZuhur()) $('zuhur').remove();

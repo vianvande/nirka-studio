@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Awang: wireframe Nirka Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&family=Elsie+Swash+Caps:wght@900&display=swap" rel="stylesheet">
+<style>
+  :root { --ink: #1c4a4c; --soft: #47696a; --line: #9dbbb6; --mint: #d9f0dd; --sky: #dceff9; --peach: #ffe6d8; --deep: #ffc3a6; --butter: #fff5cf; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f1f7f2; color: var(--ink); font: 400 16px/1.55 "Albert Sans", system-ui, sans-serif; }
+  .wrap { width: min(1200px, 100% - 40px); margin-inline: auto; padding: 44px 0 90px; }
+  h1, h2, h3 { font-family: "Elsie Swash Caps", Georgia, serif; font-weight: 900; line-height: 1.1; margin: 0; text-wrap: balance; }
+  h1 { font-size: clamp(38px, 5vw, 58px); } p { margin: 0; text-wrap: pretty; }
+  button, input, textarea { font: inherit; color: inherit; } button { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .lead { max-width: 66ch; margin-top: 12px; font-size: 18px; }
+
+  .tools { display: flex; flex-wrap: wrap; gap: 14px 34px; margin: 30px 0 26px; align-items: center; }
+  .seg { display: inline-flex; border: 1.5px solid var(--ink); border-radius: 99px; overflow: hidden; }
+  .seg button { border: 0; background: none; padding: 9px 20px; font-weight: 600; } .seg button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  .tools fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; } .tools legend { float: left; margin-right: 16px; font-weight: 600; }
+  .tools label { display: inline-flex; gap: 7px; align-items: center; } .tools input { width: 18px; height: 18px; accent-color: var(--ink); }
+
+  .bench { display: grid; grid-template-columns: 390px minmax(0, 1fr); gap: 56px; align-items: start; }
+  .bench.desk { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+
+  /* ---------- Layar ---------- */
+  .screen { position: relative; height: 780px; border: 2px solid var(--ink); border-radius: 36px; overflow: hidden; background: #fff; isolation: isolate; }
+  .desk .screen { height: 700px; border-radius: 14px; display: grid; grid-template-columns: minmax(0, 1fr) 420px; }
+  .panel { display: none; }
+  .desk .panel { display: grid; grid-template-rows: 1fr auto auto auto; padding: 26px; background: linear-gradient(var(--sky), var(--peach) 58%, var(--mint) 58%); min-height: 0; text-align: center; }
+  .panel svg.o { width: 100%; height: 100%; min-height: 0; } .panel h2 { font-size: 44px; }
+  .panel .ring { justify-content: center; margin-top: 14px; }
+  .room { height: calc(100% - 66px); scrollbar-width: thin; scrollbar-color: var(--line) transparent; overflow-y: auto; display: flex; flex-direction: column; overscroll-behavior: contain; min-width: 0; }
+  .obj { flex: none; height: 280px; background: linear-gradient(var(--sky), var(--peach) 72%, var(--mint) 72%); }
+  .obj svg.o { width: 100%; height: 100%; display: block; }
+  .desk .obj { display: none; } .desk .room { height: 100%; border-left: 2px solid var(--ink); }
+  .body { padding: 24px 24px 8px; display: grid; gap: 16px; align-content: start; flex: 1; } .desk .body { padding-top: 40px; }
+  .body h2 { font-size: 32px; } .body h3 { font-size: 23px; } .body h2:focus { outline: none; }
+  .s { color: var(--soft); }
+  .next { padding: 18px 24px 28px; }
+  .next button { width: 100%; display: flex; align-items: center; gap: 16px; text-align: left; border: 1.5px solid var(--ink); border-radius: 18px; background: var(--peach); padding: 12px 16px; font-weight: 600; }
+  .next svg { width: 34px; height: 50px; flex: none; }
+  .b { border: 1.5px solid var(--ink); border-radius: 99px; background: #fff; padding: 11px 20px; font-weight: 600; min-height: 46px; } .b.p { background: var(--ink); color: #fff; } .b[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; } .txt { border: 0; background: none; text-decoration: underline; text-underline-offset: 4px; font-weight: 600; min-height: 44px; }
+  .bar { position: absolute; inset: auto 0 0; height: 66px; padding: 0 18px; display: flex; justify-content: space-between; align-items: center; background: #fff; border-top: 1.5px solid var(--line); }
+  .desk .bar { display: none; }
+  .bar button { border: 0; background: none; min-height: 48px; padding: 0 8px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+  .panel .b { justify-self: center; margin-top: 12px; }
+  .bar svg, .ring svg { width: 18px; height: 34px; }
+  .big { font-size: 44px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+  .num { font-size: 24px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .field { display: grid; gap: 5px; font-weight: 600; } .field input, .field textarea { font-weight: 400; border: 1.5px solid var(--line); border-radius: 12px; padding: 11px 14px; width: 100%; background: #fff; }
+  .step { display: flex; align-items: center; gap: 14px; } .step .b { width: 46px; padding: 0; } .step output { font-size: 22px; font-weight: 600; min-width: 24px; text-align: center; }
+  .people { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } .stairs { display: flex; align-items: flex-end; gap: 4px; }
+  .stairs button { flex: 1; border: 1.5px solid var(--ink); background: #fff; border-radius: 8px 8px 0 0; padding: 8px 0; font-weight: 600; min-width: 0; } .stairs button[aria-pressed="true"] { background: var(--deep); }
+  .pads { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 16px; border-radius: 28px; background: var(--sky); }
+  .pads button { border: 1.5px dashed var(--ink); border-radius: 48% 52% 46% 54% / 52% 46% 54% 48%; aspect-ratio: 4/5; background: #fff; font-weight: 500; } .pads button:nth-child(3n) { grid-column: span 2; aspect-ratio: 16/9; }
+  .bubs { position: relative; height: 210px; border-radius: 24px; background: linear-gradient(var(--sky), var(--peach)); }
+  .bubs button { position: absolute; border-radius: 50%; border: 1.5px solid var(--ink); background: rgba(255,255,255,.7); font-weight: 600; } .bubs button.pop { border-style: dashed; opacity: .45; }
+  .card { border: 1.5px solid var(--line); border-radius: 16px; padding: 14px 16px; display: grid; gap: 8px; justify-items: start; } .list { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+
+  /* Pembuka */
+  .front { position: relative; height: 100%; display: grid; grid-template-rows: auto 1fr auto; justify-items: center; text-align: center; padding: 52px 24px 30px; background: linear-gradient(var(--sky), var(--peach) 66%, var(--mint) 66%); }
+  .front h2 { font-size: 54px; line-height: .98; } .front svg { height: 100%; min-height: 0; width: 100%; } .front .acts { display: grid; gap: 4px; }
+  .desk .front { grid-column: 1 / -1; } .desk.at-front .panel { display: none; }
+
+  .sheet { position: absolute; inset: 0; z-index: 5; background: rgba(28,74,76,.4); display: flex; align-items: flex-end; }
+  .sheet > div { background: #fff; border-radius: 26px 26px 0 0; width: 100%; padding: 22px 20px 26px; } .sheet header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; } .sheet h3 { font-size: 24px; }
+  .ring { display: flex; flex-wrap: wrap; gap: 4px; } .sheet .ring { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .ring button { border: 1.5px solid transparent; background: none; border-radius: 14px; padding: 8px 10px; display: grid; justify-items: center; font-weight: 600; font-size: 15px; } .ring button[aria-current] { border-color: var(--ink); background: var(--butter); }
+  .photo { position: absolute; inset: 0; z-index: 5; background: #fff; display: grid; grid-template-rows: 1fr auto; gap: 16px; padding: 24px; } .photo > div:first-child { border: 1.5px dashed var(--ink); border-radius: 20px; display: grid; place-items: center; background: var(--sky); }
+
+  /* Perpindahan lewat pintu */
+  .trans { position: absolute; inset: 0; z-index: 9; background: linear-gradient(var(--sky), var(--peach) 66%, var(--mint) 66%); display: grid; place-items: center; animation: tr 1.15s forwards; perspective: 900px; cursor: pointer; overflow: hidden; border: 0; padding: 0; width: 100%; height: 100%; }
+  .trans i { position: relative; width: 150px; height: 250px; border: 9px solid #fff; border-bottom: 0; border-radius: 70px 70px 0 0; background: var(--butter); animation: zoom 1.15s cubic-bezier(.6,0,.3,1) forwards; }
+  .trans i::after { content: ""; position: absolute; inset: 0; background: var(--deep); border: 1.5px solid var(--ink); border-radius: 62px 62px 0 0; transform-origin: 0 50%; animation: leaf 1.15s forwards; }
+  @keyframes leaf { 45%, 100% { transform: rotateY(-100deg); } } @keyframes zoom { 0%, 25% { transform: none; } 100% { transform: scale(7); } } @keyframes tr { 0%, 72% { opacity: 1; } 100% { opacity: 0; } }
+
+  /* ---------- Catatan ---------- */
+  .notes h2 { font-size: 34px; margin-bottom: 8px; } .notes dl { margin: 22px 0 0; display: grid; gap: 16px; } .notes dt { font-weight: 600; } .notes dd { margin: 2px 0 0; max-width: 62ch; }
+  .desk .notes dl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 48px; }
+  .path { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 28px; } .path button { border: 1.5px solid var(--line); border-radius: 99px; background: #fff; padding: 6px 14px; font-weight: 500; } .path button[aria-current] { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  .all { margin-top: 90px; } .all > h2, .ask h2 { font-size: 40px; margin-bottom: 8px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 34px 26px; margin-top: 30px; } .grid figure { margin: 0; } .grid figcaption { font-weight: 600; margin-top: 10px; }
+  .mini { height: 468px; overflow: hidden; } .mini .screen { width: 390px; transform: scale(.59); transform-origin: 0 0; }
+  .ask { margin-top: 80px; } .ask ol { max-width: 70ch; padding-left: 22px; } .ask li { margin-bottom: 10px; }
+  @media (max-width: 900px) {
+    .bench { grid-template-columns: minmax(0, 390px); justify-content: center; } .bench.desk { grid-template-columns: minmax(0, 1fr); }
+    .desk .screen { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); } .desk .panel { padding: 12px; } .panel h2 { font-size: 24px; } .desk .notes dl { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) { .trans { display: none; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Wireframe Awang</h1>
+  <p class="lead">Layar ini bisa dijalankan seperti undangan aslinya. Buka pintunya dan coba tiap ruang; catatannya ikut berganti. Bentuk dan warnanya masih sketsa, sedangkan gaya akhirnya mengikuti <a href="awang-padang-3d.html" style="color:inherit">studi Padang 3D</a>.</p>
+  <div class="tools">
+    <div class="seg" role="group" aria-label="Ukuran layar"><button type="button" data-mode="phone" aria-pressed="true">Ponsel</button><button type="button" data-mode="desk" aria-pressed="false">Desktop</button></div>
+    <fieldset id="has"><legend>Data yang diisi</legend>
+      <label><input type="checkbox" data-has="resepsi" checked>Resepsi</label><label><input type="checkbox" data-has="cerita" checked>Cerita</label><label><input type="checkbox" data-has="galeri" checked>Galeri</label><label><input type="checkbox" data-has="hadiah" checked>Hadiah</label></fieldset>
+  </div>
+  <div class="bench" id="bench"><div class="screen" id="live"></div><div><div class="path" id="path"></div><div class="notes" id="notes"></div></div></div>
+  <section class="all"><h2>Semua ruang</h2><p>Urutan lengkap dari depan pintu sampai bangun.</p><div class="grid" id="grid"></div></section>
+  <section class="ask"><h2>Yang perlu kamu cek</h2>
+    <ol><li>Apakah urutan ruangnya sudah enak? Acara sengaja di ruang kedua supaya cepat ditemukan.</li><li>Galeri kini berupa kolam di padang, dengan foto mengapung seperti daun teratai. Cocok, atau mau bentuk lain?</li><li>Penutupnya "Ternyata bukan mimpi." Pas, atau terlalu bercanda untuk keluarga?</li></ol></section>
+</main>
+<script>
+const has = { resepsi: true, cerita: true, galeri: true, hadiah: true };
+const S0 = { id: 'depan', acara: 'akad', step: 0, hadir: null, n: 1, sent: false, pop: null, list: false, sheet: false, photo: null, nama: 'Dimas', pesan: '', music: false, copied: '' };
+let S = { ...S0 }, mode = 'phone', timers = [];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const stories = [['2019', 'Yogyakarta', 'Kami bertemu di gerbong kereta yang sama, berebut stopkontak terakhir, lalu berbagi cerita sampai stasiun tujuan.'], ['2021', 'Jakarta', 'Kota yang sibuk mengajarkan kami meluangkan waktu untuk makan malam sederhana setiap Jumat.'], ['2024', 'Labuan Bajo', 'Di tepi pantai, Raka memberanikan diri bertanya. Nadia langsung mengangguk.'], ['2027', 'Bandung', 'Kini kami melangkah ke babak yang paling kami nanti.']];
+const wishes = [['Ayu', 'Hadir', 'Akhirnya! Semoga bahagia terus, ya.'], ['Bima', 'Belum bisa hadir', 'Doa terbaik dari jauh, lancar sampai hari H.'], ['Sekar', 'Hadir', 'Ikut bahagia! Sampai ketemu di Lembang.']];
+const spots = [[8, 20, 92], [42, 86, 104], [68, 16, 84], [10, 122, 74]];
+const events = { akad: ['Akad', '08.00', '10.00', 'Masjid Agung Al-Furqon, Bandung', 240], resepsi: ['Resepsi', '11.00', '14.00', 'Taman Langit Pinus, Lembang', 330] };
+const days = Math.ceil((Date.parse('2027-05-15T08:00:00+07:00') - Date.now()) / 864e5);
+
+const key = '<svg viewBox="0 0 18 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="7" r="5"/><path d="M9 12v20M9 30h5M9 25h4"/></svg>';
+const doorIcon = '<svg viewBox="0 0 34 50" fill="var(--deep)" stroke="var(--ink)" stroke-width="2" aria-hidden="true"><path d="M3 49V17a14 14 0 0 1 28 0v32Z"/><circle cx="25" cy="30" r="1.5"/></svg>';
+const svg = c => `<svg class="o" viewBox="0 0 300 200" fill="#fff" stroke="#1c4a4c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${c}</svg>`;
+const hand = (len, a) => `<line x1="150" y1="92" x2="${(150 + Math.sin(a * Math.PI / 180) * len).toFixed(1)}" y2="${(92 - Math.cos(a * Math.PI / 180) * len).toFixed(1)}" stroke-width="4"/>`;
+const obj = {
+  mempelai: () => svg('<g fill="#dceff9"><ellipse cx="100" cy="96" rx="42" ry="62" transform="rotate(-6 100 96)"/><ellipse cx="200" cy="96" rx="42" ry="62" transform="rotate(6 200 96)"/></g><g stroke="none" fill="#1c4a4c" font-family="Elsie Swash Caps" font-size="40" text-anchor="middle"><text x="100" y="110">N</text><text x="200" y="110">R</text></g>'),
+  acara: () => svg(`<circle cx="150" cy="92" r="70" fill="#fff5cf"/>${hand(50, 0)}${hand(34, events[S.acara][4])}`),
+  cerita: () => svg(stories.map((s, i) => `<rect x="${52 + i * 44}" y="${142 - i * 28}" width="44" height="${40 + i * 28}" fill="${i === S.step ? '#ffc3a6' : '#fff'}"/>`).join('') + '<path d="M192 58V34a14 14 0 0 1 28 0v24Z" fill="#fff5cf"/><path d="M20 184a24 24 0 0 1 40-14 30 30 0 0 1 52 0 30 30 0 0 1 54 0 30 30 0 0 1 54 0 26 26 0 0 1 58 14Z"/>'),
+  galeri: () => svg('<ellipse cx="150" cy="140" rx="126" ry="42" fill="#dceff9"/><g stroke-dasharray="5 5"><ellipse cx="94" cy="132" rx="32" ry="16"/><ellipse cx="170" cy="150" rx="38" ry="17"/><ellipse cx="216" cy="126" rx="26" ry="12"/></g><path d="M40 118c-6-24 0-40 4-54M52 116c2-20 8-30 14-40M262 114c-2-22 4-34 8-46" fill="none"/>'),
+  kehadiran: () => svg('<path d="M96 104h108l18 66H78Z" fill="#ffc3a6"/><path d="M66 92c-8-38 32-52 84-52s92 14 84 52l-34 6c-6-22-20-26-50-26s-44 4-50 26Z"/><circle cx="150" cy="136" r="24"/><circle cx="150" cy="136" r="8" fill="#fff5cf"/><path d="M44 40l-12-10M38 58l-16-2M256 40l12-10M262 58l16-2" fill="none"/>'),
+  ucapan: () => svg('<g fill="#dceff9"><circle cx="104" cy="84" r="40"/><circle cx="184" cy="62" r="28"/><circle cx="206" cy="128" r="34"/><circle cx="136" cy="150" r="18"/></g><path d="M80 72a30 30 0 0 1 16-14M168 52a18 18 0 0 1 10-8M184 116a24 24 0 0 1 12-10" fill="none"/>'),
+  hadiah: () => svg('<path d="M86 96 104 40h92l18 56Z" fill="#fff5cf"/><rect x="78" y="96" width="144" height="72" rx="8" fill="#ffc3a6"/><circle cx="150" cy="132" r="12"/><path d="M222 134h22v-20" fill="none"/><circle cx="244" cy="108" r="7"/><path d="M150 96V78c-18-12-14-26-6-26 4 0 6 3 6 6 0-3 2-6 6-6 8 0 12 14-6 26" fill="#ffc3a6"/>'),
+  bangun: () => svg('<circle cx="150" cy="104" r="46" fill="#fff5cf"/><path d="M0 146c60-34 100-20 150-24s100-12 150 22v56H0Z" fill="#d9f0dd"/><path d="M128 126V84a22 22 0 0 1 44 0v42Z" fill="#fff"/><path d="M128 126 108 136V90c0-16 8-24 20-20Z" fill="#ffc3a6"/>')
+};
+const R = [
+  { id: 'depan', name: 'Depan', title: 'Depan pintu', view: () => `<div class="front"><div><h2 tabindex="-1">Nadia &amp;<br>Raka</h2><p style="margin-top:10px">mengundangmu ke mimpi mereka</p></div>
+      <svg viewBox="0 0 300 330" fill="#fff" stroke="#1c4a4c" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><g><ellipse cx="48" cy="84" rx="36" ry="8" fill="#d9f0dd"/><path d="M14 88 48 128 82 88"/><path d="M30 76V62h12V50h12V38h12v38Z"/><circle cx="252" cy="42" r="22" fill="#fff5cf"/><path d="M252 28v14l-9 6" fill="none"/><ellipse cx="252" cy="74" rx="36" ry="8" fill="#d9f0dd"/><path d="M218 78l34 40 34-40"/></g>
+      <path d="M94 300V120a56 56 0 0 1 112 0v180Z"/><path d="M104 300V122a46 46 0 0 1 92 0v178Z" fill="#ffc3a6"/><rect x="112" y="188" width="76" height="22" rx="5"/><text x="150" y="204" stroke="none" fill="#1c4a4c" font-family="Albert Sans" font-size="12" font-weight="600" text-anchor="middle">Untuk Dimas</text><circle cx="184" cy="224" r="5"/><g><ellipse cx="150" cy="311" rx="34" ry="7"/><ellipse cx="156" cy="324" rx="40" ry="6"/></g></svg>
+      <div class="acts"><button class="b p" type="button" data-a="next">Buka pintunya</button><button class="txt" type="button" data-a="go:acara">Langsung ke acara</button></div></div>`,
+    notes: [['Adegan', 'Padang 3D penuh dari studi yang sudah ada. Pulau melayang memberi petunjuk isi ruang berikutnya.'], ['Nama tamu', 'Tercetak di papan pintu dari ?to=. Tanpa nama, papannya bertuliskan "Untuk kamu".'], ['Dua jalan masuk', '"Buka pintunya" memulai mimpi dan musik. "Langsung ke acara" untuk tamu yang buru-buru.'], ['Saat 3D masih dimuat', 'Gambar diam padang tampil lebih dulu, dan tombolnya sudah bisa dipakai.']] },
+  { id: 'mempelai', name: 'Mempelai', title: 'Dua cermin', view: () => `<h2 tabindex="-1">Kami yang bermimpi</h2><div class="people"><div><h3>Nadia Kirana</h3><p class="s">Putri dari Bapak Arif Wicaksono dan Ibu Kirana Dewi</p></div><div><h3>Raka Mahendra</h3><p class="s">Putra dari Bapak Surya Mahendra dan Ibu Lestari</p></div></div><blockquote style="margin:0;border-left:3px solid var(--deep);padding-left:14px">"Semoga rumah kami menjadi tempat pulang, tempat beristirahat, dan tempat saling menguatkan."</blockquote>`,
+    notes: [['Cermin', 'Awalnya memantulkan awan, lalu foto mempelai muncul perlahan. Tanpa foto, yang muncul inisial.'], ['Kutipan', 'Dari quote dan quoteRef. Hilang bila kosong.'], ['Nama panjang', 'Kolom nama boleh menjadi dua baris. Di layar di bawah 340px, kedua mempelai bersusun.']] },
+  { id: 'acara', name: 'Acara', title: 'Bulan penunjuk jam', view: () => { const e = events[S.acara]; return `<h2 tabindex="-1">Sabtu, 15 Mei 2027</h2><p class="s">${days > 0 ? days + ' hari lagi' : 'Hari bahagia telah tiba'}</p>${has.resepsi ? `<div class="row">${['akad', 'resepsi'].map(k => `<button class="b" type="button" aria-pressed="${S.acara === k}" data-a="acara:${k}">${events[k][0]}</button>`).join('')}</div>` : '<h3>Akad</h3>'}<div><p class="big">${e[1]}</p><p style="margin-top:8px">sampai ${e[2]} WIB</p></div><p>${e[3]}</p><div class="row"><button class="b p" type="button" data-a="none">Buka peta</button><button class="b" type="button" data-a="none">Simpan ke kalender</button></div>`; },
+    notes: [['Bulan jam', 'Jarum berputar ke jam mulai acara yang dipilih. Coba tekan Akad dan Resepsi.'], ['Angka tetap teks', 'Jam selalu ditulis besar dengan huruf biasa. Bulan hanya memperindah.'], ['Satu acara saja', 'Pilihan Akad/Resepsi hilang. Matikan "Resepsi" di atas untuk melihatnya.'], ['Beda tanggal', 'Judul tanggal ikut berganti sesuai acara yang dipilih.'], ['Simpan ke kalender', 'Satu berkas .ics berisi semua acara.']] },
+  { id: 'cerita', name: 'Cerita', title: 'Tangga di awan', if: 'cerita', view: () => { const s = stories[S.step]; return `<h2 tabindex="-1">Cara kami sampai di sini</h2><div class="stairs">${stories.map((x, i) => `<button type="button" aria-pressed="${i === S.step}" data-a="step:${i}" style="height:${44 + i * 14}px">${x[0]}</button>`).join('')}</div><h3>${s[1]}</h3><p>${s[2]}</p>${S.step < stories.length - 1 ? `<button class="b" type="button" data-a="step:${S.step + 1}" style="justify-self:start">Naik ke ${stories[S.step + 1][0]}</button>` : ''}`; },
+    notes: [['Tangga', 'Satu anak tangga untuk satu cerita. Kamera naik mengikuti tangga yang dipilih.'], ['Label anak tangga', 'Tahun diambil dari judul cerita. Bila judul tanpa tahun, labelnya 1, 2, 3.'], ['Banyak cerita', 'Lebih dari lima cerita: tangganya berkelok, labelnya menjadi dua baris.'], ['Foto cerita', 'Bila ada, tampil di atas teks dalam bingkai membulat.']] },
+  { id: 'galeri', name: 'Galeri', title: 'Kolam foto', if: 'galeri', view: () => `<h2 tabindex="-1">Yang ikut mengapung</h2><div class="pads">${[1, 2, 3, 4, 5].map(i => `<button type="button" data-a="photo:${i}">Foto ${i}</button>`).join('')}</div>`,
+    notes: [['Foto mengapung', 'Bentuknya seperti daun teratai dan bergerak pelan di air. Setiap foto ketiga melebar.'], ['Lihat utuh', 'Ketuk foto untuk melihatnya tanpa potongan, lengkap dengan tombol sebelumnya dan berikutnya.'], ['Banyak foto', 'Enam foto tampil lebih dulu, sisanya lewat "Lihat foto lainnya".']] },
+  { id: 'kehadiran', name: 'Kehadiran', title: 'Telepon yang berdering', view: () => S.sent ? `<h2 tabindex="-1">${S.hadir ? 'Sampai ketemu, ya!' : 'Terima kasih sudah menjawab.'}</h2><p>${S.hadir ? `Kami siapkan tempat untuk ${S.n} orang.` : 'Kami tetap senang kamu ikut mendoakan.'}</p><button class="b" type="button" data-a="unsend" style="justify-self:start">Ubah jawaban</button>` : `<h2 tabindex="-1">Kamu datang, kan?</h2><div class="row"><button class="b" type="button" aria-pressed="${S.hadir === true}" data-a="hadir:1">Datang</button><button class="b" type="button" aria-pressed="${S.hadir === false}" data-a="hadir:0">Belum bisa</button></div>${S.hadir === null ? '<p class="s">Pilih salah satu untuk mengangkat teleponnya.</p>' : `<label class="field">Nama<input data-f="nama" value="${esc(S.nama)}" maxlength="60"></label>${S.hadir ? `<div class="step"><strong>Jumlah tamu</strong><button class="b" type="button" data-a="n:-1" aria-label="Kurangi tamu">−</button><output>${S.n}</output><button class="b" type="button" data-a="n:1" aria-label="Tambah tamu">+</button></div>` : ''}<label class="field">Ucapan, boleh dikosongkan<textarea data-f="pesan" rows="3" maxlength="500">${esc(S.pesan)}</textarea></label><button class="b p" type="button" data-a="send">Kirim jawaban</button>`}`,
+    notes: [['Telepon', 'Bergoyang pelan saat ruang dibuka, tanpa suara dering. Setelah memilih, gagangnya terangkat.'], ['Satu formulir', 'Kehadiran dan ucapan dikirim bersama, jadi tamu tidak mengisi dua kali.'], ['Jumlah tamu', 'Satu sampai lima, hanya muncul bila tamu datang.'], ['Gagal terkirim', 'Isian tidak hilang. Tombolnya menjadi "Coba kirim lagi" dan alasannya ditulis jelas.'], ['Setelah terkirim', 'Ucapannya langsung menjadi gelembung baru di ruang berikutnya. Coba kirim satu.']] },
+  { id: 'ucapan', name: 'Ucapan', title: 'Gelembung ucapan', view: () => { const all = [...(S.sent && S.pesan.trim() ? [[S.nama.trim() || 'Tamu', S.hadir ? 'Hadir' : 'Belum bisa hadir', S.pesan.trim()]] : []), ...wishes], w = all[S.pop]; return `<h2 tabindex="-1">Doa yang melayang</h2><div class="bubs">${all.map((x, i) => `<button type="button" class="${S.pop === i ? 'pop' : ''}" data-a="pop:${i}" style="left:${spots[i][0]}%;top:${spots[i][1]}px;width:${spots[i][2]}px;height:${spots[i][2]}px" aria-label="Baca ucapan ${esc(x[0])}">${esc(x[0].slice(0, 9))}</button>`).join('')}</div><div class="card" aria-live="polite">${w ? `<strong>${esc(w[0])}</strong><p style="overflow-wrap:anywhere">${esc(w[2])}</p>` : '<p class="s">Pecahkan satu gelembung untuk membaca isinya.</p>'}</div><button class="txt" type="button" data-a="list" aria-expanded="${S.list}" style="justify-self:start">${S.list ? 'Tutup daftar ucapan' : `Lihat semua ${all.length} ucapan`}</button>${S.list ? `<ul class="list">${all.map(x => `<li><strong>${esc(x[0])}</strong> <span class="s">${x[1]}</span><p style="overflow-wrap:anywhere">${esc(x[2])}</p></li>`).join('')}</ul>` : ''}`; },
+    notes: [['Gelembung', 'Maksimal 12 yang tampil, dimulai dari yang terbaru. Gelembung yang pecah muncul lagi setelah beberapa detik.'], ['Daftar biasa', 'Semua ucapan juga bisa dibaca sebagai daftar, supaya mudah bagi orang tua dan pembaca layar.'], ['Belum ada ucapan', 'Satu gelembung kosong dengan ajakan "Jadi yang pertama mengirim doa", menuju ruang Kehadiran.']] },
+  { id: 'hadiah', name: 'Hadiah', title: 'Kotak musik', if: 'hadiah', view: () => `<h2 tabindex="-1">Kalau ingin memberi hadiah</h2><p>Kehadiran dan doamu sudah lebih dari cukup. Bila ingin mengirim sesuatu, bisa lewat sini.</p>${[['Bank Contoh', '0000 1234 5678', 'Nadia Kirana', 'nomor rekening'], ['Dompet Contoh', '0812 0000 0000', 'Raka Mahendra', 'nomor']].map((g, i) => `<div class="card"><p>${g[0]}, atas nama ${g[2]}</p><p class="num">${g[1]}</p><button class="b" type="button" data-a="copy:${i}">${S.copied === String(i) ? 'Nomor tersalin' : 'Salin ' + g[3]}</button></div>`).join('')}<div class="card"><p>Alamat kado</p><p><strong>Jl. Contoh Pinus No. 7, Lembang, Bandung Barat</strong></p><button class="b" type="button" data-a="copy:2">${S.copied === '2' ? 'Alamat tersalin' : 'Salin alamat'}</button></div>`,
+    notes: [['Kotak musik', 'Tutupnya terbuka saat tamu masuk. Tuasnya menyalakan atau mematikan lagu.'], ['Nomor rekening', 'Memakai huruf biasa agar mudah dibaca. Yang disalin angkanya saja, tanpa spasi. Di wireframe ini tombolnya hanya simulasi.'], ['Sebagian data kosong', 'Kartu tanpa data hilang. Bila semuanya kosong, ruang dan kuncinya ikut hilang.']] },
+  { id: 'bangun', name: 'Bangun', title: 'Bangun', view: () => `<h2 tabindex="-1">Ternyata bukan mimpi.</h2><p>Terima kasih sudah berjalan bersama kami, ${esc(S.nama.trim() || 'teman')}. Sampai jumpa di hari bahagia kami.</p><h3>Nadia &amp; Raka</h3><div class="row"><button class="b p" type="button" data-a="go:acara">Lihat lagi acaranya</button><button class="b" type="button" data-a="restart">Ulangi dari depan</button></div><p class="s" style="margin-top:14px">Undangan ini dibuat oleh Nirka Studio</p>`,
+    notes: [['Adegan', 'Kembali ke padang yang sama saat pagi. Pintunya terbuka dan mataharinya terlihat.'], ['Jalan pulang', '"Lihat lagi acaranya" paling menonjol, karena itu yang paling sering dicari tamu saat kembali.'], ['Kredit Nirka', 'Tautan kecil ke studio.html, sama seperti template lain.']] }
+];
+const rooms = () => R.filter(r => !r.if || has[r.if]);
+const ring = () => `<div class="ring">${rooms().map(r => `<button type="button" data-a="go:${r.id}" ${r.id === S.id ? 'aria-current="page"' : ''}>${key}${r.name}</button>`).join('')}</div>`;
+const mus = c => `<button class="${c}" type="button" data-a="music">${S.music ? 'Matikan musik' : 'Putar musik'}</button>`;
+function screen(id) {
+  const list = rooms(), r = R.find(x => x.id === id), nx = list[list.indexOf(r) + 1];
+  if (id === 'depan') return r.view();
+  return `<div class="panel">${obj[id]()}<h2>Nadia &amp; Raka</h2>${ring()}${mus('b')}</div><div class="room"><div class="obj">${obj[id]()}</div><div class="body">${r.view()}</div>${nx ? `<div class="next"><button type="button" data-a="next">${doorIcon}<span>Pintu berikutnya: ${nx.name}</span></button></div>` : '<div class="next"></div>'}</div>
+    <div class="bar"><button type="button" data-a="sheet" aria-haspopup="dialog">${key}Semua ruang</button>${mus('')}</div>`;
+}
+const live = document.getElementById('live'), bench = document.getElementById('bench');
+function render(moved) {
+  const old = live.querySelector('.room'), top = old ? old.scrollTop : 0, f = live.contains(document.activeElement) ? document.activeElement.dataset : {};
+  const back = f.a ? `[data-a="${f.a}"]` : f.f ? `[data-f="${f.f}"]` : '';
+  const r = R.find(x => x.id === S.id);
+  bench.className = `bench ${mode === 'desk' ? 'desk' : ''} ${S.id === 'depan' ? 'at-front' : ''}`;
+  live.innerHTML = screen(S.id) + (S.sheet ? `<div class="sheet" data-a="close"><div role="dialog" aria-modal="true" aria-label="Pilih ruang"><header><h3>Mau ke ruang mana?</h3><button class="b" type="button" data-a="close">Tutup</button></header>${ring()}</div></div>` : '') + (S.photo ? `<div class="photo" role="dialog" aria-modal="true" aria-label="Foto ${S.photo}"><div>Foto ${S.photo} dari 5, tanpa potongan</div><div class="row"><button class="b" type="button" data-a="photo:${(S.photo + 3) % 5 + 1}">Sebelumnya</button><button class="b" type="button" data-a="photo:${S.photo % 5 + 1}">Berikutnya</button><button class="b p" type="button" data-a="close">Tutup</button></div></div>` : '');
+  const box = live.querySelector('.room'); if (box && !moved) box.scrollTop = top;
+  if (moved === 'focus') live.querySelector('.body h2, .front h2').focus({ preventScroll: true });
+  else if (S.sheet || S.photo) live.querySelector('[role=dialog] button').focus({ preventScroll: true });
+  else if (back) [...live.querySelectorAll(back)].find(x => x.offsetParent)?.focus({ preventScroll: true });
+  document.getElementById('path').innerHTML = rooms().map(x => `<button type="button" data-p="${x.id}" ${x.id === S.id ? 'aria-current="true"' : ''}>${x.name}</button>`).join('');
+  document.getElementById('notes').innerHTML = `<h2>${r.title}</h2><dl>${r.notes.map(n => `<div><dt>${n[0]}</dt><dd>${n[1]}</dd></div>`).join('')}</dl>`;
+}
+function go(id, plain) {
+  if (id === S.id) { S.sheet = false; return render(); }
+  timers.forEach(clearTimeout); timers = [];
+  const swap = () => { S.id = id; S.sheet = false; S.photo = null; render('focus'); };
+  if (plain || matchMedia('(prefers-reduced-motion: reduce)').matches) return swap();
+  const t = document.createElement('button'); t.type = 'button'; t.className = 'trans'; t.setAttribute('aria-label', 'Lewati perpindahan'); t.innerHTML = '<i></i>';
+  t.onclick = e => { e.stopPropagation(); timers.forEach(clearTimeout); swap(); };
+  live.append(t);
+  timers = [setTimeout(() => { swap(); live.append(t); }, 760), setTimeout(() => t.remove(), 1150)];
+}
+const act = {
+  next: () => { const l = rooms(); go(l[l.findIndex(r => r.id === S.id) + 1].id); }, go: v => go(v), restart: () => { S = { ...S0, id: S.id }; go('depan'); },
+  acara: v => { S.acara = v; }, step: v => { S.step = +v; }, hadir: v => { S.hadir = v === '1'; }, n: v => { S.n = Math.min(5, Math.max(1, S.n + +v)); },
+  send: () => { S.sent = true; S.pop = null; }, unsend: () => { S.sent = false; S.pop = null; }, pop: v => { S.pop = +v; }, list: () => { S.list = !S.list; },
+  copy: v => { S.copied = v; setTimeout(() => { S.copied = ''; render(); }, 1800); }, photo: v => { S.photo = +v; }, sheet: () => { S.sheet = true; }, close: () => { S.sheet = false; S.photo = null; }, music: () => { S.music = !S.music; }, none: () => {}
+};
+live.addEventListener('click', e => {
+  const b = e.target.closest('[data-a]'); if (!b || (b.classList.contains('sheet') && e.target !== b)) return;
+  const [n, v] = b.dataset.a.split(':'); act[n](v);
+  if (!['next', 'go', 'restart', 'none'].includes(n)) render(n === 'send' || n === 'unsend' ? 'focus' : undefined);
+});
+live.addEventListener('input', e => { if (e.target.dataset.f) S[e.target.dataset.f] = e.target.value; });
+addEventListener('keydown', e => { if (e.key === 'Escape' && (S.sheet || S.photo)) { act.close(); render(); } });
+document.getElementById('path').onclick = e => { const b = e.target.closest('[data-p]'); if (b) go(b.dataset.p, true); };
+document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { mode = b.dataset.mode; document.querySelectorAll('[data-mode]').forEach(x => x.setAttribute('aria-pressed', x === b)); render(); });
+function overview() {
+  const keep = S; S = { ...S0, hadir: true, pop: 0 };
+  document.getElementById('grid').innerHTML = rooms().map(r => `<figure><div class="mini" inert><div class="screen">${screen(r.id)}</div></div><figcaption>${r.title}</figcaption></figure>`).join(''); S = keep;
+}
+document.getElementById('has').onchange = e => { has[e.target.dataset.has] = e.target.checked; if (!has.resepsi) S.acara = 'akad'; if (!rooms().some(r => r.id === S.id)) S.id = 'depan'; render(); overview(); };
+render(); overview();
+</script>
+</body>
+</html>

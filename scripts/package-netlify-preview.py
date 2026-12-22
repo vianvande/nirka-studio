@@ -16,7 +16,7 @@ for f in (ROOT/'assets/brand').iterdir():
  if f.suffix.lower() in {'.webp','.svg','.ico'} or f.name in {'social-preview.png','apple-touch-icon.png','favicon-16.png','favicon-32.png'}:copy(f.relative_to(ROOT))
 for f in (ROOT/'assets/images').rglob('*'):
  if f.is_file():copy(f.relative_to(ROOT))
-folders=['invitation-warta','invitation-sekar','invitation-special-04','invitation-romantic','invitation-kala','invitation-laras','invitation-jejak','invitation-rilisan','invitation-teduh']
+folders=['invitation-warta','invitation-sekar','invitation-special-04','invitation-romantic','invitation-kala','invitation-laras','invitation-jejak','invitation-rilisan','invitation-teduh','invitation-awang']
 for folder in folders:
  for f in (ROOT/folder).rglob('*'):
   if not f.is_file():continue
@@ -51,7 +51,7 @@ for path in OUT.rglob('*.html'):
 missing=[]
 def check(path,value):
  url=urlsplit(value)
- if not value or value.startswith(('#','data:')) or url.scheme or value.startswith('//'):return
+ if not value or value.startswith(('#','%23','data:')) or url.scheme or value.startswith('//'):return
  target=(OUT/unquote(url.path).lstrip('/')) if value.startswith('/') else path.parent/unquote(url.path)
  if not target.exists():missing.append(str(path.relative_to(OUT))+': '+value)
 class Links(HTMLParser):

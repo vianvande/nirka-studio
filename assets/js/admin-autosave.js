@@ -46,7 +46,7 @@
       const value = candidate[field];
       if (['pria','wanita'].includes(field) && !String(value || '').trim()) errors.push({field,message:`${labels[field]} tidak boleh kosong.`});
       if (field.endsWith('Tgl') && value && !NirkaAdminCore.validDate(value)) errors.push({field,message:'Tanggal acara belum valid.'});
-      if (field.endsWith('Jam') && value && !NirkaAdminCore.validTime(value,['Special 05 (Romantic Doodle)','Kala','Laras','Jejak','Rilisan','Teduh','Sekar','Warta'].includes(candidate.template))) errors.push({field,message:'Isi waktu seperti 09:00 WIB, 10:00 WITA, atau 11:00 WIT.'});
+      if (field.endsWith('Jam') && value && !NirkaAdminCore.validTime(value,['Special 05 (Romantic Doodle)','Kala','Laras','Jejak','Rilisan','Teduh','Awang','Sekar','Warta'].includes(candidate.template))) errors.push({field,message:'Isi waktu seperti 09:00 WIB, 10:00 WITA, atau 11:00 WIT.'});
       if (field.endsWith('Link') && value && !NirkaAdminCore.validWebURL(value)) errors.push({field,message:'Gunakan URL peta lengkap dengan https:// atau http://.'});
       if (field === 'music' && value && !NirkaAdminCore.validWebURL(value) && !/^data:audio\//i.test(value)) errors.push({field,message:'Link atau file musik belum valid.'});
     }

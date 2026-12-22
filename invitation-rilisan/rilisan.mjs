@@ -120,7 +120,7 @@ function ransom(node, seed = 0) {
 function renderLineup() {
   // Each act: a medium promo photo with the name cut out and pasted beside it.
   const acts = [];
-  ['wanita', 'pria'].forEach(gender => {
+  ['pria', 'wanita'].forEach(gender => {
     const name = String(data[gender] || '').trim();
     if (!name) return;
     const act = el('article', 'act ' + (acts.length ? 'second' : 'first'));

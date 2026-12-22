@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#9fd0f0">
+  <title>Awang · Nirka Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&family=Fredoka:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=16">
+  <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+</head>
+<body class="at-front">
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <div class="load" id="load" role="status"><p id="load-message">Menyiapkan mimpinya…</p><button class="btn" id="retry-load" type="button" hidden>Coba lagi</button></div>
+
+  <!-- Depan pintu -->
+  <section class="front" id="front" hidden>
+    <div class="front-top"><h1 id="front-names" tabindex="-1"></h1><p>mengundangmu ke mimpi mereka</p><p class="front-guest" id="front-guest"></p></div>
+    <svg class="flat-door" viewBox="0 0 120 180" aria-hidden="true"><path d="M4 180V60a56 56 0 0 1 112 0v120Z" fill="#fffaf0"/><path d="M14 180V62a46 46 0 0 1 92 0v118Z" fill="#ffb596"/><circle cx="94" cy="112" r="5" fill="#ffd98a"/></svg>
+    <div class="front-acts"><button class="btn" id="open-button" type="button">Buka pintunya</button><button class="link" id="skip-button" type="button">Langsung ke acara</button>
+      <nav class="demo-options" id="demo-options" aria-label="Pilihan contoh undangan" hidden><a id="demo-without-photos" href="index.html">Tanpa foto</a><a id="demo-with-photos" href="index.html?demo=photos">Dengan foto</a></nav></div>
+  </section>
+
+  <!-- Desktop: panel kiri berisi nama, pulau, dan daftar ruang (pola Laras) -->
+  <aside class="panel" id="panel" aria-label="Ringkasan undangan">
+    <p class="panel-names" id="panel-names"></p>
+    <nav class="ring" id="panel-ring" aria-label="Ruang dalam undangan"></nav>
+    <button class="panel-music" data-music type="button" aria-label="Putar musik" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="16.5" cy="16" r="2.5" fill="currentColor"/><path class="mute" d="M4 4l16 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </aside>
+
+  <main id="main" hidden>
+    <section class="room" data-room="mempelai" data-name="Mempelai" hidden><div class="sheet">
+      <h2 tabindex="-1">Kami yang bermimpi</h2>
+      <div class="people" id="people"></div>
+      <figure class="quote" id="quote" hidden><blockquote id="quote-text"></blockquote><figcaption id="quote-ref"></figcaption></figure>
+    </div></section>
+
+    <section class="room" data-room="acara" data-name="Acara" hidden><div class="sheet">
+      <h2 tabindex="-1" id="event-date"></h2>
+      <p class="soft" id="event-count"></p>
+      <div class="alarms" id="alarms"></div>
+    </div></section>
+
+    <section class="room" data-room="cerita" data-name="Cerita" hidden><div class="sheet">
+      <h2 tabindex="-1">Cara kami sampai di sini</h2>
+      <div class="story" id="story-card">
+        <div class="story-bars" id="steps" role="group" aria-label="Pilih cerita"></div>
+        <div class="story-body" id="story" aria-live="polite"></div>
+        <div class="story-turn" id="story-turn"><button type="button" id="story-prev" aria-label="Cerita sebelumnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5l-7 7 7 7"/></svg></button><button type="button" id="story-next" aria-label="Cerita berikutnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5l7 7-7 7"/></svg></button></div>
+      </div>
+    </div></section>
+
+    <section class="room" data-room="galeri" data-name="Galeri" hidden><div class="sheet">
+      <h2 tabindex="-1">Yang ikut mengapung</h2>
+      <div class="pads" id="pads"></div>
+      <div class="pads-turn" id="pads-turn"><button class="round" type="button" id="pads-prev" aria-label="Foto sebelumnya">‹</button><span id="pads-at" aria-live="polite"></span><button class="round" type="button" id="pads-next" aria-label="Foto berikutnya">›</button></div>
+    </div></section>
+
+    <section class="room" data-room="kehadiran" data-name="Kehadiran" hidden><div class="sheet">
+      <h2 tabindex="-1" id="rsvp-title">Kamu datang, kan?</h2>
+      <form id="rsvp-form" novalidate>
+        <fieldset class="pills"><legend class="sr">Kehadiran</legend>
+          <label class="pill"><input type="radio" name="attendance" value="Hadir">Datang</label>
+          <label class="pill"><input type="radio" name="attendance" value="Tidak Hadir">Belum bisa</label>
+        </fieldset>
+        <p class="soft" id="rsvp-hint">Pilih salah satu untuk mengangkat teleponnya.</p>
+        <div id="rsvp-more" hidden>
+          <label class="field" for="rsvp-name">Nama<input id="rsvp-name" autocomplete="name" maxlength="80"></label>
+          <div class="count" id="guest-field"><span id="g-label">Jumlah tamu</span><button class="round" id="g-minus" type="button" aria-label="Kurangi tamu">−</button><output id="g-count" aria-labelledby="g-label">1</output><button class="round" id="g-plus" type="button" aria-label="Tambah tamu">+</button></div>
+          <label class="field" for="rsvp-message">Ucapan, boleh dikosongkan<textarea id="rsvp-message" rows="3" maxlength="500"></textarea></label>
+          <button class="btn" id="rsvp-submit" type="submit">Kirim jawaban</button>
+          <p class="status" id="rsvp-status" role="alert"></p>
+          <p class="soft" id="rsvp-note"></p>
+        </div>
+      </form>
+      <div id="thanks" hidden><p id="thanks-body"></p><button class="btn ghost" id="thanks-edit" type="button">Kirim jawaban lain</button></div>
+    </div></section>
+
+    <section class="room" data-room="ucapan" data-name="Ucapan" hidden><div class="sheet">
+      <h2 tabindex="-1">Doa yang melayang</h2>
+      <div class="wish" id="wish" aria-live="polite"><p class="soft" id="wish-hint"></p></div>
+      <div class="acts"><button class="btn" id="wish-pop" type="button">Pecahkan gelembung</button><button class="btn ghost" id="wish-all" type="button" aria-expanded="false" aria-controls="wishes"></button></div>
+      <ul class="wishes" id="wishes" hidden></ul>
+      <button class="btn ghost" id="wish-retry" type="button" hidden>Muat ulang ucapan</button>
+    </div></section>
+
+    <section class="room" data-room="hadiah" data-name="Hadiah" hidden><div class="sheet">
+      <h2 tabindex="-1">Kalau ingin memberi hadiah</h2>
+      <p>Kehadiran dan doamu sudah lebih dari cukup. Bila ingin mengirim sesuatu, bisa lewat sini.</p>
+      <div class="gifts" id="gifts"></div>
+    </div></section>
+
+    <section class="room" data-room="bangun" data-name="Bangun" hidden><div class="sheet">
+      <h2 tabindex="-1">Ternyata bukan mimpi.</h2>
+      <p id="end-text"></p>
+      <p class="end-names" id="end-names"></p>
+      <div class="acts"><button class="btn" id="end-event" type="button">Lihat lagi acaranya</button><button class="btn ghost" id="end-restart" type="button">Ulangi dari depan</button></div>
+      <p class="made"><a id="made-by" href="studio.html">Undangan ini dibuat oleh Nirka Studio</a></p>
+      <p class="made" id="demo-note" hidden></p>
+    </div></section>
+  </main>
+
+  <div class="dock" id="dock" hidden><nav class="stones" id="stones" aria-label="Ruang dalam undangan"></nav><button class="dock-music" type="button" data-music aria-label="Putar musik" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="16.5" cy="16" r="2.5" fill="currentColor"/><path class="mute" d="M4 4l16 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Foto"><img id="lb-img" alt=""><div class="acts"><button class="btn ghost" id="lb-prev" type="button">Sebelumnya</button><span id="lb-count"></span><button class="btn ghost" id="lb-next" type="button">Berikutnya</button><button class="btn" id="lb-close" type="button">Tutup</button></div></dialog>
+  <button class="veil" id="veil" type="button" tabindex="-1" aria-hidden="true"></button>
+
+  <script type="module" src="awang.mjs?v=16"></script>
+</body>
+</html>

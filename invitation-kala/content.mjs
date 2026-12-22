@@ -64,7 +64,7 @@ function renderEvents(data) {
       const stamp = ms => new Date(ms).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
       const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Nirka Studio//Kala//ID','BEGIN:VEVENT',
         'UID:' + encodeURIComponent(data.id || 'kala') + '-' + key + '@nirka-studio', 'DTSTAMP:' + stamp(Date.now()),
-        'DTSTART:' + stamp(starts), 'SUMMARY:' + escapeICS((i ? 'Resepsi' : 'Akad Nikah') + ' — ' + [data.wanita,data.pria].filter(Boolean).join(' & ')),
+        'DTSTART:' + stamp(starts), 'SUMMARY:' + escapeICS((i ? 'Resepsi' : 'Akad Nikah') + ' — ' + [data.pria,data.wanita].filter(Boolean).join(' & ')),
         'LOCATION:' + escapeICS(data[key + 'Lokasi']), 'END:VEVENT','END:VCALENDAR'].join('\r\n');
       const save = el('a', 'outline-button', 'Simpan tanggal ↓');
       save.href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics); save.download = 'kala-' + key + '.ics'; card.append(save);
@@ -149,7 +149,7 @@ async function fetchWishes() {
   }
 }
 function render(data) {
-  const first = shortName(data.wanita), second = shortName(data.pria);
+  const first = shortName(data.pria), second = shortName(data.wanita);
   const names = [first, second].filter(Boolean).join(' & ');
   document.querySelectorAll('.couple-names').forEach(node => { node.textContent = names; });
   document.title = names + ' · Nirka Studio';
@@ -162,7 +162,7 @@ function render(data) {
   set('quote-text', data.quote);
   set('quote-source', data.quoteRef);
   $('quote-section').hidden = !data.quote;
-  $('profiles').replaceChildren(makeProfile(data, 'wanita'), makeProfile(data, 'pria'));
+  $('profiles').replaceChildren(makeProfile(data, 'pria'), makeProfile(data, 'wanita'));
   const desktopCover = imageURL(data.cover);
   const hero = $('cover-photo'); hero.hidden = !desktopCover; hero.removeAttribute('src');
   if (desktopCover) { hero.src = desktopCover; hero.onerror = () => { hero.hidden = true; }; }

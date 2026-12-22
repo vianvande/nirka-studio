@@ -56,13 +56,13 @@ function person(data, gender) {
 const mrzLine = (name, tail) => ('P<IDN' + String(name || '').toUpperCase().replace(/[^A-Z]+/g, '<') + '<'.repeat(44)).slice(0, 36 - tail.length) + tail;
 function renderProfiles(data) {
   const list = [];
-  if (data.wanita) list.push(person(data, 'wanita'));
-  if (data.wanita && data.pria) { const join = el('div', 'dp-join'); join.setAttribute('aria-hidden', 'true'); join.append(el('span', 'dp-emboss', '&')); list.push(join); }
   if (data.pria) list.push(person(data, 'pria'));
+  if (data.wanita && data.pria) { const join = el('div', 'dp-join'); join.setAttribute('aria-hidden', 'true'); join.append(el('span', 'dp-emboss', '&')); list.push(join); }
+  if (data.wanita) list.push(person(data, 'wanita'));
   $('profiles').replaceChildren(...list);
   $('mempelai').hidden = !list.length;
   const date = (data.akadTgl || data.resepsiTgl || '').replace(/^\d{2}(\d{2})-(\d{2})-(\d{2})$/, '$1$2$3');
-  set('mrz', [data.wanita && mrzLine(data.wanita, '<<' + date), data.pria && mrzLine(data.pria, '<<' + date)].filter(Boolean).join('\n'));
+  set('mrz', [data.pria && mrzLine(data.pria, '<<' + date), data.wanita && mrzLine(data.wanita, '<<' + date)].filter(Boolean).join('\n'));
 }
 
 /* Page 3 · Entry stamps */
@@ -172,7 +172,7 @@ function renderCountdown(data) {
   const stamp = ms => new Date(ms).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
   const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Nirka Studio//Jejak//ID', 'BEGIN:VEVENT',
     'UID:' + encodeURIComponent(data.id || 'jejak') + '-' + key + '@nirka-studio', 'DTSTAMP:' + stamp(Date.now()), 'DTSTART:' + stamp(target),
-    'SUMMARY:' + escapeICS((key === 'akad' ? 'Akad Nikah' : 'Resepsi') + ' — ' + [data.wanita, data.pria].filter(Boolean).join(' & ')),
+    'SUMMARY:' + escapeICS((key === 'akad' ? 'Akad Nikah' : 'Resepsi') + ' — ' + [data.pria, data.wanita].filter(Boolean).join(' & ')),
     'LOCATION:' + escapeICS(data[key + 'Lokasi']), 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
   $('calendar-link').href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics);
 }
@@ -504,7 +504,7 @@ function setupReveals() {
 
 /* Render */
 function render(data) {
-  const first = shortName(data.wanita), second = shortName(data.pria);
+  const first = shortName(data.pria), second = shortName(data.wanita);
   const names = [first, second].filter(Boolean).join(' & ');
   coupleNames = names;
   document.title = names + ' · Jejak · Nirka Studio';
@@ -519,7 +519,7 @@ function render(data) {
   const last = stories[stories.length - 1]?.title || '';
   const [city, year] = last.split('·').map(s => s.trim());
   set('cover-stamp-city', city || 'Tujuan'); set('cover-stamp-year', year ? 'Destination · ' + year : (mainDate || '').slice(0, 4));
-  set('visa-no', [initials(data.wanita), initials(data.pria)].filter(Boolean).join('-') + '-' + (mainDate || '').slice(0, 4));
+  set('visa-no', [initials(data.pria), initials(data.wanita)].filter(Boolean).join('-') + '-' + (mainDate || '').slice(0, 4));
   set('visa-date', dateLabel(mainDate, 'long') || '—');
   set('visa-holder', (params.get('to') || '').trim().slice(0, 60) || 'Tamu kehormatan');
   set('visa-stamp-date', dotDate(mainDate) || 'Visa kebahagiaan');

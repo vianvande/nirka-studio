@@ -84,7 +84,7 @@ function renderHero(data, day) {
   const img = $('hero-img');
   if (cover) {
     img.hidden = false;
-    img.alt = 'Foto ' + [data.wanita, data.pria].filter(Boolean).join(' dan ');
+    img.alt = 'Foto ' + [data.pria, data.wanita].filter(Boolean).join(' dan ');
     img.onload = () => { img.previousElementSibling.hidden = true; };
     img.onerror = () => { img.hidden = true; img.previousElementSibling.hidden = false; };
     if (img.getAttribute('src') !== cover) img.src = cover;
@@ -154,11 +154,11 @@ function profile(data, gender) {
 function renderCouple(data) {
   const photos = $('couple-photos');
   photos.replaceChildren(
-    photoSticker(data.wanitaPhoto, data.wanita ? 'Foto ' + data.wanita : 'Foto mempelai wanita', shortName(data.wanita).slice(0, 1) || '♡', 1),
-    photoSticker(data.priaPhoto, data.pria ? 'Foto ' + data.pria : 'Foto mempelai pria', shortName(data.pria).slice(0, 1) || '♡', 2)
+    photoSticker(data.priaPhoto, data.pria ? 'Foto ' + data.pria : 'Foto mempelai pria', shortName(data.pria).slice(0, 1) || '♡', 1),
+    photoSticker(data.wanitaPhoto, data.wanita ? 'Foto ' + data.wanita : 'Foto mempelai wanita', shortName(data.wanita).slice(0, 1) || '♡', 2)
   );
   const heart = sticker('heart'); heart.classList.add('couple-heart'); photos.append(heart);
-  $('profiles').replaceChildren(profile(data, 'wanita'), profile(data, 'pria'));
+  $('profiles').replaceChildren(profile(data, 'pria'), profile(data, 'wanita'));
 }
 
 // ---------- Countdown ----------
@@ -545,7 +545,7 @@ function observePages() {
 
 // ---------- Render ----------
 function render(data) {
-  const names = [shortName(data.wanita), shortName(data.pria)].filter(Boolean).join(' & ') || 'Kami berdua';
+  const names = [shortName(data.pria), shortName(data.wanita)].filter(Boolean).join(' & ') || 'Kami berdua';
   setAll('.couple-names', names);
   document.title = names + ' · Nirka Studio';
   const guest = (params.get('to') || '').trim().slice(0, 160) || 'Bapak/Ibu/Saudara/i';

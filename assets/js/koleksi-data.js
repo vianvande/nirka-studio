@@ -22,6 +22,7 @@ window.NIRKA_KOLEKSI = {
     { id: 'laras', nomor: 5, nama: 'Laras', watak: 'Gading, merah bata, dan jalinan geometris yang hangat.', kategori: ['klasik', 'tanpa-foto'], demo: 'invitation-laras/index.html' },
     { id: 'jejak', nomor: 6, nama: 'Jejak', watak: 'Paspor perjalanan yang dibalik per halaman, dari visa sampai cap kedatangan.', kategori: ['interaktif'], demo: 'invitation-jejak/index.html' },
     { id: 'rilisan', nomor: 7, nama: 'Rilisan', watak: 'Piringan hitam dan poster gig yang digeser per track.', kategori: ['interaktif'], demo: 'invitation-rilisan/index.html' },
-    { id: 'teduh', nomor: 8, nama: 'Teduh', watak: 'Islami modern: satu langit dari Subuh sampai malam.', kategori: ['islami', 'tanpa-foto'], demo: 'invitation-teduh/index.html', baru: true }
+    { id: 'teduh', nomor: 8, nama: 'Teduh', watak: 'Islami modern: satu langit dari Subuh sampai malam.', kategori: ['islami', 'tanpa-foto'], demo: 'invitation-teduh/index.html' },
+    { id: 'awang', nomor: 9, nama: 'Awang', watak: 'Mimpi pastel 3D: buka satu pintu, lalu berpindah pulau di langit.', kategori: ['interaktif', 'tanpa-foto', 'pakai-foto'], demo: 'invitation-awang/index.html', baru: true }
   ]
 };
