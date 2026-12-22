@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import {readFileSync} from 'node:fs';
 import {loadOrder,request,eventTimestamp,accountsFor} from './data-service.mjs';
+import { assertOffered } from '../tests/collection.mjs';
 const require=createRequire(import.meta.url);
 const preview=require('../assets/js/admin-preview-core.js');
 const admin=require('../assets/js/admin-workspace-core.js');
@@ -17,10 +18,7 @@ test('Rilisan maps to its own renderer and follows the Laras data contract',()=>
 });
 
 test('Rilisan is offered on the order page, the homepage and the admin',()=>{
- assert.match(read('../order.html'),/name="design" value="rilisan"/);
- assert.match(read('../assets/js/order.js'),/rilisan:\s*\{\s*name:\s*'Rilisan',\s*template:\s*'Rilisan'\s*\}/);
- assert.match(read('../index.html'),/href="order\.html\?design=rilisan"/);
- assert.match(read('../admin.html'),/<option value="Rilisan">/);
+ assertOffered('rilisan',{name:'Rilisan'});
 });
 
 test('demo data carries no RSVP deadline and only sample gift accounts',async()=>{

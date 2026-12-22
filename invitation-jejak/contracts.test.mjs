@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import {readFileSync} from 'node:fs';
 import {loadOrder,request,eventTimestamp,accountsFor} from './data-service.mjs';
+import { assertOffered } from '../tests/collection.mjs';
 const require=createRequire(import.meta.url);
 const preview=require('../assets/js/admin-preview-core.js');
 const admin=require('../assets/js/admin-workspace-core.js');
@@ -17,10 +18,7 @@ test('Jejak maps to its own renderer and follows the Laras data contract',()=>{
 });
 
 test('Jejak is offered on the order page, the homepage and the admin',()=>{
- assert.match(read('../order.html'),/name="design" value="jejak"/);
- assert.match(read('../assets/js/order.js'),/jejak:\s*\{\s*name:\s*'Jejak',\s*template:\s*'Jejak'\s*\}/);
- assert.match(read('../index.html'),/href="order\.html\?design=jejak"/);
- assert.match(read('../admin.html'),/<option value="Jejak">/);
+ assertOffered('jejak',{name:'Jejak'});
 });
 
 test('demo data carries no RSVP deadline and only sample gift accounts',async()=>{

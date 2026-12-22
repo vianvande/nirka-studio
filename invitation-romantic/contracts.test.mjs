@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { readFileSync, existsSync } from 'node:fs';
+import { assertOffered } from '../tests/collection.mjs';
 const require = createRequire(import.meta.url);
 const preview = require('../assets/js/admin-preview-core.js');
 const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
@@ -9,7 +10,7 @@ const html = read('./index.html');
 
 test('the admin name and folder stay the same, so old orders and links keep working', () => {
   assert.equal(preview.folderFor('Special 05 (Romantic Doodle)'), 'invitation-romantic');
-  assert.match(read('../assets/js/order.js'), /romantic: \{ name: 'Romantic Doodle'/);
+  assertOffered('romantic', { name: 'Romantic Doodle', template: 'Special 05', admin: 'Special 05 (Romantic Doodle)' });
 });
 
 test('every sticker the page asks for exists in the inline sprite and as a file', () => {

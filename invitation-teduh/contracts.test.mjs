@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import {readFileSync} from 'node:fs';
 import {loadOrder,request,eventTimestamp,accountsFor} from './data-service.mjs';
+import { assertOffered } from '../tests/collection.mjs';
 const require=createRequire(import.meta.url);
 const preview=require('../assets/js/admin-preview-core.js');
 const admin=require('../assets/js/admin-workspace-core.js');
@@ -17,10 +18,7 @@ test('Teduh maps to its own renderer and follows the Laras data contract',()=>{
 });
 
 test('Teduh is offered on the order page, the homepage and the admin',()=>{
- assert.match(read('../order.html'),/name="design" value="teduh"/);
- assert.match(read('../assets/js/order.js'),/teduh:\s*\{\s*name:\s*'Teduh',\s*template:\s*'Teduh'\s*\}/);
- assert.match(read('../index.html'),/href="order\.html\?design=teduh"/);
- assert.match(read('../admin.html'),/<option value="Teduh">/);
+ assertOffered('teduh',{name:'Teduh'});
 });
 
 test('demo data carries no RSVP deadline and only sample gift accounts',async()=>{
